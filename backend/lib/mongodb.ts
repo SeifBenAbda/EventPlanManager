@@ -7,12 +7,22 @@ import { MongoClient } from "mongodb";
 const uri: string = "mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/";
 const options = {};
 
-// eslint-disable-next-line prefer-const
-let client: MongoClient = new MongoClient(uri, options);
-let clientPromise: Promise<MongoClient> = client.connect(); // eslint-disable-line
+let client: MongoClient;
+let clientPromise: Promise<MongoClient>;
 
-declare global {
-  const _mongoClientPromise: Promise<MongoClient>;
+if (!global._mongoClientPromise) {
+    client = new MongoClient(uri, options);
+    clientPromise = client.connect();
+    global._mongoClientPromise = clientPromise;
+} else {
+    clientPromise = global._mongoClientPromise;
 }
 
-export default clientPromise;
+export default async function getClientPromise(): Promise<MongoClient> {
+    return clientPromise;
+}
+
+declare global {
+  var _mongoClientPromise: Promise<MongoClient>;
+}
+
