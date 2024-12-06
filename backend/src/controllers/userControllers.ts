@@ -149,7 +149,7 @@ export const updateUser = async (req: Request, res: Response) => {
         }
 
         await db.collection('users').updateOne({ _id: new ObjectId(userId) }, { $set: updatedUser });
-        res.status(200).json({ status: 200, message: 'User updated successfully' });
+        res.status(200).json({ status: 200, user: { _id: new ObjectId(userId) , username: newUsername, role: newRole , created_at: user.created_at} });
     } catch (error) {
         errorHandler(res, error);
     }
