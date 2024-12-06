@@ -13,7 +13,6 @@ const errorHandler = (res: Response, error: unknown) => {
 
 export const createUser = async (req: Request, res: Response) => {
     const { username, password, role, userRole } = req.body;
-
     if (userRole !== 'admin') {
         res.status(403).json({ message: 'Forbidden' });
         return;
@@ -33,16 +32,17 @@ export const createUser = async (req: Request, res: Response) => {
         const client = await getClientPromise();
         const db = client.db('FWE-Project');
         const user = await db.collection('users').findOne({ username });
-        const new_username = username
-        const new_password = bcrypt.hashSync(req.body.password, 12);
-        const new_role = role;
-        const new_id = new ObjectId();
-        const created_at = new Date();
 
         if (user) {
             res.status(409).json({ message: 'User already exists' });
             return;
         }
+
+        const new_username = username
+        const new_password = bcrypt.hashSync(req.body.password, 12);
+        const new_role = role;
+        const new_id = new ObjectId();
+        const created_at = new Date();
 
         await db.collection('users').insertOne({ _id: new_id, username: new_username, password: new_password, role: new_role, created_at: created_at });
         res.status(201).json({ user: { _id: new_id, username: new_username, role: new_role, created_at: created_at } });
