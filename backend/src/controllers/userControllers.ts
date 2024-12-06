@@ -12,7 +12,12 @@ const errorHandler = (res: Response, error: unknown) => {
 }
 
 export const createUser = async (req: Request, res: Response) => {
-    const { username, password, role } = req.body;
+    const { username, password, role, userRole } = req.body;
+
+    if (userRole !== 'admin') {
+        res.status(403).json({ message: 'Forbidden' });
+        return;
+    }
 
     if (req.method !== 'POST') {
         res.status(405).json({ message: 'Method not allowed' });
@@ -40,7 +45,7 @@ export const createUser = async (req: Request, res: Response) => {
         }
 
         await db.collection('users').insertOne({ _id: new_id, username: new_username, password: new_password, role: new_role, created_at: created_at });
-        res.status(201).json({ message: 'User created' });
+        res.status(201).json({ user: { _id: new_id, username: new_username, role: new_role, created_at: created_at } });
     } catch (error) {
         errorHandler(res, error);
     }
