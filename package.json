@@ -13,7 +13,11 @@
     "concurrently": "^9.1.0"
   },
   "workspaces": [
-    "backend", 
+    "backend",
     "frontend"
-  ]
+  ],
+  "dependencies": {
+    "@types/mongodb": "^4.0.6",
+    "mongodb": "^6.11.0"
+  }
 }
