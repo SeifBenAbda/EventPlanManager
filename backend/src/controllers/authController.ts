@@ -57,7 +57,7 @@ export const login = async (req: Request, res: Response) => {
             maxAge: 3600,
             path: '/'
         }));
-        res.status(200).json({ _id: user._id });
+        res.status(200).json({ status: 200, _id: user._id });
     } catch (error) {
         errorHandler(res, error);
     }
