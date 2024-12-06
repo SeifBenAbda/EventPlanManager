@@ -27,7 +27,41 @@ export const getAllUsers = async (req: Request, res: Response) => {
         const client = await getClientPromise();
         const db = client.db('FWE-Project');
         const users = await db.collection('users').find().toArray();
-        res.status(200).json({ status: 200, users });
+        const usersWithoutPasswords = users.map(user => {
+            const { password, ...userWithoutPassword } = user;
+            return userWithoutPassword;
+        });
+        res.status(200).json({ status: 200, users: usersWithoutPasswords });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const getUserById = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { userId } = req.params;
+
+    if (!userId) {
+        res.status(400).json({ status: 400, message: 'User Id is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
+
+        if (!user) {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
+        }
+
+        const { password, ...userWithoutPassword } = user;
+        res.status(200).json({ status: 200, user: userWithoutPassword });
     } catch (error) {
         errorHandler(res, error);
     }
