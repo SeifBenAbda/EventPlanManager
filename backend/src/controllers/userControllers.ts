@@ -107,6 +107,54 @@ export const createUser = async (req: Request, res: Response) => {
     }
 }
 
+export const updateUser = async (req: Request, res: Response) => {
+    if (req.method !== 'PUT') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { userId } = req.params;
+    const { newUsername, newPassword, newRole, callerRole } = req.body;
+
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    if (!userId) {
+        res.status(400).json({ status: 400, message: 'User Id is required' });
+        return;
+    }
+
+    if (!newUsername && !newPassword && !newRole) {
+        res.status(400).json({ status: 400, message: 'At least one field is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
+
+        if (!user) {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
+        }
+
+        const updatedUser = {
+            username: newUsername || user.username,
+            password: newPassword ? bcrypt.hashSync(newPassword, 12) : user.password,
+            role: newRole || user.role,
+            created_at: user.created_at
+        }
+
+        await db.collection('users').updateOne({ _id: new ObjectId(userId) }, { $set: updatedUser });
+        res.status(200).json({ status: 200, message: 'User updated successfully' });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
 export const deleteUser = async (req: Request, res: Response) => {
     if (req.method !== 'DELETE') {
         res.status(405).json({ status: 405, message: 'Method not allowed' });
