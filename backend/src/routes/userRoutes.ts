@@ -4,6 +4,6 @@ import { verifyToken } from "../../lib/verifyToken";
 
 const router = express.Router();
 
-router.post("/", createUser);
+router.post("/", verifyToken, createUser);
 
 export default router;
