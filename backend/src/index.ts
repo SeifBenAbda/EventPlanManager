@@ -1,9 +1,20 @@
 import express from "express";
 import getClientPromise from "../lib/mongodb";
+import cors from "cors";
+import authRoutes from "./routes/authRoutes";
+
 const app = express();
 const PORT = 4000;
 
 app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}))
+
+app.use("/auth", authRoutes);
+
 app.listen(PORT, async () => {
     const client = await getClientPromise();
     client.db("FWE-Project");

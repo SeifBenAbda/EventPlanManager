@@ -1,0 +1,76 @@
+import { Request, Response } from 'express';
+import getClientPromise from '../../lib/mongodb';
+import jwt from 'jsonwebtoken'
+import bcrypt from 'bcrypt'
+import { serialize } from 'cookie';
+
+const errorHandler = (res: Response, error: unknown) => {
+    if (error instanceof Error) {
+        res.status(500).json({ message: error.message });
+    } else {
+        res.status(500).json({ message: 'Internal server error' });
+    }
+}
+
+export const login = async (req: Request, res: Response) => {
+    const { username, password } = req.body;
+    const JWT_SECRET = "secret";
+
+    if (req.method !== 'POST') {
+        res.status(405).json({ message: 'Method not allowed' });
+        return;
+    }
+
+    if (!username || !password) {
+        res.status(400).json({ message: 'Username and password are required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const user = await db.collection('users').findOne({ username });
+
+        if (!user) {
+            res.status(404).json({ message: 'User not found' });
+            return;
+        }
+
+        const isPasswordCorrect = await bcrypt.compare(password, user.password);
+        if (!isPasswordCorrect) {
+            res.status(401).json({ message: 'Invalid password' });
+            return;
+        }
+
+        const token = jwt.sign(
+            { username: user.username, role: user.role, id: user._id, iat: Date.now() }, 
+            JWT_SECRET, { expiresIn: '6h' }
+        );
+
+        res.setHeader('Set-Cookie', serialize('token', token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'strict',
+            maxAge: 3600,
+            path: '/'
+        }));
+        res.status(200).json({ id: user._id });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const logout = async (req: Request, res: Response) => {
+    if (req.method !== 'POST') {
+        res.status(405).json({ message: 'Method not allowed' });
+        return;
+    } else {
+        res.setHeader('Set-Cookie', serialize('token', '', {
+            httpOnly: true,
+            secure: true,
+            expires: new Date(0),
+            path: '/'
+        }));
+        res.status(200).json({ message: 'Logged out' });
+    }
+}
