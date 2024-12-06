@@ -3,26 +3,29 @@ import getClientPromise from '../../lib/mongodb';
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import { serialize } from 'cookie';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({ status: 500, message: error.message });
     } else {
-        res.status(500).json({ message: 'Internal server error' });
+        res.status(500).json({ status: 500, message: 'Internal server error' });
     }
 }
 
 export const login = async (req: Request, res: Response) => {
     const { username, password } = req.body;
-    const JWT_SECRET = "secret";
+    const JWT_SECRET = process.env.JWT_SECRET as string;
 
     if (req.method !== 'POST') {
-        res.status(405).json({ message: 'Method not allowed' });
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
         return;
     }
 
     if (!username || !password) {
-        res.status(400).json({ message: 'Username and password are required' });
+        res.status(400).json({ status: 400, message: 'Username and password are required' });
         return;
     }
 
@@ -32,13 +35,13 @@ export const login = async (req: Request, res: Response) => {
         const user = await db.collection('users').findOne({ username });
 
         if (!user) {
-            res.status(404).json({ message: 'User not found' });
+            res.status(401).json({ status: 401, message: 'Invalid username or password' });
             return;
         }
 
         const isPasswordCorrect = await bcrypt.compare(password, user.password);
         if (!isPasswordCorrect) {
-            res.status(401).json({ message: 'Invalid password' });
+            res.status(401).json({ status: 401, message: 'Invalid username or password' });
             return;
         }
 
@@ -54,7 +57,7 @@ export const login = async (req: Request, res: Response) => {
             maxAge: 3600,
             path: '/'
         }));
-        res.status(200).json({ id: user._id });
+        res.status(200).json({ status: 200, _id: user._id });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -62,7 +65,7 @@ export const login = async (req: Request, res: Response) => {
 
 export const logout = async (req: Request, res: Response) => {
     if (req.method !== 'POST') {
-        res.status(405).json({ message: 'Method not allowed' });
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
         return;
     } else {
         res.setHeader('Set-Cookie', serialize('token', '', {
@@ -71,6 +74,6 @@ export const logout = async (req: Request, res: Response) => {
             expires: new Date(0),
             path: '/'
         }));
-        res.status(200).json({ message: 'Logged out' });
+        res.status(200).json({ status: 200, message: 'Logged out' });
     }
 }
