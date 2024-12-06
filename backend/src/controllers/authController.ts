@@ -3,6 +3,9 @@ import getClientPromise from '../../lib/mongodb';
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import { serialize } from 'cookie';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
@@ -14,7 +17,7 @@ const errorHandler = (res: Response, error: unknown) => {
 
 export const login = async (req: Request, res: Response) => {
     const { username, password } = req.body;
-    const JWT_SECRET = "secret";
+    const JWT_SECRET = process.env.JWT_SECRET as string;
 
     if (req.method !== 'POST') {
         res.status(405).json({ message: 'Method not allowed' });
