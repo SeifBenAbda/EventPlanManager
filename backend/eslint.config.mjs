@@ -6,4 +6,12 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
     eslint.configs.recommended,
     tseslint.configs.recommended,
+    {
+        rules: {
+            'no-unused-vars': 'error',
+            'eqeqeq': 'error',
+            'curly': 'error',
+            'prefer-const': 'error',
+        }
+    }
 );
