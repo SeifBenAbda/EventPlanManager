@@ -11,6 +11,28 @@ const errorHandler = (res: Response, error: unknown) => {
     }
 }
 
+export const getAllUsers = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { callerRole } = req.body;
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const users = await db.collection('users').find().toArray();
+        res.status(200).json({ status: 200, users });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
 export const createUser = async (req: Request, res: Response) => {
     if (req.method !== 'POST') {
         res.status(405).json({ status: 405, message: 'Method not allowed' });
