@@ -12,14 +12,14 @@ const errorHandler = (res: Response, error: unknown) => {
 }
 
 export const createUser = async (req: Request, res: Response) => {
-    const { username, password, role, userRole } = req.body;
-    if (userRole !== 'admin') {
-        res.status(403).json({ status: 403, message: 'Forbidden' });
+    if (req.method !== 'POST') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
         return;
     }
 
-    if (req.method !== 'POST') {
-        res.status(405).json({ status: 405, message: 'Method not allowed' });
+    const { username, password, role, callerRole } = req.body;
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
         return;
     }
 
@@ -46,6 +46,42 @@ export const createUser = async (req: Request, res: Response) => {
 
         await db.collection('users').insertOne({ _id: new_id, username: new_username, password: new_password, role: new_role, created_at: created_at });
         res.status(201).json({ status: 201, user: { _id: new_id, username: new_username, role: new_role, created_at: created_at } });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const deleteUser = async (req: Request, res: Response) => {
+    if (req.method !== 'DELETE') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { userId } = req.params;
+    const { callerRole } = req.body;
+    
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    if (!userId) {
+        res.status(400).json({ status: 400, message: 'User Id is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
+
+        if (!user) {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
+        }
+
+        await db.collection('users').deleteOne({ _id: new ObjectId(userId) });
+        res.status(204).json({});
     } catch (error) {
         errorHandler(res, error);
     }
