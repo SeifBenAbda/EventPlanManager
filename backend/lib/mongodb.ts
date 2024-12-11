@@ -1,10 +1,9 @@
 import { MongoClient } from "mongodb";
+import dotenv from "dotenv";
 
-// if (!process.env.MONGODB_URI) {
-//   throw new Error("Please define the MONGODB_URI environment variable in .env.local");
-// }
+dotenv.config();
 
-const uri: string = "mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/";
+const uri: string = process.env.MONGODB_URI as string;
 const options = {};
 
 let client: MongoClient;
