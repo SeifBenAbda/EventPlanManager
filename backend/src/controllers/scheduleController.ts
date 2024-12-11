@@ -1,0 +1,196 @@
+import { Request, Response } from 'express';
+import getClientPromise from '../../lib/mongodb';
+import { ObjectId } from 'mongodb';
+import bcrypt from 'bcrypt';
+import { scheduler } from 'timers/promises';
+
+const errorHandler = (res: Response, error: unknown) => {
+    if (error instanceof Error) {
+        res.status(500).json({ status: 500, message: error.message });
+    } else {
+        res.status(500).json({ status: 500, message: 'Internal server error' });
+    }
+}
+
+export const getAllSchedules = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { callerRole } = req.body;
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const schedules = await db.collection('schedules').find().toArray();
+        res.status(200).json({ status: 200, schedules: schedules });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const getSchedulesByUserID = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { userId } = req.params;
+
+    if (!userId) {
+        res.status(400).json({ status: 400, message: 'User Id is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
+
+        if (!user) {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
+        }
+        const schedulesOfUser = await db.collection('schedules').find({user_id: userId}).toArray();
+        res.status(200).json({ status: 200, schedules: schedulesOfUser });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const createSchedule = async (req: Request, res: Response) => {
+    if (req.method !== 'POST') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { userId, title, description, startTime, endTime, location, callerRole } = req.body;
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    if (!userId || !title || !description || !startTime || !endTime) {
+        res.status(400).json({ status: 400, message: 'UserId, title, description, start time and end time are required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
+
+        if (!user) {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
+        }
+
+        const new_id = new ObjectId();
+        const new_title = title;
+        const new_description = description;
+        const new_start_time = startTime;
+        const new_end_time = endTime;
+        const new_location = location;
+        const created_at = new Date();
+
+        await db.collection('schedules').insertOne({ _id: new_id, user_id: userId, title: new_title, description: new_description, 
+                                                    start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at });
+        res.status(201).json({ status: 201, schedule: { _id: new_id, user_id: userId, title: new_title, description: new_description, 
+                                                    start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at }});
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const updateSchedule = async (req: Request, res: Response) => {
+    if (req.method !== 'PUT') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { scheduleId } = req.params;
+    const { newTitle, newDescription, newStartTime, newEndTime, newLocation, callerRole} = req.body;
+
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    if (!scheduleId) {
+        res.status(400).json({ status: 400, message: 'Schedule Id is required' });
+        return;
+    }
+
+    if (!newTitle && !newDescription && !newStartTime && !newEndTime && !newLocation) {
+        res.status(400).json({ status: 400, message: 'At least one field is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
+
+        if (!schedule) {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
+        }
+
+        const updatedSchedule = {
+            title: newTitle || schedule.title,
+            user_id: schedule.user_id,
+            description : newDescription || schedule.description,
+            start_time: newStartTime || schedule.start_time,
+            end_time: newEndTime || schedule.end_time,
+            location: newLocation || schedule.location,
+            created_at: schedule.created_at
+        }
+
+        await db.collection('schedules').updateOne({ _id: new ObjectId(scheduleId) }, { $set: updatedSchedule });
+        res.status(200).json({ status: 200, schedule: { _id: new ObjectId(scheduleId) , user_id: schedule.user_id, title: newTitle, description: newDescription , 
+                                                    start_time: newStartTime, end_time: newEndTime, created_at: schedule.created_at} });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const deleteSchedule = async (req: Request, res: Response) => {
+    if (req.method !== 'DELETE') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { scheduleId } = req.params;
+    const { callerRole } = req.body;
+    
+    if (callerRole !== 'admin') {
+        res.status(403).json({ status: 403, message: 'Forbidden' });
+        return;
+    }
+
+    if (!scheduleId) {
+        res.status(400).json({ status: 400, message: 'Schedule Id is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
+
+        if (!schedule) {
+            res.status(404).json({ status: 404, message: 'Schedule not found' });
+            return;
+        }
+
+        await db.collection('schedules').deleteOne({ _id: new ObjectId(scheduleId) });
+        res.status(204).json({});
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
