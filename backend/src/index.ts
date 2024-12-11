@@ -19,6 +19,7 @@ app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/schedules",scheduleRoutes);
 
+
 app.listen(PORT, async () => {
     const client = await getClientPromise();
     client.db("FWE-Project");

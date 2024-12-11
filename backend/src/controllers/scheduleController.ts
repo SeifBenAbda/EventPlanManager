@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
-import bcrypt from 'bcrypt';
 import { scheduler } from 'timers/promises';
 
 const errorHandler = (res: Response, error: unknown) => {
@@ -137,7 +136,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         if (!schedule) {
-            res.status(404).json({ status: 404, message: 'User not found' });
+            res.status(404).json({ status: 404, message: 'Schedule not found' });
             return;
         }
 
