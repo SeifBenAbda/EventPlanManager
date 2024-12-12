@@ -1,11 +1,12 @@
-import React from 'react';
-import './App.css';
+import './styles/index.css'
 
 function App() {
+ 
   return (
-    <div className="App">
+    <div className='w-full h-screen bg-blueCiel text-center'>
+      Hello WORLDDD
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
