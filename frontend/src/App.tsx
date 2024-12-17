@@ -1,11 +1,19 @@
 import './styles/index.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import SchedulePage from './pages/SchedulePage';
+import LoginPage from './pages/LoginPage';
 
 function App() {
  
   return (
-    <div className='w-full h-screen bg-blueCiel text-center'>
-      Hello WORLDDD
-    </div>
+  <Router>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/schedule" element={<SchedulePage />} />
+      <Route path="/login" element={<LoginPage />} />
+    </Routes>
+  </Router>
   )
 }
 
