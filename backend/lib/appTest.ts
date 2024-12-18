@@ -13,6 +13,11 @@ app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/schedules",scheduleRoutes);
 
+app.use(cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.listen(PORT, async () => {
     const client = await getClientPromise();
     client.db("FWE-Project");
