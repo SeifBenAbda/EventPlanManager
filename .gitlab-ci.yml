@@ -1,6 +1,5 @@
-# image: docker:20.10.16
-
 stages:
+<<<<<<< HEAD
 <<<<<<< HEAD
   - lint
 
@@ -28,26 +27,31 @@ lint_frontend:
 =======
   - test
   - build
+=======
+  - lint
+>>>>>>> a331d38 (update pipeline)
 
-# variables:
-#   DOCKER_TLS_CERTDIR: "/certs"
-#   DOCKER_HOST: tcp://docker:2376
-#   DOCKER_REGISTRY: $CI_REGISTRY
-
-# services:
-#   - docker:20.10.16-dind
-
-# before_script:
-#   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+variables:
+  NODE_VERSION: "18" # Set the Node.js version for consistency
 
 lint_backend:
-  stage: test
+  stage: lint
+  image: node:${NODE_VERSION} # Use Node.js for backend linting
+  before_script:
+    - cd backend
+    - npm install
   script:
-    - cd backend && npm run lint
+    - npm run lint
 
 lint_frontend:
-  stage: test
+  stage: lint
+  image: node:${NODE_VERSION} # Use Node.js for frontend linting
+  before_script:
+    - npm install -g pnpm
+    - cd frontend
+    - pnpm install --frozen-lockfile
   script:
+<<<<<<< HEAD
     - cd frontend && pnpm run lint
 
 <<<<<<< HEAD
@@ -74,3 +78,6 @@ build:
 #     - master
 #     - merge_requests
 >>>>>>> 0c89ee9 (update pipeline)
+=======
+    - pnpm run lint
+>>>>>>> a331d38 (update pipeline)
