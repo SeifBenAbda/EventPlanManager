@@ -1,4 +1,5 @@
 stages:
+<<<<<<< HEAD
   - lint
 
 variables:
@@ -22,3 +23,37 @@ lint_frontend:
     - pnpm install --frozen-lockfile
   script:
     - pnpm run lint
+=======
+  - test
+  - build
+
+variables:
+  DOCKER_HOST: "tcp://docker:2375"
+
+services:
+  - docker:dind
+
+before_script:
+  - docker-compose --version
+
+lint_backend:
+  stage: test
+  script:
+    - cd backend && npm run lint
+
+lint_frontend:
+  stage: test
+  script:
+    - cd frontend && pnpm run lint
+
+build:
+  stage: build
+  script:
+    - docker-compose build
+    - docker-compose up -d
+  after_script:
+    - docker-compose down
+  only:
+    - master
+    - merge_requests
+>>>>>>> feab387 (feat: gitlab pipeline)
