@@ -1,15 +1,19 @@
+image: docker:20.10.16
+
 stages:
   - test
   - build
 
 variables:
-  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_REGISTRY: $CI_REGISTRY
 
 services:
-  - docker:dind
+  - docker:20.10.16-dind
 
 before_script:
-  - docker-compose --version
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
 
 lint_backend:
   stage: test
