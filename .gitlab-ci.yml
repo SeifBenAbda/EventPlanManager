@@ -1,4 +1,4 @@
-image: docker:20.10.16
+# image: docker:20.10.16
 
 stages:
 <<<<<<< HEAD
@@ -29,16 +29,16 @@ lint_frontend:
   - test
   - build
 
-variables:
-  DOCKER_TLS_CERTDIR: "/certs"
-  DOCKER_HOST: tcp://docker:2376
-  DOCKER_REGISTRY: $CI_REGISTRY
+# variables:
+#   DOCKER_TLS_CERTDIR: "/certs"
+#   DOCKER_HOST: tcp://docker:2376
+#   DOCKER_REGISTRY: $CI_REGISTRY
 
-services:
-  - docker:20.10.16-dind
+# services:
+#   - docker:20.10.16-dind
 
-before_script:
-  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+# before_script:
+#   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
 
 lint_backend:
   stage: test
@@ -50,6 +50,7 @@ lint_frontend:
   script:
     - cd frontend && pnpm run lint
 
+<<<<<<< HEAD
 build:
   stage: build
   script:
@@ -61,3 +62,15 @@ build:
     - master
     - merge_requests
 >>>>>>> feab387 (feat: gitlab pipeline)
+=======
+# build:
+#   stage: build
+#   script:
+#     - docker-compose build
+#     - docker-compose up -d
+#   after_script:
+#     - docker-compose down
+#   only:
+#     - master
+#     - merge_requests
+>>>>>>> 0c89ee9 (update pipeline)
