@@ -5,7 +5,7 @@ interface Event {
   day: string;
   title: string;
   time: string;
-  attendees: string;
+  description: string;
 }
 
 // Days of the week
@@ -13,9 +13,9 @@ const days: string[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 // Example Events
 const events: Event[] = [
-  { day: "Mon", title: "Kids BJJ Class (3-5y)", time: "9:00 AM", attendees: "8/10" },
-  { day: "Tue", title: "Little Tiger", time: "10:00 AM", attendees: "12/12" },
-  { day: "Thu", title: "Kids BJJ Class", time: "12:00 PM", attendees: "4/10" },
+  { day: "Mon", title: "Team A vs Team B", time: "9:00 AM", description: "Semi Final" },
+  { day: "Tue", title: "Team C vs Team D", time: "10:00 AM", description: "Semi Final"},
+  { day: "Thu", title: "Team A vs D", time: "12:00 PM", description: "Final"},
 ];
 
 const ScheduleGrid: React.FC = () => {
@@ -30,7 +30,7 @@ const ScheduleGrid: React.FC = () => {
               <Card key={index} className="p-2 bg-blue-50 mb-2 border-l-4 border-blue-500">
                 <h4 className="font-semibold">{event.title}</h4>
                 <p className="text-sm">{event.time}</p>
-                <p className="text-xs">{event.attendees}</p>
+                <p className="text-sm">{event.description}</p>
               </Card>
             ))}
         </div>
