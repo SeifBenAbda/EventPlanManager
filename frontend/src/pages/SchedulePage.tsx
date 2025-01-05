@@ -1,16 +1,16 @@
 import React from "react";
-import ScheduleGrid from "../components/scheduleGrid";
+import ScheduleGridTemplate from "../design/templates/ScheduleGridTemplate";
 
-const SchedulePage: React.FC = () => {
-  return (
-    <div className="flex h-screen">
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        {/* Schedule Grid */}
-        <ScheduleGrid />
-      </div>
-    </div>
-  );
+const days: string[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+const events = [
+  { day: "Mon", title: "Team A vs Team B", time: "9:00 AM", description: "Semi Final" },
+  { day: "Tue", title: "Team C vs Team D", time: "10:00 AM", description: "Semi Final" },
+  { day: "Thu", title: "Team A vs D", time: "12:00 PM", description: "Final" },
+];
+
+const ScheduleGrid: React.FC = () => {
+  return <ScheduleGridTemplate days={days} events={events} />;
 };
 
-export default SchedulePage;
+export default ScheduleGrid;
