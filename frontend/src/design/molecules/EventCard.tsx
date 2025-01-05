@@ -6,9 +6,10 @@ interface EventCardProps {
   title: string;
   time: string;
   description: string;
+  location?: string;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ title, time, description }) => {
+const EventCard: React.FC<EventCardProps> = ({ title, time, description, location }) => {
   return (
     <Card className="border-l-4 border-blue-500 bg-blue-50">
       <CardHeader className="p-2">
@@ -19,8 +20,9 @@ const EventCard: React.FC<EventCardProps> = ({ title, time, description }) => {
         </CardTitle>
       </CardHeader>
       <CardContent className="p-2">
-        <Text>{time}</Text>
+        <Text className="font-semibold">{time}</Text>
         <Text>{description}</Text>
+        {location && <Text className="italic text-gray-600">Location: {location}</Text>}
       </CardContent>
     </Card>
   );

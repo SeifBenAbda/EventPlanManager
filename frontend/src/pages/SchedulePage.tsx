@@ -1,16 +1,46 @@
-import React from "react";
-import ScheduleGridTemplate from "../design/templates/ScheduleGridTemplate";
+import React from 'react';
+import ScheduleGridTemplate from '../design/templates/ScheduleGridTemplate';
 
-const days: string[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-const events = [
-  { day: "Mon", title: "Team A vs Team B", time: "9:00 AM", description: "Semi Final" },
-  { day: "Tue", title: "Team C vs Team D", time: "10:00 AM", description: "Semi Final" },
-  { day: "Thu", title: "Team A vs D", time: "12:00 PM", description: "Final" },
+const schedules = [
+  {
+    _id: "1",
+    user_id: "user1",
+    title: "Team A vs Team B",
+    description: "Quarter Final",
+    date: new Date("2025-01-05"),
+    start_time: "10:00 AM",
+    end_time: "12:00 PM",
+    location: "Stadium A",
+    create_at: new Date(),
+  },
+  {
+    _id: "2",
+    user_id: "user2",
+    title: "Team C vs Team D",
+    description: "Semi Final",
+    date: new Date("2025-01-07"),
+    start_time: "10:00 AM",
+    end_time: "12:00 PM",
+    location: "Stadium B",
+    create_at: new Date(),
+  },
+  {
+    _id: "3",
+    user_id: "user1",
+    title: "Team A vs D",
+    description: "Final",
+    date: new Date("2025-01-09"),
+    start_time: "12:00 PM",
+    end_time: "02:00 PM",
+    location: undefined,
+    create_at: new Date(),
+  },
 ];
 
 const ScheduleGrid: React.FC = () => {
-  return <ScheduleGridTemplate days={days} events={events} />;
+  const startDate = new Date("2025-01-05"); // Example: Start from Sunday
+
+  return <ScheduleGridTemplate startDate={startDate} schedules={schedules} />;
 };
 
 export default ScheduleGrid;

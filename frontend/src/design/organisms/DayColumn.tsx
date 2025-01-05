@@ -1,30 +1,34 @@
+import { format } from "date-fns";
 import Heading from "../atoms/Heading";
 import EventCard from "../molecules/EventCard";
-
-interface Event {
-  day: string;
-  title: string;
-  time: string;
-  description: string;
-}
+import { Schedule } from "../../models/schedule.model";
 
 interface DayColumnProps {
-  day: string;
-  events: Event[];
+  date: Date; // Real date object for the column
+  schedules: Schedule[]; // List of schedules
 }
 
-const DayColumn: React.FC<DayColumnProps> = ({ day, events }) => {
+const DayColumn: React.FC<DayColumnProps> = ({ date, schedules }) => {
+  // Format the date for the column header
+  const formattedDate = format(date, "E, MMM d"); // Example: "Mon, Jan 8"
+
+  // Filter schedules for the specific column date
+  const filteredSchedules = schedules.filter(
+    (schedule) => format(schedule.date, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
+  );
+
   return (
     <div className="border p-2">
       <Heading level="h3" className="mb-2">
-        {day}
+        {formattedDate}
       </Heading>
-      {events.map((event, index) => (
+      {filteredSchedules.map((schedule) => (
         <EventCard
-          key={index}
-          title={event.title}
-          time={event.time}
-          description={event.description}
+          key={schedule._id}
+          title={schedule.title}
+          time={`${schedule.start_time} - ${schedule.end_time}`}
+          description={schedule.description}
+          location={schedule.location}
         />
       ))}
     </div>
