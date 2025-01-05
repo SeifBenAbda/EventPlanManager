@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import useAuth from './hooks/useAuth';
 import LoginPage from './pages/LoginPage';
-
+import SchedulePage from './pages/SchedulePage';
 import Loading from './design/atoms/loading';
 
 
@@ -41,7 +41,7 @@ const App: React.FC = () => {
     <Router>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        
+        <Route path="/schedule" element={<SchedulePage />} />
         <Route path="*" element={<Navigate to={isLoggedIn ? "/home" : "/login"} />} />
       </Routes>
     </Router>
