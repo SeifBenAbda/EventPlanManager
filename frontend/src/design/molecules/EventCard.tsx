@@ -1,6 +1,5 @@
-import React from "react";
-import { Card } from "@/components/ui/card";
-import Title from "../atoms/Title";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import Heading from "../atoms/Heading";
 import Text from "../atoms/Text";
 
 interface EventCardProps {
@@ -11,10 +10,18 @@ interface EventCardProps {
 
 const EventCard: React.FC<EventCardProps> = ({ title, time, description }) => {
   return (
-    <Card className="p-2 bg-blue-50 mb-2 border-l-4 border-blue-500">
-      <Title level="h4" className="font-semibold">{title}</Title>
-      <Text className="text-sm">{time}</Text>
-      <Text className="text-sm">{description}</Text>
+    <Card className="border-l-4 border-blue-500 bg-blue-50">
+      <CardHeader className="p-2">
+        <CardTitle>
+          <Heading level="h4" className="font-semibold">
+            {title}
+          </Heading>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="p-2">
+        <Text>{time}</Text>
+        <Text>{description}</Text>
+      </CardContent>
     </Card>
   );
 };

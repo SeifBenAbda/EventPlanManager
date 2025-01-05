@@ -1,4 +1,3 @@
-import React from "react";
 import DayColumn from "../organisms/DayColumn";
 
 interface Event {
@@ -17,10 +16,10 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ days, event
   return (
     <div className="grid grid-cols-7 gap-0.5 p-4">
       {days.map((day) => (
-        <DayColumn 
-          key={day} 
-          day={day} 
-          events={events.filter(event => event.day.startsWith(day))} 
+        <DayColumn
+          key={day}
+          day={day}
+          events={events.filter((event) => event.day.startsWith(day))}
         />
       ))}
     </div>
