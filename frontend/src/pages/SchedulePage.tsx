@@ -11,7 +11,7 @@ const schedules = [
     start_time: "10:00 AM",
     end_time: "12:00 PM",
     location: "Stadium A",
-    create_at: new Date(),
+    created_at: new Date(),
   },
   {
     _id: "2",
@@ -22,7 +22,7 @@ const schedules = [
     start_time: "10:00 AM",
     end_time: "12:00 PM",
     location: "Stadium B",
-    create_at: new Date(),
+    created_at: new Date(),
   },
   {
     _id: "3",
@@ -33,14 +33,25 @@ const schedules = [
     start_time: "12:00 PM",
     end_time: "02:00 PM",
     location: undefined,
-    create_at: new Date(),
+    created_at: new Date(),
   },
+  {
+    _id: "4",
+    user_id: "user1",
+    title: "Team B vs Team C",
+    description: "Quarter Final",
+    date: new Date("2025-01-05"),
+    start_time: "10:00 AM",
+    end_time: "12:00 PM",
+    location: "Stadium A",
+    created_at: new Date(),
+  }
 ];
 
 const ScheduleGrid: React.FC = () => {
-  const startDate = new Date("2025-01-05"); // Example: Start from Sunday
+  const initialStartDate = new Date("2025-01-05"); // Example: Start from Sunday
 
-  return <ScheduleGridTemplate startDate={startDate} schedules={schedules} />;
+  return <ScheduleGridTemplate initialStartDate={initialStartDate} schedules={schedules} />;
 };
 
 export default ScheduleGrid;

@@ -1,21 +1,21 @@
-import { addDays, startOfWeek } from "date-fns";
-import DayColumn from "../organisms/DayColumn";
+import WeeklyGrid from "../organisms/WeeklyGrid";
 import { Schedule } from "../../models/schedule.model";
+import ScheduleHeader from "../organisms/ScheduleHeader";
 
 interface ScheduleGridTemplateProps {
-  startDate: Date; // Starting date for the week
+  initialStartDate: Date; // Starting date for the week
   schedules: Schedule[]; // List of all schedules
 }
 
-const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ startDate, schedules }) => {
-  // Create an array of dates for the week, starting from startDate
-  const weekDates = Array.from({ length: 7 }, (_, index) => addDays(startDate, index));
+const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules }) => {
+  const handleAddSchedule = () => {
+    console.log("Add Schedule");
+  };
 
   return (
-    <div className="grid grid-cols-7 gap-0.5 p-4">
-      {weekDates.map((date) => (
-        <DayColumn key={date.toISOString()} date={date} schedules={schedules} />
-      ))}
+    <div className="p-6">
+      <ScheduleHeader onAddSchedule={handleAddSchedule} />
+      <WeeklyGrid initialStartDate={initialStartDate} schedules={schedules} />
     </div>
   );
 };

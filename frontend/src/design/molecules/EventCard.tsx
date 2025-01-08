@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import Heading from "../atoms/Heading";
 import Text from "../atoms/Text";
 
@@ -11,7 +11,7 @@ interface EventCardProps {
 
 const EventCard: React.FC<EventCardProps> = ({ title, time, description, location }) => {
   return (
-    <Card className="border-l-4 border-blue-500 bg-blue-50">
+    <Card className="border-l-4 border-blue-500 bg-blue-50 mt-2">
       <CardHeader className="p-2">
         <CardTitle>
           <Heading level="h4" className="font-semibold">

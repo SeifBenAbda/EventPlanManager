@@ -1,14 +1,13 @@
+import React from "react";
 import { cn } from "@/lib/utils";
-import { FC, HTMLAttributes } from "react";
 
-interface TextProps extends HTMLAttributes<HTMLParagraphElement> {}
+interface TextProps {
+  children: React.ReactNode;
+  className?: string;
+}
 
-const Text: FC<TextProps> = ({ className, children, ...props }) => {
-  return (
-    <p className={cn("text-sm text-gray-700", className)} {...props}>
-      {children}
-    </p>
-  );
+const Text: React.FC<TextProps> = ({ children, className }) => {
+  return <p className={cn("text-sm", className)}>{children}</p>;
 };
 
 export default Text;

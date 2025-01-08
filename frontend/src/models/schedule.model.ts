@@ -10,5 +10,5 @@ export interface Schedule {
     start_time: string;
     end_time: string;
     location: string | undefined;
-    create_at: Date;
+    created_at: Date;
   }

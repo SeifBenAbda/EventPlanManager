@@ -1,17 +1,15 @@
-import { cn } from "@/lib/utils";
-import { FC, HTMLAttributes } from "react";
+import React from "react";
+import { cn } from "@/lib/utils"; // ShadCN utility for classNames
 
-interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
-  level?: "h1" | "h2" | "h3" | "h4" | "h5";
+interface HeadingProps {
+  level: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  children: React.ReactNode;
+  className?: string;
 }
 
-const Heading: FC<HeadingProps> = ({ level = "h3", className, children, ...props }) => {
-  const Component = level;
-  return (
-    <Component className={cn("font-bold", className)} {...props}>
-      {children}
-    </Component>
-  );
+const Heading: React.FC<HeadingProps> = ({ level, children, className }) => {
+  const Tag = level;
+  return <Tag className={cn("font-bold", className)}>{children}</Tag>;
 };
 
 export default Heading;
