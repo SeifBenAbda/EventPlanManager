@@ -27,11 +27,10 @@ export const getAllUsers = async (req: Request, res: Response) => {
         const client = await getClientPromise();
         const db = client.db('FWE-Project');
         const users = await db.collection('users').find().toArray();
-        const usersWithoutPasswords = users.map(user => {
-            const { password, ...userWithoutPassword } = user;
-            return userWithoutPassword;
-        });
-        res.status(200).json({ status: 200, users: usersWithoutPasswords });
+        for (const user of users) {
+            delete user.password;
+        }
+        res.status(200).json({ status: 200, users: users });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -60,8 +59,8 @@ export const getUserById = async (req: Request, res: Response) => {
             return;
         }
 
-        const { password, ...userWithoutPassword } = user;
-        res.status(200).json({ status: 200, user: userWithoutPassword });
+        delete user.password;
+        res.status(200).json({ status: 200, user: user });
     } catch (error) {
         errorHandler(res, error);
     }

@@ -1,0 +1,24 @@
+stages:
+  - lint
+
+variables:
+  NODE_VERSION: "18" # Set the Node.js version for consistency
+
+lint_backend:
+  stage: lint
+  image: node:${NODE_VERSION} # Use Node.js for backend linting
+  before_script:
+    - cd backend
+    - npm install
+  script:
+    - npm run lint
+
+lint_frontend:
+  stage: lint
+  image: node:${NODE_VERSION} # Use Node.js for frontend linting
+  before_script:
+    - npm install -g pnpm
+    - cd frontend
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm run lint

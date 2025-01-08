@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
-import { scheduler } from 'timers/promises';
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
