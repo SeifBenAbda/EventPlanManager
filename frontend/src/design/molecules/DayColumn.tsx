@@ -21,9 +21,9 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules }) => {
   return (
     <div className="p-2 m-0 border-r">
       <Heading level="h3" className="mb-2 text-center ">
-      {day}
+        {day}
       </Heading>
-      <Heading level="h3" className="mb-2 text-center font-semibold">
+      <Heading level="h3" className="mb-2 pb-2 text-center font-semibold border-b">
         {formattedDate}
       </Heading>
       {filteredSchedules.length > 0 ? (
