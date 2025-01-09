@@ -32,6 +32,35 @@ export const getAllSchedules = async (req: Request, res: Response) => {
     }
 }
 
+export const getSchedulesById = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { scheduleId } = req.params;
+
+    if (!scheduleId) {
+        res.status(400).json({ status: 400, message: 'Schedule Id is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db('FWE-Project');
+        const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
+
+        if (!schedule) {
+            res.status(404).json({ status: 404, message: 'Schedule not found' });
+            return;
+        }
+
+        res.status(200).json({ status: 200, schedule: schedule });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
 export const getSchedulesByUserID = async (req: Request, res: Response) => {
     if (req.method !== 'GET') {
         res.status(405).json({ status: 405, message: 'Method not allowed' });
@@ -54,7 +83,9 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
             res.status(404).json({ status: 404, message: 'User not found' });
             return;
         }
-        const schedulesOfUser = await db.collection('schedules').find({user_id: userId}).toArray();
+
+        const schedulesOfUser = await db.collection('schedules').find({ participants: { $all: [userId] } }).toArray();
+
         res.status(200).json({ status: 200, schedules: schedulesOfUser });
     } catch (error) {
         errorHandler(res, error);
