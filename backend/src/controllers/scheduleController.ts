@@ -104,7 +104,6 @@ export const createSchedule = async (req: Request, res: Response) => {
         return;
     }
 
-
     if (!participants || participants.length === 0 || !title || !description || !startTime || !endTime) {
         res.status(400).json({ status: 400, message: 'participants, title, description, start time and end time are required' });
         return;
@@ -149,7 +148,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
     }
 
     const { scheduleId } = req.params;
-    const { newTitle, newDescription, newStartTime, newEndTime, newLocation, callerRole} = req.body;
+    const { participants, title, description, startTime, endTime, location, callerRole} = req.body;
 
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
@@ -161,7 +160,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
         return;
     }
 
-    if (!newTitle && !newDescription && !newStartTime && !newEndTime && !newLocation) {
+    if (!participants && !title && !description && !startTime && !endTime && !location) {
         res.status(400).json({ status: 400, message: 'At least one field is required' });
         return;
     }
@@ -171,24 +170,35 @@ export const updateSchedule = async (req: Request, res: Response) => {
         const db = client.db('FWE-Project');
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
+        const participantsArray = []
+
+        for (let i = 0; i < participants.length; i++) {
+            const user = await db.collection('users').findOne({ _id: new ObjectId(participants[i]) });
+            if (!user) {
+                res.status(404).json({ status: 404, message: 'User not found' });
+                return;
+            }
+            participantsArray.push(participants[i]);
+        }
+
         if (!schedule) {
             res.status(404).json({ status: 404, message: 'Schedule not found' });
             return;
         }
 
         const updatedSchedule = {
-            title: newTitle || schedule.title,
-            user_id: schedule.user_id,
-            description : newDescription || schedule.description,
-            start_time: newStartTime || schedule.start_time,
-            end_time: newEndTime || schedule.end_time,
-            location: newLocation || schedule.location,
-            created_at: schedule.created_at
+            participants: participantsArray || schedule.participants,
+            title: title || schedule.title,
+            description : description || schedule.description,
+            start_time: startTime || schedule.start_time,
+            end_time: endTime || schedule.end_time,
+            location: location || schedule.location,
+            created_at: schedule.created_at,
+            created_by: schedule.created_by
         }
 
         await db.collection('schedules').updateOne({ _id: new ObjectId(scheduleId) }, { $set: updatedSchedule });
-        res.status(200).json({ status: 200, schedule: { _id: new ObjectId(scheduleId) , user_id: schedule.user_id, title: newTitle, description: newDescription , 
-                                                    start_time: newStartTime, end_time: newEndTime, created_at: schedule.created_at} });
+        res.status(200).json({ status: 200, schedule: updatedSchedule });
     } catch (error) {
         errorHandler(res, error);
     }
