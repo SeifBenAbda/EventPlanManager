@@ -12,6 +12,7 @@ export const verifyToken = (req: Request, res: Response, next: NextFunction) => 
         if (token) {
             user = jwt.verify(token, process.env.JWT_SECRET as string) as jwt.JwtPayload;
             req.body.callerRole = user.role;
+            req.body.callerId = user.id;
             return next();
             
         } else {
