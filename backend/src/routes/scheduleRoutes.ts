@@ -1,6 +1,7 @@
 import express from "express";
 import { 
     getAllSchedules,
+    getSchedulesById,
     getSchedulesByUserID,
     updateSchedule,
     deleteSchedule,
@@ -11,7 +12,8 @@ import { verifyToken } from "../../lib/verifyToken";
 const router = express.Router();
 
 router.get("/", verifyToken, getAllSchedules);
-router.get("/:userId", verifyToken, getSchedulesByUserID);
+router.get("/:scheduleId", verifyToken, getSchedulesById);
+router.get("/user/:userId", verifyToken, getSchedulesByUserID);
 router.post("/", verifyToken, createSchedule);
 router.delete("/:scheduleId", verifyToken, deleteSchedule);
 router.put("/:scheduleId", verifyToken, updateSchedule);
