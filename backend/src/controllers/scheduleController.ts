@@ -87,7 +87,7 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
             return;
         }
 
-        const schedulesOfUser = await db.collection('schedules').find({ participants: { $all: [userId] } }).toArray();
+        const schedulesOfUser = await db.collection('schedules').find({ participants: { $elemMatch: { _id: new ObjectId(userId) } } }).toArray();
 
         res.status(200).json({ status: 200, schedules: schedulesOfUser });
     } catch (error) {
@@ -124,7 +124,8 @@ export const createSchedule = async (req: Request, res: Response) => {
                 res.status(404).json({ status: 404, message: 'User not found' });
                 return;
             }
-            participantsArray.push(participants[i]);
+            delete user.password;
+            participantsArray.push(user);
         }
 
         const new_id = new ObjectId();
@@ -183,7 +184,8 @@ export const updateSchedule = async (req: Request, res: Response) => {
                 res.status(404).json({ status: 404, message: 'User not found' });
                 return;
             }
-            participantsArray.push(participants[i]);
+            delete user.password;
+            participantsArray.push(user);
         }
 
         if (!schedule) {
