@@ -29,7 +29,7 @@ lint:
   image: node:${NODE_VERSION} # Use Node.js for backend linting
   script:
     - cd backend && npm install && npm run lint
-    - cd frontend && pnpm install --frozen-lockfile && npm run lint
+    - cd ../frontend && pnpm install --frozen-lockfile && npm run lint
 
 # integration test backend:
 #   stage: test
