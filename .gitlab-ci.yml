@@ -12,7 +12,7 @@ variables:
 
 stages:
   - test
-  - build
+  # - build
 
 # before_script:
 #   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
@@ -25,20 +25,13 @@ lint:
     - cd backend && npm install && npm run lint
     - cd ../frontend && pnpm install --frozen-lockfile && npm run lint
 
-build:
-  stage: build
+integration test:
+  stage: test
+  image: node:${NODE_VERSION} # Use Node.js for backend testing
   script:
-    - docker-compose build
+    - cd backend && npm install && npm run test
 
-# integration test backend:
-#   stage: test
-#   image: node:${NODE_VERSION} # Use Node.js for backend testing
-#   needs:
-#     - build_backend
-#   # before_script:
-#   #   - cd backend
-#   #   - npm install
+# build:
+#   stage: build
 #   script:
-#     - npm run test
-
-
+#     - docker-compose build
