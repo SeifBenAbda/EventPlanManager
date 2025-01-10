@@ -31,7 +31,8 @@ export const login = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ username });
 
         if (!user) {
