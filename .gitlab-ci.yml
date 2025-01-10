@@ -1,24 +1,59 @@
 stages:
-  - lint
+  - build
+  - test
 
 variables:
   NODE_VERSION: "18" # Set the Node.js version for consistency
 
-lint_backend:
-  stage: lint
-  image: node:${NODE_VERSION} # Use Node.js for backend linting
+build_backend:
+  stage: build
+  image: node:${NODE_VERSION} # Use Node.js for backend building
   before_script:
     - cd backend
     - npm install
   script:
-    - npm run lint
+    - npm run build
 
-lint_frontend:
-  stage: lint
-  image: node:${NODE_VERSION} # Use Node.js for frontend linting
+build_frontend:
+  stage: build
+  image: node:${NODE_VERSION} # Use Node.js for frontend building
   before_script:
     - npm install -g pnpm
     - cd frontend
     - pnpm install --frozen-lockfile
+  script:
+    - pnpm run build
+
+lint_backend:
+  stage: test
+  image: node:${NODE_VERSION} # Use Node.js for backend linting
+  needs:
+    - build_backend
+  # before_script:
+  #   - cd backend
+  #   - npm install
+  script:
+    - npm run lint
+
+integration test backend:
+  stage: test
+  image: node:${NODE_VERSION} # Use Node.js for backend testing
+  needs:
+    - build_backend
+  # before_script:
+  #   - cd backend
+  #   - npm install
+  script:
+    - npm run test
+
+lint_frontend:
+  stage: test
+  image: node:${NODE_VERSION} # Use Node.js for frontend linting
+  needs:
+    - build_frontend
+  # before_script:
+  #   - npm install -g pnpm
+  #   - cd frontend
+  #   - pnpm install --frozen-lockfile
   script:
     - pnpm run lint
