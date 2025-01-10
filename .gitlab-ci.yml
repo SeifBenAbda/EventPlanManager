@@ -1,29 +1,18 @@
-stages:
-  - build
-  - test
+image: docker:20.10.16
+
+services:
+  - docker:20.10.16-dind
 
 variables:
   NODE_VERSION: "18" # Set the Node.js version for consistency
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_HOST: "tcp://docker:2376"
+  DOCKER_REGISTRY: $CI_REGISTRY
 
-# build_backend:
-#   stage: build
-#   image: node:${NODE_VERSION} # Use Node.js for backend building
-#   before_script:
-#     - cd backend
-#     - npm install
-#   script:
-#     - npm run build
-
-# build_frontend:
-#   stage: build
-#   image: node:${NODE_VERSION} # Use Node.js for frontend building
-#   before_script:
-#     - npm install -g pnpm
-#     - cd frontend
-#     - pnpm install --frozen-lockfile
-#   script:
-#     - pnpm run build
-
+stages:
+  - test
+  - build
+  
 lint:
   stage: test
   image: node:${NODE_VERSION} # Use Node.js for backend linting
@@ -31,6 +20,12 @@ lint:
     - npm install -g pnpm
     - cd backend && npm install && npm run lint
     - cd ../frontend && pnpm install --frozen-lockfile && npm run lint
+
+build:
+  stage: build
+  script:
+    - docker compose build
+    - docker compose push
 
 # integration test backend:
 #   stage: test
