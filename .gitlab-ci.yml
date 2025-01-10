@@ -6,7 +6,7 @@ services:
 variables:
   NODE_VERSION: "18" # Set the Node.js version for consistency
   DOCKER_TLS_CERTDIR: ""
-  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_HOST: "tcp://docker:2376"
   DOCKER_REGISTRY: $CI_REGISTRY
 
 stages:
