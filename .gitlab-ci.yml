@@ -31,7 +31,7 @@ integration test:
   script:
     - cd backend && npm install && npm run test
   environment:
-    MONGODB_URI=mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/
+    MONGODB_URI=mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net
     JWT_SECRET=my_secret_key
     NODE_ENV=development
 
