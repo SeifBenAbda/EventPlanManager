@@ -24,7 +24,8 @@ export const getAllSchedules = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedules = await db.collection('schedules').find().toArray();
         res.status(200).json({ status: 200, schedules: schedules });
     } catch (error) {
@@ -47,7 +48,8 @@ export const getSchedulesById = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         if (!schedule) {
@@ -76,7 +78,8 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
@@ -111,7 +114,8 @@ export const createSchedule = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const participantsArray = []
 
         for (let i = 0; i < participants.length; i++) {
@@ -167,7 +171,8 @@ export const updateSchedule = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         const participantsArray = []
@@ -225,7 +230,8 @@ export const deleteSchedule = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         if (!schedule) {
