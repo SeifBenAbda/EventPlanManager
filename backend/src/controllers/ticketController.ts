@@ -128,12 +128,12 @@ export const updateTicket = async (req: Request, res: Response) => {
             return;
         }
 
-        if (newStatus && newStatus != "open" && newStatus != "closed" ) {
+        if (newStatus && newStatus !== "open" && newStatus !== "closed" ) {
             res.status(400).json({ status: 400, message: 'Status: Invalid value.'});
             return;
         }
 
-        if (newStatus && newStatus == ticket.status ) {
+        if (newStatus && newStatus === ticket.status ) {
             res.status(400).json({ status: 400, message: 'The new status is the same as the current status.'});
             return;
         }
