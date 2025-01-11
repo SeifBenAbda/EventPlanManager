@@ -44,3 +44,11 @@ export function insertTestUser(db: Db) {
 export function insertTestSchedule(db: Db) {
     db.collection('schedules').insertMany([ schedule1, schedule2 ]);
 }
+
+export function deleteTestUser(db: Db) {
+    db.collection('users').deleteMany({});
+}
+
+export function deleteTestSchedule(db: Db) {
+    db.collection('schedules').deleteMany({});
+}
