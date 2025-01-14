@@ -24,7 +24,8 @@ export const getAllTickets = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const tickets = await db.collection('tickets').find().toArray();
         res.status(200).json({ status: 200, tickets: tickets });
     } catch (error) {
@@ -47,7 +48,8 @@ export const getTicketsByUserId = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
@@ -55,7 +57,7 @@ export const getTicketsByUserId = async (req: Request, res: Response) => {
             return;
         }
 
-        const ticketsOfUser = await db.collection('tickets').find({ created_by: new ObjectId(userId) }).toArray();
+        const ticketsOfUser = await db.collection('tickets').find({ 'created_by._id': new ObjectId(userId) }).toArray();
 
         res.status(200).json({ status: 200, tickets: ticketsOfUser });
     } catch (error) {
@@ -77,14 +79,20 @@ export const createTicket = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
+
+        const user = await db.collection('users').findOne({ _id: new ObjectId(req.body.callerId) });
+        if (user) {
+            delete user.password;
+        }
 
         const new_title = title;
         const new_description = description;
         const new_status = "open";
         const new_id = new ObjectId();
         const created_at = new Date();
-        const created_by = new ObjectId(req.body.callerId);
+        const created_by = user;
         const assigned_at = null;
 
         await db.collection('tickets').insertOne({ _id: new_id, title: new_title, description: new_description, status: new_status, created_at: created_at, created_by: created_by, assigned_at: assigned_at});
@@ -101,7 +109,7 @@ export const updateTicket = async (req: Request, res: Response) => {
     }
 
     const { ticketId } = req.params;
-    const { newTitle, newDescription, newAssignedAt, newStatus, callerRole } = req.body;
+    const { title, description, assigned_at, status, callerRole } = req.body;
 
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
@@ -113,14 +121,15 @@ export const updateTicket = async (req: Request, res: Response) => {
         return;
     }
 
-    if (!newTitle && !newDescription && !newStatus && !newAssignedAt) {
+    if (!title && !description && !status && !assigned_at) {
         res.status(400).json({ status: 400, message: 'At least one field is required' });
         return;
     }
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const ticket = await db.collection('tickets').findOne({ _id: new ObjectId(ticketId) });
 
         if (!ticket) {
@@ -128,19 +137,19 @@ export const updateTicket = async (req: Request, res: Response) => {
             return;
         }
 
-        if (newStatus && newStatus !== "open" && newStatus !== "closed" ) {
+        if (status && status !== "open" && status !== "closed" ) {
             res.status(400).json({ status: 400, message: 'Status: Invalid value.'});
             return;
         }
 
-        if (newStatus && newStatus === ticket.status ) {
+        if (status && status === ticket.status ) {
             res.status(400).json({ status: 400, message: 'The new status is the same as the current status.'});
             return;
         }
 
         let user = null;
-        if (newAssignedAt) {
-            user = await db.collection('users').findOne({ _id: new ObjectId(newAssignedAt) });
+        if (assigned_at) {
+            user = await db.collection('users').findOne({ _id: new ObjectId(assigned_at) });
             if (!user) {
                 res.status(404).json({ status: 404, message: 'User not found' });
                 return;
@@ -148,16 +157,16 @@ export const updateTicket = async (req: Request, res: Response) => {
         }      
 
         const updatedTicket = {
-            title: newTitle || ticket.title,
-            description: newDescription || ticket.description,
+            title: title || ticket.title,
+            description: description || ticket.description,
             created_by: ticket.created_by,
-            status: newStatus || ticket.status,
+            status: status || ticket.status,
             created_at: ticket.created_at,
-            assigned_at: newAssignedAt || ticket.assigned_at
+            assigned_at: user || ticket.assigned_at
         }
 
         await db.collection('tickets').updateOne({ _id: new ObjectId(ticketId) }, { $set: updatedTicket });
-        res.status(200).json({ status: 200, ticket: updateTicket});
+        res.status(200).json({ status: 200, ticket: updatedTicket});
     } catch (error) {
         errorHandler(res, error);
     }
