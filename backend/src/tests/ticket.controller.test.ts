@@ -31,13 +31,9 @@ describe('Ticker Controller', () => {
         await client.connect();
         const db = client.db('FWE-Project-Test');
 
-        const countBefore = await db.collection('tickets').countDocuments();
-        console.log('Tickets before insert:', countBefore);
         // Insert test data
         insertTestUser(db);
         insertTestTicket(db);
-        const countAfter = await db.collection('tickets').countDocuments();
-        console.log('Tickets after insert:', countAfter);
 
         // Mock login
         const response = await agent.post('/auth/login').send({
@@ -51,15 +47,11 @@ describe('Ticker Controller', () => {
         const client = await getClientPromise();
         await client.connect();
         const db = client.db('FWE-Project-Test');
-
-        const countBefore = await db.collection('tickets').countDocuments();
-        console.log('Tickets before delete:', countBefore);
+        
         // Delete test data
         deleteTestUser(db);
         deleteTestTicket(db);
 
-        const countAfter = await db.collection('tickets').countDocuments();
-        console.log('Tickets after delete:', countAfter);
         // Close connection
         await client.close();
         server.close();
@@ -85,14 +77,16 @@ describe('Ticker Controller', () => {
             description: "testing"
         }).set('Cookie', cookie);
         expect(response.status).toBe(201);
-        expect(response.body.tickets).toBeDefined();
+        expect(response.body.ticket).toBeDefined();
+        expect(response.body.ticket.title).toBe("test");
     });
 
-    // test('should update ticket', async () => {
-    //     const response = await agent.put('/tickets/678272aed9ef769ba927ebab').send({
-    //         assigned_at: '6752cfa13e3dd6ae1cc756ec'
-    //     }).set('Cookie', cookie);
-    //     expect(response.status).toBe(200);
-    //     expect(response.body.tickets).toBeDefined();
-    // });
+    test('should update ticket', async () => {
+        const response = await agent.put('/tickets/678272aed9ef769ba927ebab').send({
+            assigned_at: '6752cfa13e3dd5ae1cc756ed'
+        }).set('Cookie', cookie);
+        expect(response.status).toBe(200);
+        expect(response.body.ticket).toBeDefined();
+        expect(response.body.ticket.assigned_at._id).toBe('6752cfa13e3dd5ae1cc756ed');
+    });
 });
