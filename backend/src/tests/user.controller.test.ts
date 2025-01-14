@@ -3,11 +3,20 @@ import app from '../../lib/appTest'
 import getClientPromise from '../../lib/mongodb';
 import { Server } from 'http';
 import dotenv from 'dotenv';
-import { insertTestUser, insertTestSchedule, deleteTestUser, deleteTestSchedule } from '../../lib/insertTestData';
+import { insertTestUser, insertTestSchedule } from '../../lib/insertTestData';
+import { Db } from 'mongodb';
 
 dotenv.config();
 
 process.env.NODE_ENV = 'test';
+
+function deleteTestUser(db: Db) {
+    db.collection('users').deleteMany({});
+}
+
+function deleteTestSchedule(db: Db) {
+    db.collection('schedules').deleteMany({});
+}
 
 describe('User Controller', () => {
     let agent: request.SuperTest<request.Test>;
