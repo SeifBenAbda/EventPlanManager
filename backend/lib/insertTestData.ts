@@ -37,10 +37,32 @@ const schedule2 = {
     createdBy: 'admin'
 }
 
+const ticket1 = {
+    _id: new ObjectId('678272aed9ef769ba927ebab'),
+    title: "test",
+    description: "testing",
+    status: "open",
+    created_by: user1,
+    assigned_at: user2
+}
+
+const ticket2 = {
+    _id: new ObjectId('678272aed9ef769ba927ebac'),
+    title: "test",
+    description: "testing",
+    status: "closed",
+    created_by: user1,
+    assigned_at: user2
+}
+
 export function insertTestUser(db: Db) {
     db.collection('users').insertMany([ user1, user2 ]);
 }
 
 export function insertTestSchedule(db: Db) {
     db.collection('schedules').insertMany([ schedule1, schedule2 ]);
+}
+
+export function insertTestTicket(db: Db) {
+    db.collection('tickets').insertMany([ ticket1, ticket2 ]);
 }

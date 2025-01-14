@@ -47,7 +47,8 @@ export const getTicketsByUserId = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
@@ -157,7 +158,7 @@ export const updateTicket = async (req: Request, res: Response) => {
         }
 
         await db.collection('tickets').updateOne({ _id: new ObjectId(ticketId) }, { $set: updatedTicket });
-        res.status(200).json({ status: 200, ticket: updateTicket});
+        res.status(200).json({ status: 200, ticket: updatedTicket});
     } catch (error) {
         errorHandler(res, error);
     }
