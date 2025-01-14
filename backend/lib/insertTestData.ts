@@ -43,7 +43,7 @@ const ticket1 = {
     description: "testing",
     status: "open",
     created_by: user1,
-    assigned_at: user2
+    assigned_at: null
 }
 
 const ticket2 = {
@@ -52,7 +52,7 @@ const ticket2 = {
     description: "testing",
     status: "closed",
     created_by: user1,
-    assigned_at: user2
+    assigned_at: null
 }
 
 export function insertTestUser(db: Db) {
