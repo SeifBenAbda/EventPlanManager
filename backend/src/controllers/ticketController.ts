@@ -183,7 +183,15 @@ export const updateTicket = async (req: Request, res: Response) => {
             if (!user) {
                 res.status(404).json({ status: 404, message: 'User not found' });
                 return;
+            } 
+            
+            if (user.role !== 'admin') {
+                res.status(400).json({ status: 400, message: 'Assigned user is not an admin' });
+                return;
             }
+
+            delete user.password;
+            
         }      
 
         const updatedTicket = {
