@@ -64,6 +64,13 @@ describe('Ticker Controller', () => {
         expect(response.body.tickets.length).toBe(2);
     });
 
+    test('should get ticket by id', async () => {
+        const response = await agent.get('/tickets/678272aed9ef769ba927ebab').set('Cookie', cookie);
+        expect(response.status).toBe(200);
+        expect(response.body.ticket).toBeDefined();
+        expect(response.body.ticket.title).toBe('test');
+    });
+
     test('should get all tickets by user id', async () => {
         const response = await agent.get('/tickets/user/6752cfa13e3dd6ae1cc756ec').set('Cookie', cookie);
         expect(response.status).toBe(200);
