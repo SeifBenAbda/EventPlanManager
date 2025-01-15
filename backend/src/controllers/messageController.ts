@@ -55,7 +55,7 @@ export const createMessage = async (req: Request, res: Response) => {
         return;
     }
 
-    const { message} = req.body;
+    const { message } = req.body;
     if (!message) {
         res.status(400).json({ status: 400, message: 'Message is required' });
         return;
@@ -66,16 +66,21 @@ export const createMessage = async (req: Request, res: Response) => {
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
         const ticket = await db.collection('tickets').findOne({ _id: new ObjectId(ticketId) });
+        const sender = await db.collection('users').findOne({ _id: new ObjectId(req.body.callerId) });
 
         if (!ticket) {
             res.status(404).json({ status: 404, message: 'Ticket not found' });
             return;
         }
 
+        if (!sender) {
+            res.status(404).json({ status: 404, message: 'Sender not found' });
+            return;
+        }
+
         const new_message = message;
         const new_id = new ObjectId();
         const created_at = new Date();
-        const sender = new ObjectId(req.body.callerId);
 
         await db.collection('messages').insertOne({ _id: new_id, ticket: ticket, sender: sender, message: new_message, created_at: created_at});
         res.status(201).json({ status: 201, message: { _id: new_id, ticket: ticket, sender: sender, message: new_message, created_at: created_at} });
