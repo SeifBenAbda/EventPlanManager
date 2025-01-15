@@ -55,6 +55,30 @@ const ticket2 = {
     assigned_at: null
 }
 
+const message1 = {
+    _id: new ObjectId('678272aed9ef769ba927ebad'),
+    ticket: ticket1,
+    sender: user1,
+    message: "test",
+    created_at: new Date()
+}
+
+const message2 = {
+    _id: new ObjectId('678272aed9ef769ba927ebae'),
+    ticket: ticket1,
+    sender: user1,
+    message: "test1",
+    created_at: new Date()
+}
+
+const message3 = {
+    _id: new ObjectId('678272aed9ef769ba927ebaf'),
+    ticket: ticket2,
+    sender: user2,
+    message: "test2",
+    created_at: new Date()
+}
+
 export function insertTestUser(db: Db) {
     db.collection('users').insertMany([ user1, user2 ]);
 }
@@ -65,4 +89,8 @@ export function insertTestSchedule(db: Db) {
 
 export function insertTestTicket(db: Db) {
     db.collection('tickets').insertMany([ ticket1, ticket2 ]);
+}
+
+export function insertTestMessage(db: Db) {
+    db.collection('messages').insertMany([ message1, message2, message3 ]);
 }
