@@ -88,12 +88,12 @@ describe('Ticker Controller', () => {
         expect(response.body.ticket.title).toBe("test");
     });
 
-    test('should update ticket', async () => {
+    test('should update ticket with new assigned admin', async () => {
         const response = await agent.put('/tickets/678272aed9ef769ba927ebab').send({
-            assigned_at: '6752cfa13e3dd5ae1cc756ed'
+            assigned_at: '6752cfa13e3dd6ae1cc756ec'
         }).set('Cookie', cookie);
         expect(response.status).toBe(200);
         expect(response.body.ticket).toBeDefined();
-        expect(response.body.ticket.assigned_at._id).toBe('6752cfa13e3dd5ae1cc756ed');
+        expect(response.body.ticket.assigned_at._id).toBe('6752cfa13e3dd6ae1cc756ec');
     });
 });
