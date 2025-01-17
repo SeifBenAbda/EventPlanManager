@@ -20,10 +20,10 @@ const schedule1 = {
     participants: [user1._id, user2._id],
     title: "test",
     description: "testing",
-    startTime: "2022-01-01",
-    endTime: "2022-02-01",
+    start_time: "2022-01-01",
+    end_time: "2022-02-01",
     location: "here",
-    createdBy: 'admin'
+    created_by: '6752cfa13e3dd6ae1cc756ec'
 }
 
 const schedule2 = {
@@ -31,10 +31,10 @@ const schedule2 = {
     participants: [user2._id],
     title: "test",
     description: "testing",
-    startTime: "2022-01-01",
-    endTime: "2022-02-01",
+    start_time: "2022-01-01",
+    end_time: "2022-02-01",
     location: "here",
-    createdBy: 'admin'
+    created_by: '6752cfa13e3dd6ae1cc756ec'
 }
 
 const ticket1 = {
