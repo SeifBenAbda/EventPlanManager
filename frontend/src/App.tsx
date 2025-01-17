@@ -2,19 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import useAuth from './hooks/useAuth';
 import LoginPage from './pages/LoginPage';
-
 import Loading from './design/atoms/loading';
-
+import SchedulePage from './pages/SchedulePage';
 
 const App: React.FC = () => {
-  const { user, checkAuth } = useAuth(); // Use the hook to get user data and determine login state
-  const [loading, setLoading] = useState(true); // Add loading state
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 800); // Add state to track screen size
+  const { user, checkAuth } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 800);
 
   useEffect(() => {
     const initializeAuth = async () => {
-      await checkAuth(); // Check authentication state
-      setLoading(false); // Set loading to false once authentication is checked
+      await checkAuth();
+      setLoading(false);
     };
 
     initializeAuth();
@@ -35,14 +34,27 @@ const App: React.FC = () => {
     return <div style={{ textAlign: 'center', marginTop: '50%' }}>Mobile Version Coming Soon</div>;
   }
 
-  const isLoggedIn = Boolean(user); // Check if the user is logged in based on the hook
+  const isLoggedIn = Boolean(user);
 
   return (
     <Router>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
+        <Route 
+          path="/login" 
+          element={isLoggedIn ? <Navigate to="/home" replace /> : <LoginPage />} 
+        />
         
-        <Route path="*" element={<Navigate to={isLoggedIn ? "/home" : "/login"} />} />
+        {/* Add your protected routes here */}
+        <Route 
+          path="/home" 
+          element={isLoggedIn ? <SchedulePage /> : <Navigate to="/login" replace />} 
+        />
+        
+        {/* Catch all route */}
+        <Route 
+          path="*" 
+          element={<Navigate to={isLoggedIn ? "/home" : "/login"} replace />} 
+        />
       </Routes>
     </Router>
   );
