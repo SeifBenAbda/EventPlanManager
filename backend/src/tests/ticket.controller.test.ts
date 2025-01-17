@@ -94,6 +94,6 @@ describe('Ticker Controller', () => {
         }).set('Cookie', cookie);
         expect(response.status).toBe(200);
         expect(response.body.ticket).toBeDefined();
-        expect(response.body.ticket.assigned_at._id).toBe('6752cfa13e3dd6ae1cc756ec');
+        expect(response.body.ticket.assigned_at).toBe('6752cfa13e3dd6ae1cc756ec');
     });
 });

@@ -34,7 +34,7 @@ export const getMessagesByTicketId = async (req: Request, res: Response) => {
             return;
         }
 
-        const messages = await db.collection('messages').find({ 'ticket._id': new ObjectId(ticketId) }).toArray();
+        const messages = await db.collection('messages').find({ 'ticket': new ObjectId(ticketId) }).toArray();
 
         res.status(200).json({ status: 200, messages: messages });
     } catch (error) {
@@ -78,12 +78,12 @@ export const createMessage = async (req: Request, res: Response) => {
             return;
         }
 
-        const new_message = message;
-        const new_id = new ObjectId();
+        const id = new ObjectId();
         const created_at = new Date();
 
-        await db.collection('messages').insertOne({ _id: new_id, ticket: ticket, sender: sender, message: new_message, created_at: created_at});
-        res.status(201).json({ status: 201, message: { _id: new_id, ticket: ticket, sender: sender, message: new_message, created_at: created_at} });
+        const newMessage = { _id: id, ticket: ticket._id, sender: sender._id, message, created_at };
+        await db.collection('messages').insertOne(newMessage);
+        res.status(201).json({ status: 201, message: newMessage });
     } catch (error) {
         errorHandler(res, error);
     }

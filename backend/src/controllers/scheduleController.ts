@@ -87,7 +87,7 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
             return;
         }
 
-        const schedulesOfUser = await db.collection('schedules').find({ participants: { $elemMatch: { _id: new ObjectId(userId) } } }).toArray();
+        const schedulesOfUser = await db.collection('schedules').find({ participants: new ObjectId(userId) }).toArray();
 
         res.status(200).json({ status: 200, schedules: schedulesOfUser });
     } catch (error) {
@@ -101,13 +101,13 @@ export const createSchedule = async (req: Request, res: Response) => {
         return;
     }
 
-    const { participants, title, description, startTime, endTime, location, callerRole } = req.body;
+    const { participants, title, description, start_time, end_time, location, callerRole } = req.body;
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
         return;
     }
 
-    if (!participants || participants.length === 0 || !title || !description || !startTime || !endTime) {
+    if (!participants || participants.length === 0 || !title || !description || !start_time || !end_time) {
         res.status(400).json({ status: 400, message: 'participants, title, description, start time and end time are required' });
         return;
     }
@@ -125,14 +125,14 @@ export const createSchedule = async (req: Request, res: Response) => {
                 return;
             }
             delete user.password;
-            participantsArray.push(user);
+            participantsArray.push(user._id);
         }
 
         const new_id = new ObjectId();
         const new_title = title;
         const new_description = description;
-        const new_start_time = startTime;
-        const new_end_time = endTime;
+        const new_start_time = start_time;
+        const new_end_time = end_time;
         const new_location = location;
         const created_at = new Date();
         const created_by = new ObjectId(req.body.callerId);
@@ -153,7 +153,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
     }
 
     const { scheduleId } = req.params;
-    const { participants, title, description, startTime, endTime, location, callerRole} = req.body;
+    const { participants, title, description, start_time, end_time, location, callerRole} = req.body;
 
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
@@ -165,7 +165,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
         return;
     }
 
-    if (!participants && !title && !description && !startTime && !endTime && !location) {
+    if (!participants && !title && !description && !start_time && !end_time && !location) {
         res.status(400).json({ status: 400, message: 'At least one field is required' });
         return;
     }
@@ -185,7 +185,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
                 return;
             }
             delete user.password;
-            participantsArray.push(user);
+            participantsArray.push(user._id);
         }
 
         if (!schedule) {
@@ -197,8 +197,8 @@ export const updateSchedule = async (req: Request, res: Response) => {
             participants: participantsArray || schedule.participants,
             title: title || schedule.title,
             description : description || schedule.description,
-            start_time: startTime || schedule.start_time,
-            end_time: endTime || schedule.end_time,
+            start_time: start_time || schedule.start_time,
+            end_time: end_time || schedule.end_time,
             location: location || schedule.location,
             created_at: schedule.created_at,
             created_by: schedule.created_by

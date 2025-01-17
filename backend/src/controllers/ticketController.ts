@@ -87,7 +87,7 @@ export const getTicketsByUserId = async (req: Request, res: Response) => {
             return;
         }
 
-        const ticketsOfUser = await db.collection('tickets').find({ 'created_by._id': new ObjectId(userId) }).toArray();
+        const ticketsOfUser = await db.collection('tickets').find({ 'created_by': new ObjectId(userId) }).toArray();
 
         res.status(200).json({ status: 200, tickets: ticketsOfUser });
     } catch (error) {
@@ -115,18 +115,20 @@ export const createTicket = async (req: Request, res: Response) => {
         const user = await db.collection('users').findOne({ _id: new ObjectId(req.body.callerId) });
         if (user) {
             delete user.password;
+        } else {
+            res.status(404).json({ status: 404, message: 'User not found' });
+            return;
         }
 
-        const new_title = title;
-        const new_description = description;
-        const new_status = "open";
-        const new_id = new ObjectId();
+        const status = "open";
+        const _id = new ObjectId();
         const created_at = new Date();
-        const created_by = user;
+        const created_by = user._id;
         const assigned_at = null;
 
-        await db.collection('tickets').insertOne({ _id: new_id, title: new_title, description: new_description, status: new_status, created_at: created_at, created_by: created_by, assigned_at: assigned_at});
-        res.status(201).json({ status: 201, ticket: { _id: new_id, title: new_title, description: new_description, status: new_status, created_at: created_at, created_by: created_by, assigned_at: assigned_at } });
+        const newTicket = { _id: _id, title, description, status, created_at, created_by, assigned_at };
+        await db.collection('tickets').insertOne(newTicket);
+        res.status(201).json({ status: 201, ticket: newTicket });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -200,7 +202,7 @@ export const updateTicket = async (req: Request, res: Response) => {
             created_by: ticket.created_by,
             status: status || ticket.status,
             created_at: ticket.created_at,
-            assigned_at: user || ticket.assigned_at
+            assigned_at: user?._id || ticket.assigned_at
         }
 
         await db.collection('tickets').updateOne({ _id: new ObjectId(ticketId) }, { $set: updatedTicket });
