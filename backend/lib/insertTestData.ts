@@ -17,7 +17,7 @@ const user2 = {
 
 const schedule1 = {
     _id: new ObjectId('6752cfa13e3dd6ae1cc756ee'),
-    participants: [user1, user2],
+    participants: [user1._id, user2._id],
     title: "test",
     description: "testing",
     startTime: "2022-01-01",
@@ -28,7 +28,7 @@ const schedule1 = {
 
 const schedule2 = {
     _id: new ObjectId('6752cfa13e3dd6ae1cc756ef'),
-    participants: [user2],
+    participants: [user2._id],
     title: "test",
     description: "testing",
     startTime: "2022-01-01",
