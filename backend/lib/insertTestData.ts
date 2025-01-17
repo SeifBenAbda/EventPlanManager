@@ -57,24 +57,24 @@ const ticket2 = {
 
 const message1 = {
     _id: new ObjectId('678272aed9ef769ba927ebad'),
-    ticket: ticket1,
-    sender: user1,
+    ticket: ticket1._id,
+    sender: user1._id,
     message: "test",
     created_at: new Date()
 }
 
 const message2 = {
     _id: new ObjectId('678272aed9ef769ba927ebae'),
-    ticket: ticket1,
-    sender: user1,
+    ticket: ticket1._id,
+    sender: user1._id,
     message: "test1",
     created_at: new Date()
 }
 
 const message3 = {
     _id: new ObjectId('678272aed9ef769ba927ebaf'),
-    ticket: ticket2,
-    sender: user2,
+    ticket: ticket2._id,
+    sender: user2._id,
     message: "test2",
     created_at: new Date()
 }
