@@ -42,7 +42,7 @@ const ticket1 = {
     title: "test",
     description: "testing",
     status: "open",
-    created_by: user1,
+    created_by: user1._id,
     assigned_at: null
 }
 
@@ -51,7 +51,7 @@ const ticket2 = {
     title: "test",
     description: "testing",
     status: "closed",
-    created_by: user1,
+    created_by: user1._id,
     assigned_at: null
 }
 
