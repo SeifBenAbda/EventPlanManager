@@ -81,8 +81,8 @@ describe('Schedule Controller', () => {
             participants: ['6752cfa13e3dd5ae1cc756ed'],
             title: 'test',
             description: 'testing',
-            startTime: '2022-01-01',
-            endTime: '2022-02-01',
+            start_time: '2022-01-01',
+            end_time: '2022-02-01',
             location: 'here'
         }).set('Cookie', cookie);
         expect(response.status).toBe(201);
@@ -94,8 +94,8 @@ describe('Schedule Controller', () => {
             participants: ['6752cfa13e3dd5ae1cc756ed'],
             title: 'test',
             description: 'testing',
-            startTime: '2022-01-01',
-            endTime: '2022-02-01',
+            start_time: '2022-01-01',
+            end_time: '2022-02-01',
             location: 'here'
         }).set('Cookie', cookie);
         expect(response.status).toBe(200);

@@ -17,24 +17,24 @@ const user2 = {
 
 const schedule1 = {
     _id: new ObjectId('6752cfa13e3dd6ae1cc756ee'),
-    participants: [user1, user2],
+    participants: [user1._id, user2._id],
     title: "test",
     description: "testing",
-    startTime: "2022-01-01",
-    endTime: "2022-02-01",
+    start_time: "2022-01-01",
+    end_time: "2022-02-01",
     location: "here",
-    createdBy: 'admin'
+    created_by: '6752cfa13e3dd6ae1cc756ec'
 }
 
 const schedule2 = {
     _id: new ObjectId('6752cfa13e3dd6ae1cc756ef'),
-    participants: [user2],
+    participants: [user2._id],
     title: "test",
     description: "testing",
-    startTime: "2022-01-01",
-    endTime: "2022-02-01",
+    start_time: "2022-01-01",
+    end_time: "2022-02-01",
     location: "here",
-    createdBy: 'admin'
+    created_by: '6752cfa13e3dd6ae1cc756ec'
 }
 
 const ticket1 = {
@@ -42,7 +42,7 @@ const ticket1 = {
     title: "test",
     description: "testing",
     status: "open",
-    created_by: user1,
+    created_by: user1._id,
     assigned_at: null
 }
 
@@ -51,30 +51,30 @@ const ticket2 = {
     title: "test",
     description: "testing",
     status: "closed",
-    created_by: user1,
+    created_by: user1._id,
     assigned_at: null
 }
 
 const message1 = {
     _id: new ObjectId('678272aed9ef769ba927ebad'),
-    ticket: ticket1,
-    sender: user1,
+    ticket: ticket1._id,
+    sender: user1._id,
     message: "test",
     created_at: new Date()
 }
 
 const message2 = {
     _id: new ObjectId('678272aed9ef769ba927ebae'),
-    ticket: ticket1,
-    sender: user1,
+    ticket: ticket1._id,
+    sender: user1._id,
     message: "test1",
     created_at: new Date()
 }
 
 const message3 = {
     _id: new ObjectId('678272aed9ef769ba927ebaf'),
-    ticket: ticket2,
-    sender: user2,
+    ticket: ticket2._id,
+    sender: user2._id,
     message: "test2",
     created_at: new Date()
 }
