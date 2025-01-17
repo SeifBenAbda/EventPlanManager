@@ -14,7 +14,6 @@ const useAuth = () => {
       try {
         const userData: User|any = await fetchUserById(); // Get user data with valid token
         if (userData) {
-          console.log('User data:', userData);
           setUser(userData);
         } else {
           removeUserId(); // Token is invalid
