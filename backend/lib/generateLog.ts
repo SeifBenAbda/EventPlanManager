@@ -6,7 +6,8 @@ export function generateLog(
     target_id: ObjectId | null,
     endpoint: string,
     http_method: string,
-    http_status: number
+    http_status: number,
+    response: string
 ) {
     db.collection('logs').insertOne({
         timestamp: new Date(),
@@ -14,6 +15,7 @@ export function generateLog(
         target_id,
         endpoint,
         http_method,
-        http_status
+        http_status,
+        response
     });
 }
