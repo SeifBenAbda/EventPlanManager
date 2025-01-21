@@ -2,29 +2,38 @@ import React, { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Button from "../atoms/Button";
 import { Plus } from "lucide-react";
+import { Schedule } from "@/models/schedule.model";
 
 const AddEventDialog: React.FC<{ onAdd: (event: any) => void }> = ({ onAdd }) => {
-  const [formState, setFormState] = useState({
+  const [newEvent, setNewEvent] = useState<Schedule>({
+    _id: "", 
+    participants: [], 
     title: "",
-    date: "",
-    start_time: "",
-    end_time: "",
     description: "",
+    start_time: new Date(), 
+    end_time: new Date(),
+    location: "", 
+    created_at: new Date(), 
+    created_by: "",
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormState({ ...formState, [name]: value });
+    setNewEvent({ ...newEvent, [name]: value });
   };
 
   const handleSubmit = () => {
-    onAdd(formState);
-    setFormState({
+    onAdd(newEvent);
+    setNewEvent({
+      _id: "", 
+      participants: [], 
       title: "",
-      date: "",
-      start_time: "",
-      end_time: "",
       description: "",
+      start_time: new Date(), 
+      end_time: new Date(),
+      location: "", 
+      created_at: new Date(), 
+      created_by: "",
     });
   };
 
@@ -50,35 +59,28 @@ const AddEventDialog: React.FC<{ onAdd: (event: any) => void }> = ({ onAdd }) =>
             type="text"
             name="title"
             placeholder="Event Title"
-            value={formState.title}
+            value={newEvent.title}
             onChange={handleInputChange}
             className="input"
           />
           <input
-            type="date"
-            name="date"
-            value={formState.date}
-            onChange={handleInputChange}
-            className="input"
-          />
-          <input
-            type="time"
+            type="datetime-local"
             name="start_time"
-            value={formState.start_time}
+            value={new Date(newEvent.start_time).toISOString().slice(0, 16)}
             onChange={handleInputChange}
             className="input"
           />
           <input
-            type="time"
+            type="datetime-local"
             name="end_time"
-            value={formState.end_time}
+            value={new Date(newEvent.end_time).toISOString().slice(0, 16)}
             onChange={handleInputChange}
             className="input"
           />
           <textarea
             name="description"
             placeholder="Event Description"
-            value={formState.description}
+            value={newEvent.description}
             onChange={handleInputChange}
             className="textarea"
           />
