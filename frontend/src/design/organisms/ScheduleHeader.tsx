@@ -2,12 +2,13 @@
 import React from 'react';
 import Heading from "../atoms/Heading";
 import AddEventDialog from "../molecules/AddEventDialog";
+import { Schedule } from "../../models/schedule.model";
 
 interface ScheduleHeaderProps {
-  onAddSchedule: () => void; // Function to handle adding a schedule
+  onAddEvent: (newEvent: Schedule) => void; // Function to handle adding a schedule
 }
 
-const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({ onAddSchedule }) => {
+const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({ onAddEvent }) => {
 
   
   return (
@@ -15,7 +16,7 @@ const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({ onAddSchedule }) => {
       <Heading level="h1" className="text-xl">
         Schedule
       </Heading>
-      <AddEventDialog onAdd={onAddSchedule} />
+      <AddEventDialog onAdd={onAddEvent} />
     </div>
   );
 };
