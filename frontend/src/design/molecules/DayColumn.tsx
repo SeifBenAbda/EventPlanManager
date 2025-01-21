@@ -6,16 +6,17 @@ import { Schedule } from "../../models/schedule.model";
 interface DayColumnProps {
   date: Date; // Real date object for the column
   schedules: Schedule[]; // List of schedules
+  onUpdateEvent: (updatedEvent: Schedule) => void; // Pass to parent
 }
 
-const DayColumn: React.FC<DayColumnProps> = ({ date, schedules }) => {
+const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent }) => {
   // Format the date for the column header
   const formattedDate = format(date, "MM/dd"); // Example: "Mon, Jan 8"
   const day = format(date, "E"); // Example: "Mon"
 
   // Filter schedules for the specific column date
   const filteredSchedules = schedules.filter(
-    (schedule) => format(schedule.date, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
+    (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
   );
 
   return (
@@ -30,10 +31,8 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules }) => {
         filteredSchedules.map((schedule) => (
           <EventCard
             key={schedule._id}
-            title={schedule.title}
-            time={`${schedule.start_time} - ${schedule.end_time}`}
-            description={schedule.description}
-            location={schedule.location}
+            schedule={schedule}
+            onUpdateEvent={onUpdateEvent}
           />
       ))
       ) : ( 
