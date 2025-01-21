@@ -1,15 +1,23 @@
-import { Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Schedule } from "../../models/schedule.model";
 import Heading from "../atoms/Heading";
 import Text from "../atoms/Text";
+import EditEventDialog from "./EditEventDialog";
+import { format } from "date-fns";
 
 interface EventCardProps {
-  title: string;
-  time: string;
-  description: string;
-  location?: string;
+  schedule: Schedule;
+  onUpdateEvent: (updatedEvent: Schedule) => void;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ title, time, description, location }) => {
+const EventCard: React.FC<EventCardProps> = ({ schedule, onUpdateEvent }) => {
+  const { title, start_time, end_time, description, location } = schedule;
+
+  // Format the time dynamically
+  const formattedStartTime = format(start_time, "HH:mm");
+  const formattedEndTime = format(end_time, "HH:mm");
+  const time = `${formattedStartTime} - ${formattedEndTime}`;
+
   return (
     <Card className="border-l-4 border-blue-500 bg-blue-50 mt-2">
       <CardHeader className="p-2">
@@ -19,10 +27,11 @@ const EventCard: React.FC<EventCardProps> = ({ title, time, description, locatio
           </Heading>
         </CardTitle>
       </CardHeader>
-      <CardContent className="p-2">
+      <CardContent className="p-2 space-y-2">
         <Text className="font-semibold">{time}</Text>
         <Text>{description}</Text>
         {location && <Text className="italic text-gray-600">Location: {location}</Text>}
+        <EditEventDialog event={schedule} onSave={onUpdateEvent} />
       </CardContent>
     </Card>
   );
