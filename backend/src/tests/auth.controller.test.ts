@@ -3,7 +3,12 @@ import app from '../../lib/appTest'
 import getClientPromise from '../../lib/mongodb';
 import { Server } from 'http';
 import dotenv from 'dotenv';
-import { ObjectId } from 'mongodb';
+import { insertTestUser } from '../../lib/insertTestData';
+import { Db } from 'mongodb';
+
+function deleteTestUser(db: Db) {
+    db.collection('users').deleteMany({});
+}
 
 dotenv.config();
 
@@ -20,13 +25,11 @@ describe('Auth Controller', () => {
 
         // Insert a user to the database
         const client = await getClientPromise();
-            const db = client.db('FWE-Project-Test');
-            await db.collection('users').insertMany([{
-                _id: new ObjectId('6752cfa13e3dd6ae1cc756ec'),
-                username: 'admin',
-                password: '$2a$12$gW.xJoEa4lgWclFinAqxj.1Z4diLGA.907wH75G.bNu.q02wlFn/a',
-                role: 'admin'
-            }]);
+        await client.connect();
+        const db = client.db('FWE-Project-Test');
+
+        // Insert a user to the database
+        insertTestUser(db);
     });
 
     afterEach(async () => {
@@ -34,12 +37,10 @@ describe('Auth Controller', () => {
         const db = client.db('FWE-Project-Test');
 
         // Delete all users from the database
-        await db.collection('users').deleteMany({});
+        deleteTestUser(db);
 
         // Close the database connection
         await client.close();
-
-        // Close the server connection
         server.close();
     });
 
