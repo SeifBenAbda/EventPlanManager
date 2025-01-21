@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
+import { generateLog } from '../../lib/generateLog';
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
@@ -16,26 +17,31 @@ export const getMessagesByTicketId = async (req: Request, res: Response) => {
         return;
     }
 
-    const { ticketId } = req.params;
-
-    if (!ticketId) {
-        res.status(400).json({ status: 400, message: 'Ticket Id is required' });
-        return;
-    }
-
     try {
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
+
+        const { ticketId } = req.params;
+
+        if (!ticketId) {
+            generateLog(db, req.body.callerId, null, '/tickets/:ticketId/messages', 'GET', 400, 'ticketId field is required');
+            res.status(400).json({ status: 400, message: 'Ticket Id is required' });
+            return;
+        }
+    
+
         const ticket = await db.collection('tickets').findOne({ _id: new ObjectId(ticketId) });
 
         if (!ticket) {
+            generateLog(db, req.body.callerId, new ObjectId(ticketId), '/tickets/:ticketId/messages', 'GET', 404, 'Ticket not found');
             res.status(404).json({ status: 404, message: 'Ticket not found' });
             return;
         }
 
         const messages = await db.collection('messages').find({ 'ticket': new ObjectId(ticketId) }).toArray();
 
+        generateLog(db, req.body.callerId, new ObjectId(ticketId), '/tickets/:ticketId/messages', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, messages: messages });
     } catch (error) {
         errorHandler(res, error);

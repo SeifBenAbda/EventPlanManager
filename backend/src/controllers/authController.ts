@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import { serialize } from 'cookie';
 import dotenv from 'dotenv';
+import { generateLog } from '../../lib/generateLog';
 
 dotenv.config();
 
@@ -58,6 +59,7 @@ export const login = async (req: Request, res: Response) => {
             maxAge: 3600,
             path: '/'
         }));
+        generateLog(db, user._id, null, '/auth/login', 'POST', 200, 'Successfully logged in');
         res.status(200).json({ status: 200, _id: user._id });
     } catch (error) {
         errorHandler(res, error);
