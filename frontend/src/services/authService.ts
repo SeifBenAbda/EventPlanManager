@@ -1,27 +1,30 @@
+import { User } from "../models/user.model";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 if (!API_URL) {
   throw new Error('API_URL is not defined in the environment variables');
 }
 
-export const saveToken = (token: string) => {
-  localStorage.setItem('authToken', token);
+export const saveUserId = (userId: string) => {
+  localStorage.setItem('userId', userId);
 };
 
-export const getToken = (): string | null => {
-  return localStorage.getItem('authToken');
+export const getUserId = (): string | null => {
+  return localStorage.getItem('userId');
 };
 
-export const removeToken = () => {
-  localStorage.removeItem('authToken');
+export const removeUserId = () => {
+  localStorage.removeItem('userId');
 };
 
 export const loginUser = async (username: string, password: string) => {
-  const response = await fetch(`${API_URL}/auth/signin`, {
+  const response = await fetch(`${API_URL}/auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
+    credentials: 'include', // Add this line
     body: JSON.stringify({ username, password }),
   });
 
@@ -29,32 +32,34 @@ export const loginUser = async (username: string, password: string) => {
     throw new Error('Login failed');
   }
 
-  const { accessToken } = await response.json();
-  return { accessToken };
+  const user = await response.json();
+  
+  return user["_id"];
 };
 
-export const fetchUserData = async () => {
-  const token = getToken();
+export const fetchUserById = async (): Promise<User | null> => {
+  try {
+    const userId = getUserId();
+    if (userId) {
+      const response = await fetch(`${API_URL}/users/${userId}`, {
+        credentials: 'include',
+      });
 
-  if (!token) {
-    throw new Error('No token found');
-  }
+      if (!response.ok) return null;
 
-  try{
-    const response = await fetch(`${API_URL}/users/me`, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-      },
-    });
-    if (!response.ok) {
-      //throw new Error('Failed to fetch user data');
+      const data: any = await response.json();
+      // Ensure the data matches the User interface
+      const user: User = {
+        _id: data["user"]["_id"],
+        username: data["user"]["username"],
+        role: data["user"]["role"],
+        created_at: new Date(data["user"]["created_at"]),
+      };
+
+      return user;
     }
-  
-    return response.json();
-  }catch(e){
-    return null ;
+  } catch (err) {
+    return null;
   }
-
-  
+  return null;
 };

@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
-import { saveToken, getToken, removeToken, loginUser } from '../services/authService'; // Import loginUser
-import { fetchUserData } from '../services/apiService';
+import { loginUser, removeUserId, saveUserId } from '../services/authService'; // Import loginUser
+import { fetchUserById } from '../services/apiService';
 import { User } from '../models/user.model';
 
 interface AuthContextProps {
@@ -16,34 +16,30 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const token = getToken();
-    if (token) {
-      fetchUserData()
-        .then(data => setUser(data))
-        .catch(err => {
-          console.error(err);
-          removeToken(); // Clear token on error
-        });
-    }
+  useEffect( ()  => {
+     fetchUserById()
+      .then(data => setUser(data))
+      .catch(err => {
+        console.error(err);
+        removeUserId(); // Clear token on error
+      });
   }, []);
 
   const login = async (username: string, password: string) => {
     try {
-      const token = await loginUser(username, password);
-      saveToken(token.accessToken); // Save token received from loginUser
-      const userData = await fetchUserData(); // Fetch user data
+      const userId = await loginUser(username, password);
+      saveUserId(userId); // Save the user ID to local storage
+      const userData = await fetchUserById(); // Fetch user data
       setUser(userData);
       setError(null); // Clear any previous errors
     } catch (err) {
-      console.error('Login failed:', err);
       setError('Login failed. Please check your credentials.');
       throw err; // Rethrow the error to be handled in the component
     }
   };
 
   const logout = () => {
-    removeToken();
+    removeUserId();
     setUser(null);
   };
 

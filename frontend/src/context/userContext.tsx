@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { User } from '../models/user.model'; // Adjust the path as needed
 import { useMutation } from '@tanstack/react-query';
-import { createUser, updatePassword, updateUser } from '../services/apiService';
+
 
 interface UserContextType {
   user: User | null;
@@ -32,13 +32,13 @@ export const useUser = (): UserContextType => {
 export const useUpdateUser = () => {
   return useMutation({
     mutationFn: async ({
-      updatedUser,
-      newUserName
+      //updatedUser,
+      //newUserName
     }: {
       updatedUser: User;
       newUserName : string | null;
     }) => {
-      return await updateUser(updatedUser, newUserName);
+      //return await updateUser(updatedUser, newUserName);
     },
     // Optional: Define onSuccess, onError, etc.
     onSuccess: (data) => {
@@ -58,7 +58,7 @@ export const useCreateUser = () => {
     }: {
       user: User;
     }) => {
-      return await createUser(user);
+     // return await createUser(user);
     },
     // Optional: Define onSuccess, onError, etc.
     onSuccess: (data) => {
@@ -77,7 +77,7 @@ export const useUpdatePassword = () => {
     }: {
       newPassword : string | null;
     }) => {
-      return await updatePassword(newPassword);
+      //return await updatePassword(newPassword);
     },
     // Optional: Define onSuccess, onError, etc.
     onSuccess: (data) => {
