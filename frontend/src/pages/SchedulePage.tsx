@@ -51,9 +51,10 @@ const SchedulePage: React.FC = () => {
     _id: "",
     username: "",
     role: "",
+    created_at : new Date(),
   });
-  //const [schedules, setSchedules] = useState<Schedule[]>([]);
-  const [schedules, setSchedules] = useState<Schedule[]>(mockSchedules);
+  const [schedules, setSchedules] = useState<Schedule[]>([]);
+  //const [schedules, setSchedules] = useState<Schedule[]>(mockSchedules);
 
 
   const getWeekStartDate = (events: typeof schedules) => {
@@ -65,7 +66,6 @@ const SchedulePage: React.FC = () => {
     return startOfWeek(firstEventDate, { weekStartsOn: 1 }); // Monday as the start of the week
   };
   const initialStartDate = getWeekStartDate(schedules);
-  console.log("initial Date: " + initialStartDate);
 
   const getAllSchedules = async () => {
     try {
@@ -85,9 +85,10 @@ const SchedulePage: React.FC = () => {
   };
 
   const getUser = async () => {
-    const userId = localStorage.getItem("uid");
+    //const userId = localStorage.getItem("uid");
+    const userId = "6752cfa13e3dd6ae1cc756ec";
     if (!userId) {
-      setUser({ _id: "", username: "guest", role: "guest" });
+      setUser({ _id: "", username: "guest", role: "guest", created_at: new Date() });
       return;
     }
   
@@ -95,7 +96,7 @@ const SchedulePage: React.FC = () => {
       const response = await fetch(`http://localhost:4000/users/${userId}`);
       if (response.status === 401) {
         localStorage.clear();
-        navigate("/login");
+        //navigate("/login");
         return;
       }
       if (!response.ok) {
@@ -170,7 +171,7 @@ const SchedulePage: React.FC = () => {
     if (user.role === "admin") {
       getAllSchedules();
     } else if (user.role === "participant" && user._id) {
-      fetch("/api/schedules/user/" + user._id)
+      fetch("http://localhost:4000/schedules/user/" + user._id)
         .then((res) => res.json())
         .then((data) => setSchedules(data.schedules))
         .catch((error) => console.log(error.message));
