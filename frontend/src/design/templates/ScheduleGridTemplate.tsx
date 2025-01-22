@@ -8,14 +8,16 @@ interface ScheduleGridTemplateProps {
   schedules: Schedule[]; // List of all schedules
   onUpdateEvent: (updatedEvent: Schedule) => void; // Pass to parent
   onAddEvent: (newEvent: Schedule) => void; // Pass to parent
-  users: User[];
+  onDeleteEvent: (id: string) => void; // Pass to parent
+  allUsers: User[];
+  user: User;
 }
 
-const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules, users, onUpdateEvent, onAddEvent }) => {
+const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules, allUsers, onUpdateEvent, onAddEvent, onDeleteEvent, user }) => {
   return (
     <div className="p-6">
-      <ScheduleHeader onAddEvent={onAddEvent} users={users} />
-      <WeeklyGrid initialStartDate={initialStartDate} users={users}  schedules={schedules} onUpdateEvent={onUpdateEvent} />
+      <ScheduleHeader onAddEvent={onAddEvent} allUsers={allUsers} user={user}/>
+      <WeeklyGrid initialStartDate={initialStartDate} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user}/>
     </div>
   );
 };
