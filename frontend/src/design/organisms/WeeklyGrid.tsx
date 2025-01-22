@@ -2,21 +2,23 @@ import React, { useState } from "react";
 import { addDays, subDays } from "date-fns";
 import DayColumn from "../molecules/DayColumn";
 import { Schedule } from "../../models/schedule.model";
+import { User } from "../../models/user.model";
 import Heading from "../atoms/Heading";
 import Button from "../atoms/Button";
 import { ChevronRight, ChevronLeft } from "lucide-react"
 
 interface WeeklyGridProps {
   schedules: Schedule[];
+  users : User[];
   initialStartDate: Date;
   onUpdateEvent: (updatedEvent: Schedule) => void;
 }
 
-const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, initialStartDate, onUpdateEvent }) => {
+const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, users, initialStartDate, onUpdateEvent }) => {
   const [startDate, setStartDate] = useState(initialStartDate);
-
+  console.log("weekly grid:" + initialStartDate);  
   const weekDates = Array.from({ length: 7 }, (_, index) => addDays(startDate, index));
-
+  
   return (
     <div className="p-6 border rounded-lg h-max">
       {/* Header */}
@@ -37,7 +39,7 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, initialStartDate, on
       {/* Weekly Schedule Grid */}
       <div className="grid grid-cols-7 border-t">
         {weekDates.map((date) => (
-          <DayColumn key={date.toISOString()} date={date} schedules={schedules} onUpdateEvent={onUpdateEvent} />
+          <DayColumn key={date.toISOString()} date={date} users={users} schedules={schedules} onUpdateEvent={onUpdateEvent} />
         ))}
       </div>
     </div>
