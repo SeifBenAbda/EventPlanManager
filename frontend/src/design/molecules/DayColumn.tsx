@@ -8,10 +8,12 @@ interface DayColumnProps {
   date: Date; // Real date object for the column
   schedules: Schedule[]; // List of schedules
   onUpdateEvent: (updatedEvent: Schedule) => void; // Pass to parent
-  users: User[];
+  onDeleteEvent: (id: string) => void;
+  allUsers: User[];
+  user: User;
 }
 
-const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, users }) => {
+const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, allUsers, onDeleteEvent, user }) => {
   // Format the date for the column header
   const formattedDate = format(date, "MM/dd"); // Example: "Mon, Jan 8"
   const day = format(date, "E"); // Example: "Mon"
@@ -35,7 +37,9 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, u
             key={schedule._id}
             schedule={schedule}
             onUpdateEvent={onUpdateEvent}
-            users={users}
+            onDeleteEvent={onDeleteEvent}
+            allUsers={allUsers}
+            user={user}
           />
       ))
       ) : ( 
