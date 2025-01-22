@@ -10,7 +10,7 @@ import { useUser } from "../context/userContext";
 const SchedulePage: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useUser();
-  const [users, setUsers] = useState<User[]>([]);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [initialStartDate] = useState<Date>(
     startOfWeek(new Date(), { weekStartsOn: 1 })
@@ -36,6 +36,29 @@ const SchedulePage: React.FC = () => {
     }
   };
 
+  const getSchedulesByUser = async (userId: string) => {
+    try {
+      const response = await fetch(
+        `http://localhost:4000/schedules/user/${userId}`,
+        {
+          credentials: "include",
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`Failed to fetch schedules: ${response.statusText}`);
+      }
+      const data = await response.json();
+      console.log("Schedules:", data.schedules);
+      setSchedules(data.schedules);
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error fetching user:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  }
+
   const getAllUsers = async () => {
     try {
       const response = await fetch("http://localhost:4000/users/", {
@@ -45,7 +68,7 @@ const SchedulePage: React.FC = () => {
         throw new Error(`Failed to fetch users: ${response.statusText}`);
       }
       const data = await response.json();
-      setUsers(data.users);
+      setAllUsers(data.users);
     } catch (error) {
       if (error instanceof Error) {
         console.error("Error fetching user:", error.message);
@@ -71,12 +94,8 @@ const SchedulePage: React.FC = () => {
       if (!response.ok) {
         throw new Error(`Failed to update schedule: ${response.statusText}`);
       }
-      const updatedSchedule = await response.json();
-      setSchedules((prevSchedules) =>
-        prevSchedules.map((schedule) =>
-          schedule._id === updatedSchedule._id ? updatedSchedule : schedule
-        )
-      );
+      // Update the schedules list with the newly added schedule
+      getAllSchedules();
     } catch (error) {
       if (error instanceof Error) {
         console.error("Error updating schedule:", error.message);
@@ -110,6 +129,27 @@ const SchedulePage: React.FC = () => {
     }
   };
 
+  const handleDeleteEvent = async (id: string) => {
+    try {
+      const response = await fetch(`http://localhost:4000/schedules/${id}`, {
+        credentials: "include",
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to delete schedule: ${response.statusText}`);
+      }
+      // Update the schedules list with the newly added schedule
+      getAllSchedules();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error deleting schedule:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  }
+
+
   useEffect(() => {
     if (!user) {
       navigate("/login");
@@ -117,24 +157,23 @@ const SchedulePage: React.FC = () => {
       if (user.role === "admin") {
         getAllSchedules();
         getAllUsers();
-      } else if (user.role === "participant" && user._id) {
-        fetch("http://localhost:4000/schedules/user/" + user._id)
-          .then((res) => res.json())
-          .then((data) => setSchedules(data.schedules))
-          .catch((error) => console.log(error.message));
+      } else if (user.role === "user" && user._id) {
+        getSchedulesByUser(user._id);
       }
     }
   }, [user]);
 
   return (
     <div>
-      {users.length !== 0 && schedules.length !== 0 ? (
+      {user ? (
         <ScheduleGridTemplate
         initialStartDate={initialStartDate}
         schedules={schedules}
-        users={users}
+        allUsers={allUsers}
+        user={user}
         onUpdateEvent={handleUpdateEvent}
         onAddEvent={handleAddEvent}
+        onDeleteEvent={handleDeleteEvent}
       />
       ) : (
       <div className="flex justify-center items-center h-full w-full">
