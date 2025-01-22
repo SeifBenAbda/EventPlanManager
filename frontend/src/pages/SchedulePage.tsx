@@ -60,10 +60,10 @@ const SchedulePage: React.FC = () => {
       const response = await fetch(
         `http://localhost:4000/schedules/${updatedEvent._id}`,
         {
+          credentials: "include",
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
-            credentials: "include",
           },
           body: JSON.stringify(updatedEvent),
         }
@@ -90,10 +90,10 @@ const SchedulePage: React.FC = () => {
     try {
       console.log("New schedule:", newEvent);
       const response = await fetch("http://localhost:4000/schedules/", {
+        credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          credentials: "include",
         },
         body: JSON.stringify(newEvent),
       });

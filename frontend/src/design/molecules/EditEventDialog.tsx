@@ -9,7 +9,7 @@ import {
 import { Input } from "@/components/ui/input";
 import Button from "../atoms/Button";
 import { Schedule } from "../../models/schedule.model";
-import { User } from "../../models/user.model";
+  import { User } from "../../models/user.model";
 import { DialogTitle } from "@radix-ui/react-dialog";
 import { Pencil } from "lucide-react";
 
