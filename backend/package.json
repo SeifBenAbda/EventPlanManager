@@ -6,7 +6,7 @@
     "dev": "tsx watch src/index.ts",
     "start": "npx ts-node src/index.ts",
     "lint": "npx eslint src/**/*.ts --fix",
-    "test": "jest",
+    "test": "jest --runInBand",
     "build": "tsc"
   },
   "keywords": [],
