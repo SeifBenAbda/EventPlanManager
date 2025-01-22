@@ -2,14 +2,16 @@ import { format } from "date-fns";
 import Heading from "../atoms/Heading";
 import EventCard from "./EventCard";
 import { Schedule } from "../../models/schedule.model";
+import { User } from "../../models/user.model";
 
 interface DayColumnProps {
   date: Date; // Real date object for the column
   schedules: Schedule[]; // List of schedules
   onUpdateEvent: (updatedEvent: Schedule) => void; // Pass to parent
+  users: User[];
 }
 
-const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent }) => {
+const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, users }) => {
   // Format the date for the column header
   const formattedDate = format(date, "MM/dd"); // Example: "Mon, Jan 8"
   const day = format(date, "E"); // Example: "Mon"
@@ -33,6 +35,7 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent })
             key={schedule._id}
             schedule={schedule}
             onUpdateEvent={onUpdateEvent}
+            users={users}
           />
       ))
       ) : ( 
