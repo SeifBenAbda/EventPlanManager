@@ -9,12 +9,14 @@ import { ChevronRight, ChevronLeft } from "lucide-react"
 
 interface WeeklyGridProps {
   schedules: Schedule[];
-  users : User[];
+  allUsers : User[];
   initialStartDate: Date;
   onUpdateEvent: (updatedEvent: Schedule) => void;
+  onDeleteEvent: (id: string) => void;
+  user: User;
 }
 
-const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, users, initialStartDate, onUpdateEvent }) => {
+const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, initialStartDate, onUpdateEvent, onDeleteEvent, user }) => {
   const [startDate, setStartDate] = useState(initialStartDate);
   console.log("weekly grid:" + initialStartDate);  
   const weekDates = Array.from({ length: 7 }, (_, index) => addDays(startDate, index));
@@ -39,7 +41,7 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, users, initialStartD
       {/* Weekly Schedule Grid */}
       <div className="grid grid-cols-7 border-t">
         {weekDates.map((date) => (
-          <DayColumn key={date.toISOString()} date={date} users={users} schedules={schedules} onUpdateEvent={onUpdateEvent} />
+          <DayColumn key={date.toISOString()} date={date} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user}/>
         ))}
       </div>
     </div>
