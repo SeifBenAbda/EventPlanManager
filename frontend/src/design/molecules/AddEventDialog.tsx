@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import {
   Dialog,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -25,10 +26,14 @@ import { User } from "@/models/user.model";
 
 interface AddEventDialogProps {
   onAdd: (event: Schedule) => void;
-  users: User[];
+  allUsers: User[];
 }
 
-const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) => {
+const AddEventDialog: React.FC<AddEventDialogProps> = ({
+  onAdd,
+  allUsers = [],
+}) => {
+  const [open, setOpen] = useState(false); // State to manage dialog visibility
   const [newEvent, setNewEvent] = useState<Schedule>({
     _id: "",
     participants: [], // Array of ObjectId strings
@@ -41,7 +46,18 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
     created_by: "",
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const [errors, setErrors] = useState({
+    title: "",
+    description: "",
+    location: "",
+    participants: "",
+    start_time: "",
+    end_time: "",
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setNewEvent({ ...newEvent, [name]: value });
   };
@@ -62,8 +78,33 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
     }));
   };
 
+  const validateForm = () => {
+    const newErrors = {
+      title: newEvent.title.trim() ? "" : "Title is required.",
+      description: newEvent.description.trim()
+        ? ""
+        : "Description is required.",
+      location: newEvent.location.trim() ? "" : "Location is required.",
+      participants:
+        newEvent.participants.length > 0
+          ? ""
+          : "At least one participant is required.",
+      start_time: newEvent.start_time ? "" : "Start time is required.",
+      end_time: newEvent.end_time ? "" : "End time is required.",
+    };
+
+    setErrors(newErrors);
+    return !Object.values(newErrors).some((error) => error !== "");
+  };
+
   const handleSubmit = () => {
+    if (!validateForm()) {
+      return; // Prevent submission if validation fails
+    }
+
     onAdd(newEvent);
+
+    // Reset form and errors
     setNewEvent({
       _id: "",
       participants: [],
@@ -75,10 +116,21 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
       created_at: new Date(),
       created_by: "",
     });
+
+    setErrors({
+      title: "",
+      description: "",
+      location: "",
+      participants: "",
+      start_time: "",
+      end_time: "",
+    });
+
+    setOpen(false); // Close the dialog
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="flex items-center gap-2">
           <Plus /> Add Event
@@ -88,13 +140,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
         <DialogHeader>
           <DialogTitle>Add New Event</DialogTitle>
         </DialogHeader>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
-          className="flex flex-col gap-4"
-        >
+        <div className="flex flex-col gap-4">
           {/* Title */}
           <div className="flex flex-col gap-2">
             <Label htmlFor="title">Event Title</Label>
@@ -106,6 +152,9 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
               value={newEvent.title}
               onChange={handleInputChange}
             />
+            {errors.title && (
+              <p className="text-red-500 text-sm">{errors.title}</p>
+            )}
           </div>
 
           {/* Start Time */}
@@ -142,6 +191,9 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
               value={newEvent.description}
               onChange={handleInputChange}
             />
+            {errors.description && (
+              <p className="text-red-500 text-sm">{errors.description}</p>
+            )}
           </div>
 
           {/* Location */}
@@ -155,6 +207,9 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
               value={newEvent.location}
               onChange={handleInputChange}
             />
+            {errors.location && (
+              <p className="text-red-500 text-sm">{errors.location}</p>
+            )}
           </div>
 
           {/* Select Dropdown for Participants */}
@@ -167,8 +222,8 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
               <SelectContent>
                 <SelectGroup>
                   <SelectLabel>Team Members</SelectLabel>
-                  {users.length > 0 ? (
-                    users.map((user) => (
+                  {allUsers.length > 0 ? (
+                    allUsers.map((user) => (
                       <SelectItem key={user._id} value={user._id}>
                         {user.username}
                       </SelectItem>
@@ -181,11 +236,16 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
                 </SelectGroup>
               </SelectContent>
             </Select>
+            {errors.participants && (
+              <p className="text-red-500 text-sm">{errors.participants}</p>
+            )}
 
             {/* Display Selected Participants */}
             <div className="flex flex-wrap gap-2 mt-2">
               {newEvent.participants.map((participantId) => {
-                const participant = users.find((user) => user._id === participantId);
+                const participant = allUsers.find(
+                  (user) => user._id === participantId
+                );
                 return (
                   <div
                     key={participantId}
@@ -204,12 +264,10 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) =>
               })}
             </div>
           </div>
-
-          {/* Submit Button */}
-          <Button type="submit" className="w-full">
-            Add Event
-          </Button>
-        </form>
+        </div>
+        <DialogFooter>
+          <Button onClick={handleSubmit}>Add Event</Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
