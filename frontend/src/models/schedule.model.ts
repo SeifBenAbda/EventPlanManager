@@ -2,7 +2,7 @@ import { User } from "./user.model";
 
 export interface Schedule {
   _id: string;
-  participants: (string | User)[]; 
+  participants: string[]; 
   title: string; 
   description: string; 
   start_time: Date; 
