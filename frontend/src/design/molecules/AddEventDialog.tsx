@@ -14,7 +14,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -23,16 +23,15 @@ import { Plus } from "lucide-react";
 import { Schedule } from "@/models/schedule.model";
 import { User } from "@/models/user.model";
 
-// Update the props type for AddEventDialog
 interface AddEventDialogProps {
   onAdd: (event: Schedule) => void;
   users: User[];
 }
 
-const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = []}) => {
+const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = [] }) => {
   const [newEvent, setNewEvent] = useState<Schedule>({
     _id: "",
-    participants: [],
+    participants: [], // Array of ObjectId strings
     title: "",
     description: "",
     start_time: new Date(),
@@ -45,6 +44,22 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = []}) => 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setNewEvent({ ...newEvent, [name]: value });
+  };
+
+  const handleAddParticipant = (participantId: string) => {
+    setNewEvent((prev) => ({
+      ...prev,
+      participants: prev.participants.includes(participantId)
+        ? prev.participants // Prevent duplicates
+        : [...prev.participants, participantId],
+    }));
+  };
+
+  const handleRemoveParticipant = (participantId: string) => {
+    setNewEvent((prev) => ({
+      ...prev,
+      participants: prev.participants.filter((id) => id !== participantId),
+    }));
   };
 
   const handleSubmit = () => {
@@ -142,28 +157,54 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({ onAdd, users = []}) => 
             />
           </div>
 
+          {/* Select Dropdown for Participants */}
           <div className="flex flex-col gap-2">
-            {/* Select Dropdown for Participants */}
-            <Select>
+            <Label>Participants</Label>
+            <Select onValueChange={handleAddParticipant}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Add Participant" />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectLabel>Teamnames</SelectLabel>
-                  {users && users.length > 0 ? (
+                  <SelectLabel>Team Members</SelectLabel>
+                  {users.length > 0 ? (
                     users.map((user) => (
-                      <SelectItem key={user._id} value={user.username}>
+                      <SelectItem key={user._id} value={user._id}>
                         {user.username}
                       </SelectItem>
                     ))
                   ) : (
-                    <SelectItem disabled value="empty" >No participants available</SelectItem>
+                    <SelectItem disabled value="empty">
+                      No participants available
+                    </SelectItem>
                   )}
                 </SelectGroup>
               </SelectContent>
             </Select>
+
+            {/* Display Selected Participants */}
+            <div className="flex flex-wrap gap-2 mt-2">
+              {newEvent.participants.map((participantId) => {
+                const participant = users.find((user) => user._id === participantId);
+                return (
+                  <div
+                    key={participantId}
+                    className="flex items-center gap-1 px-2 py-1 bg-gray-200 rounded"
+                  >
+                    {participant?.username || "Unknown"}
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveParticipant(participantId)}
+                      className="text-red-500 hover:text-red-700"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
+
           {/* Submit Button */}
           <Button type="submit" className="w-full">
             Add Event
