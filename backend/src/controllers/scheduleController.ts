@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
-import { scheduler } from 'timers/promises';
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
@@ -25,9 +24,40 @@ export const getAllSchedules = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedules = await db.collection('schedules').find().toArray();
         res.status(200).json({ status: 200, schedules: schedules });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
+export const getSchedulesById = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    const { scheduleId } = req.params;
+
+    if (!scheduleId) {
+        res.status(400).json({ status: 400, message: 'Schedule Id is required' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
+        const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
+
+        if (!schedule) {
+            res.status(404).json({ status: 404, message: 'Schedule not found' });
+            return;
+        }
+
+        res.status(200).json({ status: 200, schedule: schedule });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -48,14 +78,17 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
             res.status(404).json({ status: 404, message: 'User not found' });
             return;
         }
-        const schedulesOfUser = await db.collection('schedules').find({user_id: userId}).toArray();
+
+        const schedulesOfUser = await db.collection('schedules').find({ participants: new ObjectId(userId) }).toArray();
+
         res.status(200).json({ status: 200, schedules: schedulesOfUser });
     } catch (error) {
         errorHandler(res, error);
@@ -68,39 +101,46 @@ export const createSchedule = async (req: Request, res: Response) => {
         return;
     }
 
-    const { userId, title, description, startTime, endTime, location, callerRole } = req.body;
+    const { participants, title, description, start_time, end_time, location, callerRole } = req.body;
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
         return;
     }
 
-    if (!userId || !title || !description || !startTime || !endTime) {
-        res.status(400).json({ status: 400, message: 'UserId, title, description, start time and end time are required' });
+    if (!participants || participants.length === 0 || !title || !description || !start_time || !end_time) {
+        res.status(400).json({ status: 400, message: 'participants, title, description, start time and end time are required' });
         return;
     }
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
-        const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
+        const participantsArray = []
 
-        if (!user) {
-            res.status(404).json({ status: 404, message: 'User not found' });
-            return;
+        for (let i = 0; i < participants.length; i++) {
+            const user = await db.collection('users').findOne({ _id: new ObjectId(participants[i]) });
+            if (!user) {
+                res.status(404).json({ status: 404, message: 'User not found' });
+                return;
+            }
+            delete user.password;
+            participantsArray.push(user._id);
         }
 
         const new_id = new ObjectId();
         const new_title = title;
         const new_description = description;
-        const new_start_time = startTime;
-        const new_end_time = endTime;
+        const new_start_time = start_time;
+        const new_end_time = end_time;
         const new_location = location;
         const created_at = new Date();
+        const created_by = new ObjectId(req.body.callerId);
 
-        await db.collection('schedules').insertOne({ _id: new_id, user_id: userId, title: new_title, description: new_description, 
-                                                    start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at });
-        res.status(201).json({ status: 201, schedule: { _id: new_id, user_id: userId, title: new_title, description: new_description, 
-                                                    start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at }});
+        await db.collection('schedules').insertOne({ _id: new_id, participants: participantsArray, title: new_title, description: new_description, 
+                                start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at, created_by: created_by });
+        res.status(201).json({ status: 201, schedule: { _id: new_id, participants: participantsArray, title: new_title, description: new_description, 
+                                start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at, created_by: created_by } });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -113,7 +153,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
     }
 
     const { scheduleId } = req.params;
-    const { newTitle, newDescription, newStartTime, newEndTime, newLocation, callerRole} = req.body;
+    const { participants, title, description, start_time, end_time, location, callerRole} = req.body;
 
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
@@ -125,15 +165,28 @@ export const updateSchedule = async (req: Request, res: Response) => {
         return;
     }
 
-    if (!newTitle && !newDescription && !newStartTime && !newEndTime && !newLocation) {
+    if (!participants && !title && !description && !start_time && !end_time && !location) {
         res.status(400).json({ status: 400, message: 'At least one field is required' });
         return;
     }
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
+
+        const participantsArray = []
+
+        for (let i = 0; i < participants.length; i++) {
+            const user = await db.collection('users').findOne({ _id: new ObjectId(participants[i]) });
+            if (!user) {
+                res.status(404).json({ status: 404, message: 'User not found' });
+                return;
+            }
+            delete user.password;
+            participantsArray.push(user._id);
+        }
 
         if (!schedule) {
             res.status(404).json({ status: 404, message: 'Schedule not found' });
@@ -141,18 +194,18 @@ export const updateSchedule = async (req: Request, res: Response) => {
         }
 
         const updatedSchedule = {
-            title: newTitle || schedule.title,
-            user_id: schedule.user_id,
-            description : newDescription || schedule.description,
-            start_time: newStartTime || schedule.start_time,
-            end_time: newEndTime || schedule.end_time,
-            location: newLocation || schedule.location,
-            created_at: schedule.created_at
+            participants: participantsArray || schedule.participants,
+            title: title || schedule.title,
+            description : description || schedule.description,
+            start_time: start_time || schedule.start_time,
+            end_time: end_time || schedule.end_time,
+            location: location || schedule.location,
+            created_at: schedule.created_at,
+            created_by: schedule.created_by
         }
 
         await db.collection('schedules').updateOne({ _id: new ObjectId(scheduleId) }, { $set: updatedSchedule });
-        res.status(200).json({ status: 200, schedule: { _id: new ObjectId(scheduleId) , user_id: schedule.user_id, title: newTitle, description: newDescription , 
-                                                    start_time: newStartTime, end_time: newEndTime, created_at: schedule.created_at} });
+        res.status(200).json({ status: 200, schedule: updatedSchedule });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -179,7 +232,8 @@ export const deleteSchedule = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         if (!schedule) {

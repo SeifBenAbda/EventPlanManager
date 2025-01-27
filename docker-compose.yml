@@ -1,5 +1,3 @@
-version: '3.7'
-
 services:
   frontend:
     build:
@@ -15,7 +13,8 @@ services:
       - '4000'
     ports:
       - '4000:4000'
-    env_file:
-      - ./backend/.env
+    environment:
+      - MONGODB_URI=mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/
+      - JWT_SECRET=my_secret_key
+      - NODE_ENV=development
     command: npm run start
-

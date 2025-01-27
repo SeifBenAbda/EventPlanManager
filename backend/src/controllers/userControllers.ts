@@ -25,13 +25,13 @@ export const getAllUsers = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const users = await db.collection('users').find().toArray();
-        const usersWithoutPasswords = users.map(user => {
-            const { password, ...userWithoutPassword } = user;
-            return userWithoutPassword;
-        });
-        res.status(200).json({ status: 200, users: usersWithoutPasswords });
+        for (const user of users) {
+            delete user.password;
+        }
+        res.status(200).json({ status: 200, users: users });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -52,7 +52,8 @@ export const getUserById = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
@@ -60,8 +61,8 @@ export const getUserById = async (req: Request, res: Response) => {
             return;
         }
 
-        const { password, ...userWithoutPassword } = user;
-        res.status(200).json({ status: 200, user: userWithoutPassword });
+        delete user.password;
+        res.status(200).json({ status: 200, user: user });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -86,7 +87,8 @@ export const createUser = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ username });
 
         if (user) {
@@ -114,7 +116,7 @@ export const updateUser = async (req: Request, res: Response) => {
     }
 
     const { userId } = req.params;
-    const { newUsername, newPassword, newRole, callerRole } = req.body;
+    const { username, password, role, callerRole } = req.body;
 
     if (callerRole !== 'admin') {
         res.status(403).json({ status: 403, message: 'Forbidden' });
@@ -126,14 +128,15 @@ export const updateUser = async (req: Request, res: Response) => {
         return;
     }
 
-    if (!newUsername && !newPassword && !newRole) {
+    if (!username && !password && !role) {
         res.status(400).json({ status: 400, message: 'At least one field is required' });
         return;
     }
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
@@ -142,14 +145,14 @@ export const updateUser = async (req: Request, res: Response) => {
         }
 
         const updatedUser = {
-            username: newUsername || user.username,
-            password: newPassword ? bcrypt.hashSync(newPassword, 12) : user.password,
-            role: newRole || user.role,
+            username: username || user.username,
+            password: password ? bcrypt.hashSync(password, 12) : user.password,
+            role: role || user.role,
             created_at: user.created_at
         }
 
         await db.collection('users').updateOne({ _id: new ObjectId(userId) }, { $set: updatedUser });
-        res.status(200).json({ status: 200, user: { _id: new ObjectId(userId) , username: newUsername, role: newRole , created_at: user.created_at} });
+        res.status(200).json({ status: 200, user: { _id: new ObjectId(userId) , username: username, role: role , created_at: user.created_at} });
     } catch (error) {
         errorHandler(res, error);
     }
@@ -176,7 +179,8 @@ export const deleteUser = async (req: Request, res: Response) => {
 
     try {
         const client = await getClientPromise();
-        const db = client.db('FWE-Project');
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {

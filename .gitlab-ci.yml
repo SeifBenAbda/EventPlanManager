@@ -1,0 +1,41 @@
+image: docker:20.10.16
+
+services:
+  - docker:20.10.16-dind
+
+variables:
+  NODE_VERSION: "18" # Set the Node.js version for consistency
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_HOST: "tcp://docker:2376"
+  DOCKER_REGISTRY: $CI_REGISTRY
+  DOCKER_DRIVER: overlay2
+
+stages:
+  - test
+  # - build
+
+# before_script:
+#   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+lint:
+  stage: test
+  image: node:${NODE_VERSION} # Use Node.js for backend linting
+  script:
+    - npm install -g pnpm
+    - cd backend && npm install && npm run lint
+    - cd ../frontend && pnpm install --frozen-lockfile && npm run lint
+
+integration test:
+  stage: test
+  image: node:${NODE_VERSION} # Use Node.js for backend testing
+  script:
+    - cd backend && npm install && npm run test
+  variables:
+    MONGODB_URI: "mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/"
+    JWT_SECRET: "my_secret_key"
+    NODE_ENV: "development"
+
+# build:
+#   stage: build
+#   script:
+#     - docker-compose build
