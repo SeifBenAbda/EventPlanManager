@@ -23,6 +23,7 @@ import { DialogTitle } from "@radix-ui/react-dialog";
 import { Pencil } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import Text from "../atoms/Text";
 
 interface EditEventDialogProps {
   event: Schedule;
@@ -219,7 +220,7 @@ const EditEventDialog: React.FC<EditEventDialogProps> = ({
               </SelectContent>
             </Select>
             {errors.participants && (
-              <p className="text-red-500 text-sm">{errors.participants}</p>
+              <Text className="text-red-500 text-sm">{errors.participants}</Text>
             )}
 
             {/* Display Selected Participants */}
@@ -234,13 +235,13 @@ const EditEventDialog: React.FC<EditEventDialogProps> = ({
                     className="flex items-center gap-1 px-2 py-1 bg-gray-200 rounded"
                   >
                     {participant?.username || "Unknown"}
-                    <button
-                      type="button"
+                    <Button
                       onClick={() => handleRemoveParticipant(participantId)}
                       className="text-red-500 hover:text-red-700"
+                      variant={"ghost"}
                     >
                       &times;
-                    </button>
+                    </Button>
                   </div>
                 );
               })}

@@ -3,6 +3,8 @@ import Heading from "../atoms/Heading";
 import EventCard from "./EventCard";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
+import Text from "../atoms/Text";
+
 
 interface DayColumnProps {
   date: Date; // Real date object for the column
@@ -43,7 +45,7 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
           />
       ))
       ) : ( 
-        <p className="text-sm text-gray-500 text-center">No Events</p> )
+        <Text className="text-sm text-gray-500 text-center">No Events</Text> )
     }
     </div>
   );
