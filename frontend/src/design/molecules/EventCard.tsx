@@ -19,13 +19,20 @@ interface EventCardProps {
 const EventCard: React.FC<EventCardProps> = ({ schedule, onUpdateEvent, allUsers, onDeleteEvent, user }) => {
   const { title, start_time, end_time, description, location } = schedule;
 
+  const startTimeDate = new Date(start_time);
+  const endTimeDate = new Date(end_time);
+
   // Format the time dynamically
   const formattedStartTime = format(start_time, "HH:mm");
   const formattedEndTime = format(end_time, "HH:mm");
   const time = `${formattedStartTime} - ${formattedEndTime}`;
 
+  const isPastEvent = endTimeDate < new Date();
+  console.log("start_time: " + endTimeDate);
+  console.log("new Date(): " + new Date());
+
   return (
-    <Card className="border-l-4 border-blue-500 bg-blue-50 mt-2">
+    <Card className={`border-l-4 ${isPastEvent ? 'border-gray-500 bg-gray-50' : 'border-blue-500 bg-blue-50'} mt-2`}>
       <CardHeader className="p-2">
         <CardTitle>
           <Heading level="h4" className="font-semibold">
