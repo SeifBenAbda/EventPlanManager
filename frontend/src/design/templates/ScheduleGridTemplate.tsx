@@ -11,13 +11,14 @@ interface ScheduleGridTemplateProps {
   onDeleteEvent: (id: string) => void; // Pass to parent
   allUsers: User[];
   user: User;
+  getUserbyId: (id: string) => Promise<User>;
 }
 
-const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules, allUsers, onUpdateEvent, onAddEvent, onDeleteEvent, user }) => {
+const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules, allUsers, onUpdateEvent, onAddEvent, onDeleteEvent, user, getUserbyId }) => {
   return (
     <div className="p-6">
       <ScheduleHeader onAddEvent={onAddEvent} allUsers={allUsers} user={user}/>
-      <WeeklyGrid initialStartDate={initialStartDate} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user}/>
+      <WeeklyGrid initialStartDate={initialStartDate} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user} getUserbyId={getUserbyId}/>
     </div>
   );
 };

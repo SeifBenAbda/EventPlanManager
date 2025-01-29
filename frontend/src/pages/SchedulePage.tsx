@@ -149,6 +149,28 @@ const SchedulePage: React.FC = () => {
     }
   }
 
+  const getUserbyId = async (userId: string): Promise<User> => {
+    try {
+      const response = await fetch(`http://localhost:4000/users/${userId}`, {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to fetch user: ${response.statusText}`);
+      }
+      const data = await response.json();
+      return data.user as User;
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error fetching user:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+      throw error; // Re-throw the error to handle it in the calling function
+    }
+  };
+
+    
+
 
   useEffect(() => {
     if (!user) {
@@ -174,6 +196,7 @@ const SchedulePage: React.FC = () => {
         onUpdateEvent={handleUpdateEvent}
         onAddEvent={handleAddEvent}
         onDeleteEvent={handleDeleteEvent}
+        getUserbyId={getUserbyId}
       />
       ) : (
       <div className="flex justify-center items-center h-full w-full">
