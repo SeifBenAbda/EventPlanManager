@@ -31,7 +31,7 @@ const App: React.FC = () => {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/schedule" element={<SchedulePage />} />
-        <Route path="*" element={<Navigate to={isLoggedIn ? "/home" : "/login"} />} />
+        <Route path="*" element={<Navigate to={isLoggedIn ? "/schedule" : "/login"} />} />
       </Routes>
     </Router>
   );

@@ -61,8 +61,8 @@ const LoginPage = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className={`w-full py-3 rounded-lg text-white font-oswald transition duration-200 ${isLoading
-                ? 'bg-blue cursor-not-allowed'
-                : 'bg-blue hover:bg-blue-700'
+                ? 'bg-customblue cursor-not-allowed'
+                : 'bg-customblue hover:bg-customblue'
                 }`}
               disabled={isLoading}
             >

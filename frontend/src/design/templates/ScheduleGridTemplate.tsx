@@ -2,6 +2,7 @@ import WeeklyGrid from "../organisms/WeeklyGrid";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import ScheduleHeader from "../organisms/ScheduleHeader";
+import Header from "../organisms/Header";
 
 interface ScheduleGridTemplateProps {
   initialStartDate: Date; // Starting date for the week
@@ -15,9 +16,12 @@ interface ScheduleGridTemplateProps {
 
 const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules, allUsers, onUpdateEvent, onAddEvent, onDeleteEvent, user }) => {
   return (
-    <div className="p-6">
-      <ScheduleHeader onAddEvent={onAddEvent} allUsers={allUsers} user={user}/>
-      <WeeklyGrid initialStartDate={initialStartDate} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user}/>
+    <div className="">
+      <Header />
+      <div className="p-6">
+        <ScheduleHeader onAddEvent={onAddEvent} allUsers={allUsers} user={user} />
+        <WeeklyGrid initialStartDate={initialStartDate} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user} />
+      </div>
     </div>
   );
 };

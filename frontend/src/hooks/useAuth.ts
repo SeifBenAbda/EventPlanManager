@@ -33,7 +33,7 @@ const useAuth = () => {
       const userData: User|any = await fetchUserById();
       setUser(userData);
       //TODO : navigate to the home page
-      navigate('/home');
+      navigate('/schedule');
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
