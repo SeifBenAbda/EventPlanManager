@@ -6,6 +6,7 @@ import { Schedule } from "../models/schedule.model";
 import { User } from "../models/user.model";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/userContext";
+import io from "socket.io-client";
 
 const SchedulePage: React.FC = () => {
   const navigate = useNavigate();
@@ -149,6 +150,19 @@ const SchedulePage: React.FC = () => {
     }
   }
 
+  const socket = io("http://localhost:4000");
+  socket.on("refresh schedules", () => {
+    if (!user) {
+      navigate("/login");
+    } else {
+      if (user.role === "admin") {
+        getAllSchedules();
+        getAllUsers();
+      } else if (user.role === "user" && user._id) {
+        getSchedulesByUser(user._id);
+      }
+    }
+  });
 
   useEffect(() => {
     if (!user) {
