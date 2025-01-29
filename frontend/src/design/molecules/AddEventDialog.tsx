@@ -23,6 +23,8 @@ import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 import { Schedule } from "@/models/schedule.model";
 import { User } from "@/models/user.model";
+import {format} from "date-fns";
+
 
 interface AddEventDialogProps {
   onAdd: (event: Schedule) => void;
@@ -164,7 +166,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
               id="start_time"
               type="datetime-local"
               name="start_time"
-              value={new Date(newEvent.start_time).toISOString().slice(0, 16)}
+              value={format(newEvent.start_time, "yyyy-MM-dd'T'HH:mm")}
               onChange={handleInputChange}
             />
           </div>
@@ -176,7 +178,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
               id="end_time"
               type="datetime-local"
               name="end_time"
-              value={new Date(newEvent.end_time).toISOString().slice(0, 16)}
+              value={format(newEvent.end_time, "yyyy-MM-dd'T'HH:mm")}
               onChange={handleInputChange}
             />
           </div>

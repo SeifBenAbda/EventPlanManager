@@ -24,6 +24,8 @@ import { Pencil } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import Text from "../atoms/Text";
+import { format } from "date-fns";
+
 
 interface EditEventDialogProps {
   event: Schedule;
@@ -145,9 +147,7 @@ const EditEventDialog: React.FC<EditEventDialogProps> = ({
               id="start_time"
               type="datetime-local"
               name="start_time"
-              value={new Date(editedEvent.start_time)
-                .toISOString()
-                .slice(0, 16)}
+              value={format(editedEvent.start_time, "yyyy-MM-dd'T'HH:mm")}
               onChange={handleInputChange}
             />
           </div>
@@ -159,7 +159,7 @@ const EditEventDialog: React.FC<EditEventDialogProps> = ({
               id="end_time"
               type="datetime-local"
               name="end_time"
-              value={new Date(editedEvent.end_time).toISOString().slice(0, 16)}
+              value={format(editedEvent.end_time, "yyyy-MM-dd'T'HH:mm")}
               onChange={handleInputChange}
             />
           </div>
