@@ -58,10 +58,12 @@ export const getSchedulesById = async (req: Request, res: Response) => {
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         if (!schedule) {
+            generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'GET', 404, 'Schedule not found');
             res.status(404).json({ status: 404, message: 'Schedule not found' });
             return;
         }
 
+        generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, schedule: schedule });
     } catch (error) {
         errorHandler(res, error);
@@ -89,12 +91,14 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
         const user = await db.collection('users').findOne({ _id: new ObjectId(userId) });
 
         if (!user) {
+            generateLog(db, req.body.callerId, new ObjectId(userId), '/schedules/user/:userId', 'GET', 404, 'User not found');
             res.status(404).json({ status: 404, message: 'User not found' });
             return;
         }
 
         const schedulesOfUser = await db.collection('schedules').find({ participants: new ObjectId(userId) }).toArray();
 
+        generateLog(db, req.body.callerId, new ObjectId(userId), '/schedules/user/:userId', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, schedules: schedulesOfUser });
     } catch (error) {
         errorHandler(res, error);
@@ -129,6 +133,7 @@ export const createSchedule = async (req: Request, res: Response) => {
         for (let i = 0; i < participants.length; i++) {
             const user = await db.collection('users').findOne({ _id: new ObjectId(participants[i]) });
             if (!user) {
+                generateLog(db, req.body.callerId, null, '/schedules', 'POST', 404, 'User not found');
                 res.status(404).json({ status: 404, message: 'User not found' });
                 return;
             }
@@ -193,6 +198,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
         for (let i = 0; i < participants.length; i++) {
             const user = await db.collection('users').findOne({ _id: new ObjectId(participants[i]) });
             if (!user) {
+                generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'PUT', 404, 'User not found');
                 res.status(404).json({ status: 404, message: 'User not found' });
                 return;
             }
@@ -201,6 +207,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
         }
 
         if (!schedule) {
+            generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'PUT', 404, 'Schedule not found');
             res.status(404).json({ status: 404, message: 'Schedule not found' });
             return;
         }
@@ -253,6 +260,7 @@ export const deleteSchedule = async (req: Request, res: Response) => {
         const schedule = await db.collection('schedules').findOne({ _id: new ObjectId(scheduleId) });
 
         if (!schedule) {
+            generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'DELETE', 404, 'Schedule not found');
             res.status(404).json({ status: 404, message: 'Schedule not found' });
             return;
         }

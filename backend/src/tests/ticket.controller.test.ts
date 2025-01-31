@@ -23,7 +23,7 @@ describe('Ticker Controller', () => {
     let server: Server;
     let cookie: string;
 
-    beforeEach(async () => {
+    beforeAll(async () => {
         server = app.listen();
         agent = request.agent(server) as unknown as request.SuperTest<request.Test>;
 
@@ -43,7 +43,7 @@ describe('Ticker Controller', () => {
         cookie = response.headers['set-cookie'][0];
     });
 
-    afterEach(async () => {
+    afterAll(async () => {
         const client = await getClientPromise();
         await client.connect();
         const db = client.db('FWE-Project-Test');
