@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
 import { getSocketIO } from '../../lib/socket';
+import { generateLog } from '../../lib/generateLog';
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {

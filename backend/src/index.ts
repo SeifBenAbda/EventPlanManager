@@ -6,6 +6,7 @@ import userRoutes from "./routes/userRoutes";
 import scheduleRoutes from "./routes/scheduleRoutes";
 import ticketRoutes from "./routes/ticketRoutes";
 import messageRoutes from "./routes/messageRoutes";
+import logRoutes from "./routes/logRoutes";
 import http from "http";
 import { initializeSocket } from "../lib/socket";
 
@@ -27,6 +28,7 @@ app.use("/users", userRoutes);
 app.use("/schedules",scheduleRoutes);
 app.use("/tickets",ticketRoutes);
 app.use("/messages",messageRoutes);
+app.use("/logs",logRoutes);
 
 server.listen(PORT, async () => {
     const client = await getClientPromise();
