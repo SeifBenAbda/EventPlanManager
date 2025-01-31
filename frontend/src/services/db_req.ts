@@ -1,3 +1,0 @@
-/*
-    This file will contain all the database requests that will be made to the database.
-*/

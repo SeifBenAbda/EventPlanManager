@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
+import { getSocketIO } from '../../lib/socket';
 import { generateLog } from '../../lib/generateLog';
 
 const errorHandler = (res: Response, error: unknown) => {
@@ -18,20 +19,19 @@ export const getAllSchedules = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
 
         const { callerRole } = req.body;
         if (callerRole !== 'admin') {
-            generateLog(db, req.body.callerId, null, '/schedules', 'GET', 403, 'User is not an admin');
             res.status(403).json({ status: 403, message: 'Forbidden' });
             return;
         }
 
         const schedules = await db.collection('schedules').find().toArray();
 
-        generateLog(db, req.body.callerId, null, '/schedules', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, schedules: schedules });
     } catch (error) {
         errorHandler(res, error);
@@ -52,7 +52,6 @@ export const getSchedulesById = async (req: Request, res: Response) => {
         const { scheduleId } = req.params;
 
         if (!scheduleId) {
-            generateLog(db, req.body.callerId, null, '/schedules/:scheduleId', 'GET', 400, 'Schedule Id is required');
             res.status(400).json({ status: 400, message: 'Schedule Id is required' });
             return;
         }
@@ -86,7 +85,6 @@ export const getSchedulesByUserID = async (req: Request, res: Response) => {
         const { userId } = req.params;
 
         if (!userId) {
-            generateLog(db, req.body.callerId, null, '/schedules/user/:userId', 'GET', 400, 'User Id is required');
             res.status(400).json({ status: 400, message: 'User Id is required' });
             return;
         }
@@ -115,19 +113,18 @@ export const createSchedule = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
 
         const { participants, title, description, start_time, end_time, location, callerRole } = req.body;
         if (callerRole !== 'admin') {
-            generateLog(db, req.body.callerId, null, '/schedules', 'POST', 403, 'User is not an admin');
             res.status(403).json({ status: 403, message: 'Forbidden' });
             return;
         }
     
         if (!participants || participants.length === 0 || !title || !description || !start_time || !end_time) {
-            generateLog(db, req.body.callerId, null, '/schedules', 'POST', 400, 'participants, title, description, start time and end time are required');
             res.status(400).json({ status: 400, message: 'participants, title, description, start time and end time are required' });
             return;
         }
@@ -157,7 +154,7 @@ export const createSchedule = async (req: Request, res: Response) => {
         await db.collection('schedules').insertOne({ _id: new_id, participants: participantsArray, title: new_title, description: new_description, 
                                 start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at, created_by: created_by });
         
-        generateLog(db, req.body.callerId, new_id, '/schedules', 'POST', 201, 'New schedule created');
+        io.emit('refresh schedules', 'New schedule created');
         res.status(201).json({ status: 201, schedule: { _id: new_id, participants: participantsArray, title: new_title, description: new_description, 
                                 start_time: new_start_time, end_time: new_end_time, location: new_location, created_at: created_at, created_by: created_by } });
     } catch (error) {
@@ -172,6 +169,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
@@ -180,19 +178,16 @@ export const updateSchedule = async (req: Request, res: Response) => {
         const { participants, title, description, start_time, end_time, location, callerRole} = req.body;
     
         if (callerRole !== 'admin') {
-            generateLog(db, req.body.callerId, null, '/schedules/:scheduleId', 'PUT', 403, 'User is not an admin');
             res.status(403).json({ status: 403, message: 'Forbidden' });
             return;
         }
     
         if (!scheduleId) {
-            generateLog(db, req.body.callerId, null, '/schedules/:scheduleId', 'PUT', 400, 'Schedule Id is required');
             res.status(400).json({ status: 400, message: 'Schedule Id is required' });
             return;
         }
     
         if (!participants && !title && !description && !start_time && !end_time && !location) {
-            generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'PUT', 400, 'At least one field is required');
             res.status(400).json({ status: 400, message: 'At least one field is required' });
             return;
         }
@@ -231,7 +226,7 @@ export const updateSchedule = async (req: Request, res: Response) => {
 
         await db.collection('schedules').updateOne({ _id: new ObjectId(scheduleId) }, { $set: updatedSchedule });
 
-        generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'PUT', 200, 'Schedule updated');
+        io.emit('refresh schedules', 'Schedule updated');
         res.status(200).json({ status: 200, schedule: updatedSchedule });
     } catch (error) {
         errorHandler(res, error);
@@ -245,6 +240,7 @@ export const deleteSchedule = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
@@ -253,13 +249,11 @@ export const deleteSchedule = async (req: Request, res: Response) => {
         const { callerRole } = req.body;
         
         if (callerRole !== 'admin') {
-            generateLog(db, req.body.callerId, null, '/schedules/:scheduleId', 'DELETE', 403, 'User is not an admin');
             res.status(403).json({ status: 403, message: 'Forbidden' });
             return;
         }
     
         if (!scheduleId) {
-            generateLog(db, req.body.callerId, null, '/schedules/:scheduleId', 'DELETE', 400, 'Schedule Id is required');
             res.status(400).json({ status: 400, message: 'Schedule Id is required' });
             return;
         }
@@ -274,7 +268,7 @@ export const deleteSchedule = async (req: Request, res: Response) => {
 
         await db.collection('schedules').deleteOne({ _id: new ObjectId(scheduleId) });
 
-        generateLog(db, req.body.callerId, new ObjectId(scheduleId), '/schedules/:scheduleId', 'DELETE', 204, 'Schedule deleted');
+        io.emit('refresh schedules', 'Schedule deleted');
         res.status(204).json({});
     } catch (error) {
         errorHandler(res, error);
