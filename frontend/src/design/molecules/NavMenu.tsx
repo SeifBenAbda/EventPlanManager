@@ -1,5 +1,5 @@
 import { Button } from '../../components/ui/button';
-import { Car, FilePenLine, LayoutDashboard, Pickaxe } from 'lucide-react';
+import { Timer , Ticket  } from 'lucide-react';
 
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -41,8 +41,8 @@ const NavMenu: React.FC = () => {
   // <option value="/dashboard">Dashboard</option>
   // <option value="/itemTracking">Suivi Changement des Pieces</option>
 
-  const activeOptionSytle = 'bg-whiteSecond text-customblue font-oswald hover:bg-whiteSecond hover:text-customblue hover:bg-whiteSecond';
-  const nonActiveOptionSytle = 'bg-transparent text-whiteSecond font-oswald hover:bg-lightWhite hover:border-whiteSecond hover:bg-transparent';
+  const activeOptionSytle = 'w-24 bg-whiteSecond text-customblue font-oswald hover:bg-whiteSecond hover:text-customblue hover:bg-whiteSecond';
+  const nonActiveOptionSytle = 'w-24 bg-transparent border border-whiteSecond text-whiteSecond font-oswald hover:bg-lightWhite hover:border-whiteSecond hover:bg-transparent';
 
   if (isMobile) {
     return (
@@ -67,7 +67,7 @@ const NavMenu: React.FC = () => {
         className={`flex items-center justify-center p-2 rounded-md ${activeLink === 'Schedules' ? activeOptionSytle : nonActiveOptionSytle}`}
       >
         <div className="flex items-center space-x-2">
-          <Car />
+          <Timer />
           <span>Schedules</span>
 
         </div>
@@ -78,7 +78,7 @@ const NavMenu: React.FC = () => {
         className={`p-2 rounded-md ${activeLink === 'Tickets' ? activeOptionSytle : nonActiveOptionSytle}`}
       >
         <div className="flex items-center space-x-2">
-          <FilePenLine />
+          <Ticket  />
           <span>Tickets</span>
         </div>
 

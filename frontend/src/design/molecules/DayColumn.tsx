@@ -29,10 +29,10 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
 
   return (
     <div className="p-2 m-0 border-r">
-      <Heading level="h3" className="mb-2 text-center">
+      <Heading level="h3" className="mb-2 text-center font-oswald">
         {day}
       </Heading>
-      <Heading level="h3" className="mb-2 pb-2 text-center font-semibold border-b">
+      <Heading level="h3" className="mb-2 pb-2 text-center font-semibold border-b font-oswald">
         {formattedDate}
       </Heading>
       

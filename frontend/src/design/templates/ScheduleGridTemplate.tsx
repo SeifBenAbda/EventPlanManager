@@ -17,9 +17,20 @@ interface ScheduleGridTemplateProps {
 
 const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({ initialStartDate, schedules, allUsers, onUpdateEvent, onAddEvent, onDeleteEvent, user, getUserbyId }) => {
   return (
-    <div className="p-6">
-      <ScheduleHeader onAddEvent={onAddEvent} allUsers={allUsers} user={user}/>
-      <WeeklyGrid initialStartDate={initialStartDate} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user} getUserbyId={getUserbyId}/>
+    <div className="relative">
+      <Header />
+      <div className="p-6 z-40 relative">
+        <ScheduleHeader onAddEvent={onAddEvent} allUsers={allUsers} user={user} />
+        <WeeklyGrid 
+          initialStartDate={initialStartDate} 
+          allUsers={allUsers} 
+          schedules={schedules} 
+          onUpdateEvent={onUpdateEvent} 
+          onDeleteEvent={onDeleteEvent} 
+          user={user} 
+          getUserbyId={getUserbyId} 
+        />
+      </div>
     </div>
   );
 };

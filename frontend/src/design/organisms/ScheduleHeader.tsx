@@ -15,8 +15,8 @@ const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({ onAddEvent, allUsers, u
   
   return (
     <div className="flex items-center justify-between mb-4">
-      <Heading level="h1" className="text-xl">
-        Schedule
+      <Heading level="h1" className="text-xl font-oswald">
+        Schedules
       </Heading>
       {user.role === 'admin' && (
         <AddEventDialog onAdd={onAddEvent} allUsers={allUsers} />

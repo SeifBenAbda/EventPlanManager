@@ -27,14 +27,14 @@ const UserTopBar: React.FC<{}> = ({ }) => {
             {user?.username?.charAt(0).toUpperCase()}
           </div>
         </PopoverTrigger>
-        <PopoverContent className='mr-2 bg-normalGrey border border-normalGrey rounded-md p-1 text-highBlue w-40 pl-2 pr-2'>
+        <PopoverContent className='mr-2 bg-customblue border border-customblue rounded-md p-1 text-highBlue w-40 pl-2 pr-2 z-[60]'>
 
-          <div className="flex items-center justify-between mt-2 mb-2 hover:bg-highBlue hover:text-lightWhite cursor-pointer hover:border rounded-md p-2 font-oswald text-sm" onClick={() => handleNavClick('/profile')}>
+          <div className="text-whiteSecond hover:text-customblue flex items-center justify-between mt-2 mb-2 hover:bg-whiteSecond hover:text-lightWhite cursor-pointer hover:border rounded-md p-2 font-oswald text-sm" onClick={() => handleNavClick('/profile')}>
             <span>Profil</span>
             <User size={20} />
           </div>
 
-          <div className="flex items-center justify-between mb-2 hover:bg-highBlue hover:text-lightWhite cursor-pointer hover:border rounded-md p-2 font-oswald text-sm" onClick={() => handleLogout(navigate)}>
+          <div className="text-whiteSecond hover:text-customblue flex items-center justify-between mb-2 hover:bg-whiteSecond hover:text-lightWhite cursor-pointer hover:border rounded-md p-2 font-oswald text-sm" onClick={() => handleLogout(navigate)}>
             <span>Logout</span>
             <LogOut size={20} />
           </div>
