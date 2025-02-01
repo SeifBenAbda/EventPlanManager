@@ -26,7 +26,7 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, initialSta
     <div className="p-6 border rounded-lg h-max">
       {/* Header */}
       <div className="flex justify-between items-center mb-4">
-        <Heading level="h2" className="text-lg">
+        <Heading level="h2" className="text-lg font-oswald">
           {`${startDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`}
         </Heading>
         <div>

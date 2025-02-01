@@ -134,18 +134,18 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center gap-2">
+        <Button className="flex items-center gap-2 z-40 font-oswald">
           <Plus /> Add Event
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add New Event</DialogTitle>
+          <DialogTitle className="font-oswald">Add New Event</DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           {/* Title */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="title">Event Title</Label>
+            <Label htmlFor="title" className="font-oswald">Event Title</Label>
             <Input
               id="title"
               type="text"
@@ -161,7 +161,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Start Time */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="start_time">Start Time</Label>
+            <Label htmlFor="start_time" className="font-oswald">Start Time</Label>
             <Input
               id="start_time"
               type="datetime-local"
@@ -173,7 +173,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* End Time */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="end_time">End Time</Label>
+            <Label htmlFor="end_time" className="font-oswald">End Time</Label>
             <Input
               id="end_time"
               type="datetime-local"
@@ -185,7 +185,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Description */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="description">Event Description</Label>
+            <Label htmlFor="description" className="font-oswald">Event Description</Label>
             <Textarea
               id="description"
               name="description"
@@ -200,7 +200,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Location */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="location">Location</Label>
+            <Label htmlFor="location" className="font-oswald">Location</Label>
             <Input
               id="location"
               type="text"
@@ -216,22 +216,22 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Select Dropdown for Participants */}
           <div className="flex flex-col gap-2">
-            <Label>Participants</Label>
+            <Label className="font-oswald">Participants</Label>
             <Select onValueChange={handleAddParticipant}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Add Participant" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="font-oswald">
                 <SelectGroup>
-                  <SelectLabel>Team Members</SelectLabel>
+                  <SelectLabel className="font-oswald">Team Members</SelectLabel>
                   {allUsers.length > 0 ? (
                     allUsers.map((user) => (
-                      <SelectItem key={user._id} value={user._id}>
+                      <SelectItem className="font-oswald" key={user._id} value={user._id}>
                         {user.username}
                       </SelectItem>
                     ))
                   ) : (
-                    <SelectItem disabled value="empty">
+                    <SelectItem disabled value="empty" className="font-oswald">
                       No participants available
                     </SelectItem>
                   )}
@@ -239,11 +239,11 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
               </SelectContent>
             </Select>
             {errors.participants && (
-              <p className="text-red-500 text-sm">{errors.participants}</p>
+              <p className="text-red-500 text-sm font-oswald">{errors.participants}</p>
             )}
 
             {/* Display Selected Participants */}
-            <div className="flex flex-wrap gap-2 mt-2">
+            <div className="flex flex-wrap gap-2 mt-2 font-oswald">
               {newEvent.participants.map((participantId) => {
                 const participant = allUsers.find(
                   (user) => user._id === participantId
@@ -251,13 +251,13 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
                 return (
                   <div
                     key={participantId}
-                    className="flex items-center gap-1 px-2 py-1 bg-gray-200 rounded"
+                    className="flex items-center gap-1 px-2 py-1 bg-gray-200 rounded font-oswald"
                   >
                     {participant?.username || "Unknown"}
                     <button
                       type="button"
                       onClick={() => handleRemoveParticipant(participantId)}
-                      className="text-red-500 hover:text-red-700"
+                      className="text-red-500 hover:text-red-700 font-oswald"
                     >
                       &times;
                     </button>
@@ -268,7 +268,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={handleSubmit}>Add Event</Button>
+          <Button onClick={handleSubmit} className="font-oswald">Add Event</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
