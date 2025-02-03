@@ -23,9 +23,11 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
   const formattedDate = format(date, "MM/dd");
   const day = format(date, "E");
 
-  const filteredSchedules = schedules.filter(
+  const filteredSchedules = schedules
+  .filter(
     (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
-  );
+  )
+  .sort((a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime());
 
   return (
     <div className="p-2 m-0 border-r">
