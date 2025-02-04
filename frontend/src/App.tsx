@@ -4,6 +4,7 @@ import useAuth from './hooks/useAuth';
 import LoginPage from './pages/LoginPage';
 import Loading from './design/atoms/loading';
 import SchedulePage from './pages/SchedulePage';
+import TicketPage from './pages/TicketPage';
 
 const App: React.FC = () => {
   const { user, checkAuth } = useAuth();
@@ -31,6 +32,7 @@ const App: React.FC = () => {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/schedule" element={<SchedulePage />} />
+        <Route path='/tickets' element={<TicketPage />} />
         <Route path="*" element={<Navigate to={isLoggedIn ? "/schedule" : "/login"} />} />
       </Routes>
     </Router>
