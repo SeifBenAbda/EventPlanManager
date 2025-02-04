@@ -5,8 +5,8 @@ export interface Ticket {
     _id: string;
     title: string;
     description: string;
-    user_id: string | User;
+    created_by: string | User;
     status: string; //open or closed 
-    create_at: Date;
-    assign_at: string | User;
+    created_at: Date;
+    assigned_at: string | User;
 }
