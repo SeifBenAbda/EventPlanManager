@@ -118,7 +118,7 @@ export const createTicket = async (title: string, description: string) => {
 
 export const updateTicketAssignee = async (id: string, assigned_at: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/${id}/assign`, {
+        const response = await fetch(`http://localhost:4000/tickets/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -142,7 +142,7 @@ export const updateTicketAssignee = async (id: string, assigned_at: string) => {
 
 export const updateTicketStatus = async (id: string, status: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/${id}/status`, {
+        const response = await fetch(`http://localhost:4000/tickets/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
