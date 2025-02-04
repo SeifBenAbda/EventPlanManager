@@ -37,6 +37,13 @@ export const loginUser = async (username: string, password: string) => {
   return user["_id"];
 };
 
+export const logoutUser = async () => {
+  fetch(`${API_URL}/auth/logout`, {
+    method: 'POST',
+    credentials: 'include',
+  });
+};
+
 export const fetchUserById = async (): Promise<User | null> => {
   try {
     const userId = getUserId();
