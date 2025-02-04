@@ -9,7 +9,7 @@ export const getAllTickets = async () => {
             throw new Error(`Failed to fetch tickets: ${response.statusText}`);
         }
         const data = await response.json();
-        let tickets: Ticket[] = [];
+        const tickets: Ticket[] = [];
         for (const ticket of data.tickets) {
             const _ticket: Ticket = {
                 _id: ticket._id,
@@ -69,7 +69,7 @@ export const getTicketsByUserId = async (userId: string) => {
             throw new Error(`Failed to fetch tickets: ${response.statusText}`);
         }
         const data = await response.json();
-        let tickets: Ticket[] = [];
+        const tickets: Ticket[] = [];
         for (const ticket of data.tickets) {
             const _ticket: Ticket = {
                 _id: ticket._id,

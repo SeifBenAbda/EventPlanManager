@@ -13,7 +13,7 @@ export const fetchUserById = async (): Promise<User | null> => {
 
       if (!response.ok) return null;
 
-      const data: any = await response.json();
+      const data = await response.json();
 
       // Ensure the data matches the User interface
       const user: User = {
@@ -26,6 +26,7 @@ export const fetchUserById = async (): Promise<User | null> => {
       return user;
     }
   } catch (err) {
+    console.error("Error fetching user:", err);
     return null;
   }
   return null;

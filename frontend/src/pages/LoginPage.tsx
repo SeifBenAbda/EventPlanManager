@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 const LoginPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { handleLogin, error } = useAuth();
+  const { handleLogin } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
