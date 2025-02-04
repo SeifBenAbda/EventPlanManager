@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/popover';
 
-const UserTopBar: React.FC<{}> = ({ }) => {
+const UserTopBar: React.FC = () => {
   const { user } = useUser();
   const navigate = useNavigate();
   const handleNavClick = (navigateTo: string) => {
