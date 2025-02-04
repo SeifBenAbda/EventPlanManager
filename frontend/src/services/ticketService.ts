@@ -116,24 +116,48 @@ export const createTicket = async (title: string, description: string) => {
     }
 }
 
-export const updateTicketById = async (id: string, title: string, description: string, status: string, assigned_at: string) => {
+export const updateTicketAssignee = async (id: string, assigned_at: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/${id}`, {
+        const response = await fetch(`http://localhost:4000/tickets/${id}/assign`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
             },
             credentials: "include",
-            body: JSON.stringify({ title, description, status, assigned_at }),
+            body: JSON.stringify({ assigned_at }),
         });
         if (!response.ok) {
-            throw new Error(`Failed to update ticket: ${response.statusText}`);
+            throw new Error(`Failed to update ticket assignee: ${response.statusText}`);
         }
         const data = await response.json();
         return data;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error updating ticket:", error.message);
+            console.error("Error updating ticket assignee:", error.message);
+        } else {
+            console.error("Unexpected error:", error);
+        }
+    }
+}
+
+export const updateTicketStatus = async (id: string, status: string) => {
+    try {
+        const response = await fetch(`http://localhost:4000/tickets/${id}/status`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({ status }),
+        });
+        if (!response.ok) {
+            throw new Error(`Failed to update ticket status: ${response.statusText}`);
+        }
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error("Error updating ticket status:", error.message);
         } else {
             console.error("Unexpected error:", error);
         }
