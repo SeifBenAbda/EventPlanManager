@@ -1,8 +1,7 @@
 import { format } from "date-fns";
 import { Schedule } from "../../models/schedule.model";
 import Text from "../atoms/Text";
-import { DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import Button from "../atoms/Button";
+import { DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { User } from "@/models/user.model";
 import React, { useEffect, useState } from "react";
 

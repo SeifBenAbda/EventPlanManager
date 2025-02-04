@@ -19,7 +19,7 @@ interface EventCardProps {
 const EventCard: React.FC<EventCardProps> = ({ schedule, onUpdateEvent, allUsers, onDeleteEvent, user }) => {
   const { title, start_time, end_time, description, location } = schedule;
 
-  const startTimeDate = new Date(start_time);
+  // const startTimeDate = new Date(start_time);
   const endTimeDate = new Date(end_time);
 
   // Format the time dynamically
