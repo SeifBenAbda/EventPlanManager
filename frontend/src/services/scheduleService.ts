@@ -1,5 +1,3 @@
-import { User } from "@/models/user.model";
-
 /*
 const getAllSchedules = async () => {
     try {
