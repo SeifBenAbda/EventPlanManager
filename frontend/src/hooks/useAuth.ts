@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { loginUser, fetchUserById, saveUserId, removeUserId } from '../services/authService';
 import { useUser } from '../context/userContext';
 import { User } from './../models/user.model';
-
-
+import { logoutUser } from '../services/authService';
 
 const useAuth = () => {
   const { user, setUser } = useUser();
@@ -20,6 +19,7 @@ const useAuth = () => {
           setUser(null);
         }
       } catch (err) {
+        console.error(err);
         removeUserId();
         setUser(null);
       }
@@ -46,6 +46,7 @@ const useAuth = () => {
   const handleLogout = (navigate: (path: string) => void) => {
     removeUserId();
     setUser(null);
+    logoutUser();
     navigate('/login');
   };
 
