@@ -37,6 +37,13 @@ export const loginUser = async (username: string, password: string) => {
   return user["_id"];
 };
 
+export const logoutUser = async () => {
+  fetch(`${API_URL}/auth/logout`, {
+    method: 'POST',
+    credentials: 'include',
+  });
+};
+
 export const fetchUserById = async (): Promise<User | null> => {
   try {
     const userId = getUserId();
@@ -47,7 +54,7 @@ export const fetchUserById = async (): Promise<User | null> => {
 
       if (!response.ok) return null;
 
-      const data: any = await response.json();
+      const data = await response.json();
       // Ensure the data matches the User interface
       const user: User = {
         _id: data["user"]["_id"],
@@ -59,6 +66,7 @@ export const fetchUserById = async (): Promise<User | null> => {
       return user;
     }
   } catch (err) {
+    console.error('Failed to fetch user:', err);
     return null;
   }
   return null;

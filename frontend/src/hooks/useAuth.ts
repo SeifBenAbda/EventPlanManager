@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { loginUser, fetchUserById, saveUserId, removeUserId } from '../services/authService';
 import { useUser } from '../context/userContext';
 import { User } from './../models/user.model';
-
-
+import { logoutUser } from '../services/authService';
 
 const useAuth = () => {
   const { user, setUser } = useUser();
@@ -12,6 +11,7 @@ const useAuth = () => {
 
   const checkAuth = async () => {
       try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const userData: User|any = await fetchUserById(); // Get user data with valid token
         if (userData) {
           setUser(userData);
@@ -20,6 +20,7 @@ const useAuth = () => {
           setUser(null);
         }
       } catch (err) {
+        console.error(err);
         removeUserId();
         setUser(null);
       }
@@ -30,6 +31,7 @@ const useAuth = () => {
     try {
       const userId = await loginUser(username, password);
       saveUserId(userId);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const userData: User|any = await fetchUserById();
       setUser(userData);
       //TODO : navigate to the home page
@@ -46,6 +48,7 @@ const useAuth = () => {
   const handleLogout = (navigate: (path: string) => void) => {
     removeUserId();
     setUser(null);
+    logoutUser();
     navigate('/login');
   };
 
