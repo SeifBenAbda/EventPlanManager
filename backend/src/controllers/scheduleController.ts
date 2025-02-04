@@ -19,7 +19,6 @@ export const getAllSchedules = async (req: Request, res: Response) => {
     }
 
     try {
-        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
