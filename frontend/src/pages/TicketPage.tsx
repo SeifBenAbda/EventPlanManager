@@ -1,7 +1,9 @@
+import Header from "@/design/organisms/Header";
+
 const TicketPage = () => {
     return (
         <div>
-            <h1>Ticket Page</h1>
+            <Header />
         </div>
     );
 }
