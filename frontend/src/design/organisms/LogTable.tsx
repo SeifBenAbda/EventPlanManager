@@ -41,7 +41,27 @@ export function LogTable<TData, TValue>({
 
   return (  
     <div>
-      <Heading level="h1" className="text-xl font-oswald mx-6 my-6">Activity Logs</Heading>
+      <div className="flex justify-between items-center mx-6 my-6">
+        <Heading level="h1" className="text-xl font-oswald">Activity Logs</Heading>
+        <div>
+          <Button
+        variant="outline"
+        size="sm"
+        onClick={() => table.previousPage()}
+        disabled={!table.getCanPreviousPage()}
+          >
+        Previous
+          </Button>
+          <Button
+        variant="outline"
+        size="sm"
+        onClick={() => table.nextPage()}
+        disabled={!table.getCanNextPage()}
+          >
+        Next
+          </Button>
+        </div>
+      </div>
       <div className="rounded-lg border mx-6 my-6">
         <Table>
           <TableHeader>
@@ -85,24 +105,6 @@ export function LogTable<TData, TValue>({
             )}
           </TableBody>
         </Table>
-      </div>
-      <div className="flex items-center justify-end space-x-2 py-4 mx-6">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
-        >
-          Previous
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
-        >
-          Next
-        </Button>
       </div>
     </div>
   )
