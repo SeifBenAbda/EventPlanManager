@@ -13,7 +13,7 @@ export const getAllLogs = async () => {
         for (const log of data.logs) {
             const _log: Log = {
                 _id: log._id,
-                timestamp: new Date(log.timestamp),
+                timestamp: new Date(log.timestamp).toISOString(),
                 user_id: log.user_id,
                 target_id: log.target_id,
                 endpoint: log.endpoint,
