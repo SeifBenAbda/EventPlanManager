@@ -1,6 +1,7 @@
 import React from "react";
 import { Schedule } from "../../models/schedule.model";
 import { format, differenceInMinutes } from "date-fns";
+import Text from "../atoms/Text";
 
 interface DayEventCardProps {
   event: Schedule;
@@ -40,8 +41,8 @@ const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
         left: `${leftPosition}%`,
       }}
     >
-      <p className="text-sm font-semibold">{event.title}</p>
-      <p className="text-xs">{format(startDate, "HH:mm")} - {format(endDate, "HH:mm")}</p>
+      <Text className="text-sm font-semibold">{event.title}</Text>
+      <Text className="text-xs">{format(startDate, "HH:mm")} - {format(endDate, "HH:mm")}</Text>
     </div>
   );
 };
