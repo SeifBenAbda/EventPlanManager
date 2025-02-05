@@ -12,15 +12,17 @@ interface MonthDayBlockProps {
   onDeleteEvent: (id: string) => void;
   user: User;
   getUserbyId: (id: string) => Promise<User>;
+  allUsers: User[];
 }
 
 const MonthDayBlock: React.FC<MonthDayBlockProps> = ({
   date,
   schedules,
-  onUpdateEvent,
-  onDeleteEvent,
   user,
   getUserbyId,
+  onUpdateEvent,
+  onDeleteEvent,
+  allUsers,
 }) => {
   const [selectedEvent, setSelectedEvent] = useState<Schedule | null>(null);
 
@@ -31,7 +33,7 @@ const MonthDayBlock: React.FC<MonthDayBlockProps> = ({
   return (
     <div className="relative flex flex-col items-center justify-between p-2 w-full">
       {/* Date in the top left corner */}
-      <div className="absolute top-0 left-0 p-1 text-center font-bold bg-white rounded-br-lg">
+      <div className="absolute top-0 left-0 p-1 text-center font-bold bg-white rounded-br-lg ">
         {format(date, "d")}
       </div>
 
@@ -41,15 +43,15 @@ const MonthDayBlock: React.FC<MonthDayBlockProps> = ({
             <Dialog key={schedule._id}>
               <DialogTrigger asChild>
                 <div onClick={() => setSelectedEvent(schedule)} className="cursor-pointer">
-                  <div className="bg-blue-100 text-xs p-1 rounded-lg shadow-sm w-full">
+                  <div className="bg-blue-100 text-xs p-1 rounded-lg shadow-sm w-full hover:bg-blue-200">
                     <p>{schedule.title}</p>
                   </div>
                 </div>
               </DialogTrigger>
 
-              {selectedEvent && user.role === "user" && (
+              {selectedEvent && (
                 <DialogContent>
-                  <EventDetailsDialog event={selectedEvent} getUserbyId={getUserbyId} />
+                  <EventDetailsDialog event={selectedEvent} getUserbyId={getUserbyId} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user} allUsers={allUsers} />
                 </DialogContent>
               )}
             </Dialog>
