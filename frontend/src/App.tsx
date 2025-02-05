@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage';
 import Loading from './design/atoms/loading';
 import SchedulePage from './pages/SchedulePage';
 import TicketPage from './pages/TicketPage';
+import LogPage from './pages/LogPage';
 
 const App: React.FC = () => {
   const { user, checkAuth } = useAuth();
@@ -33,6 +34,7 @@ const App: React.FC = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/schedule" element={<SchedulePage />} />
         <Route path='/tickets' element={<TicketPage />} />
+        <Route path='/logs' element={<LogPage />} />
         <Route path="*" element={<Navigate to={isLoggedIn ? "/schedule" : "/login"} />} />
       </Routes>
     </Router>
