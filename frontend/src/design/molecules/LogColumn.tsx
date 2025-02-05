@@ -1,7 +1,7 @@
 import { Log } from "@/models/log.model"
 import { ColumnDef } from "@tanstack/react-table"
 
-export const columns: ColumnDef<Log, any>[] = [
+export const columns: ColumnDef<Log>[] = [
     {
         accessorKey: "timestamp",
         header: "Timestamp",
