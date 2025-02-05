@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth, format } from "date-fns";
+import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth} from "date-fns";
 import MonthDayBlock from "../molecules/MonthDayBlock";  // Import new MonthDayBlock
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
@@ -24,6 +24,7 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
   onDeleteEvent,
   user,
   getUserbyId,
+  allUsers,
 }) => {
   const [startDate, setStartDate] = useState(initialStartDate);
   const startOfMonthDate = startOfMonth(startDate);
@@ -86,6 +87,7 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
               onDeleteEvent={onDeleteEvent}
               user={user}
               getUserbyId={getUserbyId}
+              allUsers={allUsers}
             />
           </div>
         ))}
