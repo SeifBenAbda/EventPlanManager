@@ -1,17 +1,23 @@
 import { format } from "date-fns";
 import { Schedule } from "../../models/schedule.model";
 import Text from "../atoms/Text";
-import { DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import Button from "../atoms/Button";
+import { DialogHeader, DialogTitle} from "@/components/ui/dialog";
 import { User } from "@/models/user.model";
 import React, { useEffect, useState } from "react";
+import EditEventDialog from "./EditEventDialog";
+import { Trash } from 'lucide-react';
+import Button from "../atoms/Button";
 
 interface EventDetailsDialogProps {
   event: Schedule;
   getUserbyId: (id: string) => Promise<User>;
+  user: User;
+  onDeleteEvent: (id: string) => void;
+  allUsers: User[];
+  onUpdateEvent: (updatedEvent: Schedule) => void;
 }
 
-const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserbyId }) => {
+const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserbyId, user, onUpdateEvent, allUsers, onDeleteEvent }) => {
   const [participantNames, setParticipantNames] = useState<string[]>([]);
 
   useEffect(() => {
@@ -60,6 +66,14 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
             )}
           </ul>
         </div>
+        {user.role === 'admin' && (
+        <div>
+        <EditEventDialog event={event} onSave={onUpdateEvent} allUsers={allUsers} />
+        <Button variant="ghost" onClick={() => onDeleteEvent(event._id)}>
+            <Trash />
+        </Button>
+        </div>
+        )}
       </div>
     </div>
   );
