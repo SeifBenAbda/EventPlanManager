@@ -1,19 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Schedule } from "../../models/schedule.model";
-import { User } from "../../models/user.model";
 import Heading from "../atoms/Heading";
 import Text from "../atoms/Text";
 import { format } from "date-fns";
 
 interface EventCardProps {
   schedule: Schedule;
-  allUsers: User[];
-  onUpdateEvent: (updatedEvent: Schedule) => void;
-  onDeleteEvent: (id: string) => void;
-  user: User;
 }
 
-const WeekEventCard: React.FC<EventCardProps> = ({ schedule, onUpdateEvent, allUsers, onDeleteEvent, user }) => {
+const WeekEventCard: React.FC<EventCardProps> = ({ schedule}) => {
   const { title, start_time, end_time, description, location } = schedule;
 
   const endTimeDate = new Date(end_time);
