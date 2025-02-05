@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { format, addDays, startOfDay, addHours, isSameDay } from "date-fns";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { format, addDays, isSameDay } from "date-fns";
+import { Calendar1, ChevronLeft, ChevronRight } from "lucide-react";
 import Heading from "../atoms/Heading";
 import Button from "../atoms/Button";
 import DayEventCard from "../molecules/DayEventCard";
@@ -14,7 +14,6 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i); // [0, 1, 2, ..., 23]
 interface DailyGridProps {
   schedules: Schedule[];
   allUsers: User[];
-  initialStartDate: Date;
   onUpdateEvent: (updatedEvent: Schedule) => void;
   onDeleteEvent: (id: string) => void;
   user: User;
@@ -44,6 +43,12 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
       {/* HEADER */}
       <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
         <div className="flex items-center gap-4">
+        <Button
+          variant="ghost"
+          onClick={() => setSelectedDate(new Date())}
+        >
+          <Calendar1 /> Today
+        </Button>
           <Button variant='ghost' onClick={() => setSelectedDate(addDays(selectedDate, -1))}>
             <ChevronLeft className="h-5 w-5" />
           </Button>

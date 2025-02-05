@@ -5,12 +5,11 @@ import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import Heading from "../atoms/Heading";
 import Button from "../atoms/Button";
-import { ChevronRight, ChevronLeft } from "lucide-react";
+import { ChevronRight, ChevronLeft, Calendar1 } from "lucide-react";
 
 interface MonthlyGridProps {
   schedules: Schedule[];
   allUsers: User[];
-  initialStartDate: Date;
   onUpdateEvent: (updatedEvent: Schedule) => void;
   onDeleteEvent: (id: string) => void;
   user: User;
@@ -19,14 +18,13 @@ interface MonthlyGridProps {
 
 const MonthlyGrid: React.FC<MonthlyGridProps> = ({
   schedules,
-  initialStartDate,
   onUpdateEvent,
   onDeleteEvent,
   user,
   getUserbyId,
   allUsers,
 }) => {
-  const [startDate, setStartDate] = useState(initialStartDate);
+  const [startDate, setStartDate] = useState(new Date());
   const startOfMonthDate = startOfMonth(startDate);
   const endOfMonthDate = endOfMonth(startDate);
 
@@ -45,19 +43,25 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className="p-6 border rounded-lg h-max">
+    <div className="p-2 border rounded-lg h-max">
       {/* Header */}
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
+        <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          onClick={() => setStartDate(new Date())}
+        >
+          <Calendar1 /> Today
+        </Button>
+          <Button onClick={() => setStartDate(subDays(startDate, 30))} variant='ghost'>
+            <ChevronLeft className="h-5 w-5"/>
+          </Button>
+          <Button onClick={() => setStartDate(addDays(startDate, 30))} variant='ghost'>
+            <ChevronRight className="h-5 w-5"/>
+          </Button>
         <Heading level="h2" className="text-lg font-oswald">
           {`${startOfMonthDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`}
         </Heading>
-        <div>
-          <Button onClick={() => setStartDate(subDays(startDate, 30))} className="btn-secondary mr-2">
-            <ChevronLeft />
-          </Button>
-          <Button onClick={() => setStartDate(addDays(startDate, 30))} className="btn-secondary mr-2">
-            <ChevronRight />
-          </Button>
         </div>
       </div>
 
