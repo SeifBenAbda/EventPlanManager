@@ -1,6 +1,6 @@
 export interface Log {
     _id: string;
-    timestamp: Date;
+    timestamp: string;
     user_id: string;
     target_id: string | null;
     endpoint: string;
