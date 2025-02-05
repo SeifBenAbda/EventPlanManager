@@ -1,6 +1,5 @@
 import React from "react";
 import ScheduleGridTemplate from "../design/templates/ScheduleGridTemplate";
-import { startOfWeek } from "date-fns";
 import { useState, useEffect } from "react";
 import { Schedule } from "../models/schedule.model";
 import { User } from "../models/user.model";
@@ -13,9 +12,6 @@ const SchedulePage: React.FC = () => {
   const { user } = useUser();
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
-  const [initialStartDate] = useState<Date>(
-    startOfWeek(new Date(), { weekStartsOn: 1 })
-  );
 
   const getAllSchedules = async () => {
     try {
@@ -26,7 +22,6 @@ const SchedulePage: React.FC = () => {
         throw new Error(`Failed to fetch schedules: ${response.statusText}`);
       }
       const data = await response.json();
-      console.log("Schedules:", data.schedules);
       setSchedules(data.schedules);
     } catch (error) {
       if (error instanceof Error) {
@@ -49,7 +44,6 @@ const SchedulePage: React.FC = () => {
         throw new Error(`Failed to fetch schedules: ${response.statusText}`);
       }
       const data = await response.json();
-      console.log("Schedules:", data.schedules);
       setSchedules(data.schedules);
     } catch (error) {
       if (error instanceof Error) {
@@ -108,7 +102,6 @@ const SchedulePage: React.FC = () => {
 
   const handleAddEvent = async (newEvent: Schedule) => {
     try {
-      console.log("New schedule:", newEvent);
       const response = await fetch("http://localhost:4000/schedules/", {
         credentials: "include",
         method: "POST",
@@ -205,7 +198,6 @@ const SchedulePage: React.FC = () => {
     <div>
       {user ? (
         <ScheduleGridTemplate
-        initialStartDate={initialStartDate}
         schedules={schedules}
         allUsers={allUsers}
         user={user}
