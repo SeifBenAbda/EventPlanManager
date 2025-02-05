@@ -8,7 +8,6 @@ import DailyGrid from "../organisms/DailyGrid";
 import MonthlyGrid from "../organisms/MonthlyGrid";
 
 interface ScheduleGridTemplateProps {
-  initialStartDate: Date; // Starting date for the week
   schedules: Schedule[]; // List of all schedules
   onUpdateEvent: (updatedEvent: Schedule) => void; // Pass to parent
   onAddEvent: (newEvent: Schedule) => void; // Pass to parent
@@ -19,7 +18,6 @@ interface ScheduleGridTemplateProps {
 }
 
 const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
-  initialStartDate,
   schedules,
   allUsers,
   onUpdateEvent,
@@ -45,7 +43,6 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
 
         {view === "daily" ? (
           <DailyGrid
-            initialStartDate={initialStartDate}
             allUsers={allUsers}
             schedules={schedules}
             onUpdateEvent={onUpdateEvent}
@@ -55,7 +52,6 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
           />
         ) : view === "weekly" ? (
           <WeeklyGrid
-            initialStartDate={initialStartDate}
             allUsers={allUsers}
             schedules={schedules}
             onUpdateEvent={onUpdateEvent}
@@ -65,7 +61,6 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
           />
         ) : (
           <MonthlyGrid
-            initialStartDate={initialStartDate}
             allUsers={allUsers}
             schedules={schedules}
             onUpdateEvent={onUpdateEvent}
