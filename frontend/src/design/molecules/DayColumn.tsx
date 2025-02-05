@@ -45,10 +45,6 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
               <div onClick={() => setSelectedEvent(schedule)} className="cursor-pointer">
                 <WeekEventCard
                   schedule={schedule}
-                  onUpdateEvent={onUpdateEvent}
-                  onDeleteEvent={onDeleteEvent}
-                  allUsers={allUsers}
-                  user={user}
                 />
               </div>
             </DialogTrigger>
