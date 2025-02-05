@@ -1,11 +1,12 @@
 import { Button } from '../../components/ui/button';
 import { Timer , Ticket  } from 'lucide-react';
-
+import { useUser } from '@/context/userContext';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const NavMenu: React.FC = () => {
   const location = useLocation();
+  const user = useUser();
   const [activeLink, setActiveLink] = useState<string>(''); // Default active link
   const [isMobile, setIsMobile] = useState<boolean>(window.innerWidth < 768); // Initial check for mobile
   const navigate = useNavigate();
@@ -20,6 +21,9 @@ const NavMenu: React.FC = () => {
         break;
       case location.pathname === '/tickets':
         setActiveLink('Tickets');
+        break;
+      case location.pathname === '/logs':
+        setActiveLink('Logs');
         break;
       default:
         setActiveLink('Schedules');
@@ -84,7 +88,16 @@ const NavMenu: React.FC = () => {
 
       </Button>
 
-     
+      {user?.user?.role === 'admin' && (
+        <Button
+          onClick={() => handleNavClick('Logs', "/logs")}
+          className={`p-2 rounded-md ${activeLink === 'Logs' ? activeOptionSytle : nonActiveOptionSytle}`}
+        >
+          <div className="flex items-center space-x-2">
+            <span>Logs</span>
+          </div>
+        </Button>
+      )}
 
 
     </nav>
