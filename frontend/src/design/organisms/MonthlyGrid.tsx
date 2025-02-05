@@ -31,13 +31,18 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
   // Calculate the grid days by starting from the start of the week of the first day of the month
   const startOfGrid = startOfWeek(startOfMonthDate);
   const endOfGrid = endOfWeek(endOfMonthDate);
-  const monthDays = [];
-  
-  let currentDate = startOfGrid;
-  while (currentDate <= endOfGrid) {
-    monthDays.push(currentDate);
-    currentDate = addDays(currentDate, 1);
-  }
+    
+  const [monthDays, setMonthDays] = useState<Date[]>([]);
+
+  React.useEffect(() => {
+    let currentDate = startOfGrid;
+    const days = [];
+    while (currentDate <= endOfGrid) {
+      days.push(currentDate);
+      currentDate = addDays(currentDate, 1);
+    }
+    setMonthDays(days);
+  }, [startOfGrid, endOfGrid]);
 
   // Weekday labels for the header row
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
