@@ -19,7 +19,6 @@ interface WeeklyGridProps {
 
 const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, initialStartDate, onUpdateEvent, onDeleteEvent, user, getUserbyId }) => {
   const [startDate, setStartDate] = useState(initialStartDate);
-  console.log("weekly grid:" + initialStartDate);  
   const weekDates = Array.from({ length: 7 }, (_, index) => addDays(startDate, index));
   
   return (
