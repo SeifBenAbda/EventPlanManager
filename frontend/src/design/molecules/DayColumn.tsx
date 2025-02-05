@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import Heading from "../atoms/Heading";
-import EventCard from "./EventCard";
+import WeekEventCard from "./WeekEventCard.tsx";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import Text from "../atoms/Text";
@@ -43,18 +43,14 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
           <Dialog key={schedule._id}>
             <DialogTrigger asChild>
               <div onClick={() => setSelectedEvent(schedule)} className="cursor-pointer">
-                <EventCard
+                <WeekEventCard
                   schedule={schedule}
-                  onUpdateEvent={onUpdateEvent}
-                  onDeleteEvent={onDeleteEvent}
-                  allUsers={allUsers}
-                  user={user}
                 />
               </div>
             </DialogTrigger>
-            {selectedEvent  && user.role === "user" && (
+            {selectedEvent && (
               <DialogContent>
-                <EventDetailsDialog event={selectedEvent} getUserbyId={getUserbyId} />
+                <EventDetailsDialog event={selectedEvent} getUserbyId={getUserbyId} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user} allUsers={allUsers} />
               </DialogContent>
             )}
           </Dialog>
