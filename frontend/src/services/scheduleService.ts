@@ -1,0 +1,155 @@
+/*
+const getAllSchedules = async () => {
+    try {
+      const response = await fetch("http://localhost:4000/schedules/", {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to fetch schedules: ${response.statusText}`);
+      }
+      const data = await response.json();
+      console.log("Schedules:", data.schedules);
+      setSchedules(data.schedules);
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error fetching user:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  };
+
+  const getSchedulesByUser = async (userId: string) => {
+    try {
+      const response = await fetch(
+        `http://localhost:4000/schedules/user/${userId}`,
+        {
+          credentials: "include",
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`Failed to fetch schedules: ${response.statusText}`);
+      }
+      const data = await response.json();
+      console.log("Schedules:", data.schedules);
+      setSchedules(data.schedules);
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error fetching user:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  }
+
+  const getAllUsers = async () => {
+    try {
+      const response = await fetch("http://localhost:4000/users/", {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to fetch users: ${response.statusText}`);
+      }
+      const data = await response.json();
+      setAllUsers(data.users);
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error fetching user:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  };
+
+  const handleUpdateEvent = async (updatedEvent: Schedule) => {
+    try {
+      const response = await fetch(
+        `http://localhost:4000/schedules/${updatedEvent._id}`,
+        {
+          credentials: "include",
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(updatedEvent),
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`Failed to update schedule: ${response.statusText}`);
+      }
+      // Update the schedules list with the newly added schedule
+      getAllSchedules();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error updating schedule:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  };
+
+  const handleAddEvent = async (newEvent: Schedule) => {
+    try {
+      console.log("New schedule:", newEvent);
+      const response = await fetch("http://localhost:4000/schedules/", {
+        credentials: "include",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newEvent),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to add schedule");
+      }
+
+      // Update the schedules list with the newly added schedule
+      getAllSchedules();
+    } catch (error) {
+      console.error("Failed to add schedule:", error);
+    }
+  };
+
+  const handleDeleteEvent = async (id: string) => {
+    try {
+      const response = await fetch(`http://localhost:4000/schedules/${id}`, {
+        credentials: "include",
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to delete schedule: ${response.statusText}`);
+      }
+      // Update the schedules list with the newly added schedule
+      getAllSchedules();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error deleting schedule:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+    }
+  }
+  
+  const getUserbyId = async (userId: string): Promise<User> => {
+    try {
+      const response = await fetch(`http://localhost:4000/users/${userId}`, {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to fetch user: ${response.statusText}`);
+      }
+      const data = await response.json();
+      return data.user as User;
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Error fetching user:", error.message);
+      } else {
+        console.error("Unexpected error:", error);
+      }
+      throw error; // Re-throw the error to handle it in the calling function
+    }
+  };
+
+  */

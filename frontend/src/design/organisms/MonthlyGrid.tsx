@@ -1,0 +1,108 @@
+import React, { useState } from "react";
+import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth} from "date-fns";
+import MonthDayBlock from "../molecules/MonthDayBlock";  // Import new MonthDayBlock
+import { Schedule } from "../../models/schedule.model";
+import { User } from "../../models/user.model";
+import Heading from "../atoms/Heading";
+import Button from "../atoms/Button";
+import { ChevronRight, ChevronLeft, Calendar1 } from "lucide-react";
+
+interface MonthlyGridProps {
+  schedules: Schedule[];
+  allUsers: User[];
+  onUpdateEvent: (updatedEvent: Schedule) => void;
+  onDeleteEvent: (id: string) => void;
+  user: User;
+  getUserbyId: (id: string) => Promise<User>;
+}
+
+const MonthlyGrid: React.FC<MonthlyGridProps> = ({
+  schedules,
+  onUpdateEvent,
+  onDeleteEvent,
+  user,
+  getUserbyId,
+  allUsers,
+}) => {
+  const [startDate, setStartDate] = useState(new Date());
+  const startOfMonthDate = startOfMonth(startDate);
+  const endOfMonthDate = endOfMonth(startDate);
+
+  // Calculate the grid days by starting from the start of the week of the first day of the month
+  const startOfGrid = startOfWeek(startOfMonthDate);
+  const endOfGrid = endOfWeek(endOfMonthDate);
+    
+  const [monthDays, setMonthDays] = useState<Date[]>([]);
+
+  React.useEffect(() => {
+    let currentDate = startOfGrid;
+    const days = [];
+    while (currentDate <= endOfGrid) {
+      days.push(currentDate);
+      currentDate = addDays(currentDate, 1);
+    }
+    setMonthDays(days);
+  }, [startOfGrid, endOfGrid]);
+
+  // Weekday labels for the header row
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  return (
+    <div className="p-2 border rounded-lg h-max">
+      {/* Header */}
+      <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
+        <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          onClick={() => setStartDate(new Date())}
+        >
+          <Calendar1 /> Today
+        </Button>
+          <Button onClick={() => setStartDate(subDays(startDate, 30))} variant='ghost'>
+            <ChevronLeft className="h-5 w-5"/>
+          </Button>
+          <Button onClick={() => setStartDate(addDays(startDate, 30))} variant='ghost'>
+            <ChevronRight className="h-5 w-5"/>
+          </Button>
+        <Heading level="h2" className="text-lg font-oswald">
+          {`${startOfMonthDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`}
+        </Heading>
+        </div>
+      </div>
+
+      {/* Weekly Day Names Row */}
+      <div className="grid grid-cols-7 gap-2 text-center font-bold border-t">
+        {weekdays.map((day, index) => (
+          <div key={index} className="p-2">
+            {day}
+          </div>
+        ))}
+      </div>
+
+      {/* Monthly Schedule Grid */}
+      <div className="grid grid-cols-7 border-t">
+        {monthDays.map((date) => (
+          <div
+            key={date.toISOString()}
+            className={`border p-2 ${isSameMonth(date, startOfMonthDate) ? "" : "opacity-50"}`}
+            style={{ minHeight: '8rem' }}
+          >
+            <MonthDayBlock
+              date={date}
+              schedules={schedules.filter(
+                (schedule) => new Date(schedule.start_time).toDateString() === date.toDateString()
+              )}
+              onUpdateEvent={onUpdateEvent}
+              onDeleteEvent={onDeleteEvent}
+              user={user}
+              getUserbyId={getUserbyId}
+              allUsers={allUsers}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default MonthlyGrid;

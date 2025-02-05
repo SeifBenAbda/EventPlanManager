@@ -6,10 +6,14 @@ import userRoutes from "./routes/userRoutes";
 import scheduleRoutes from "./routes/scheduleRoutes";
 import ticketRoutes from "./routes/ticketRoutes";
 import messageRoutes from "./routes/messageRoutes";
+import logRoutes from "./routes/logRoutes";
+import http from "http";
+import { initializeSocket } from "../lib/socket";
 
-
-const app = express();
 const PORT = 4000;
+const app = express();
+const server = http.createServer(app);
+initializeSocket(server);
 
 app.use(express.json());
 app.use(cors({
@@ -24,9 +28,9 @@ app.use("/users", userRoutes);
 app.use("/schedules",scheduleRoutes);
 app.use("/tickets",ticketRoutes);
 app.use("/messages",messageRoutes);
+app.use("/logs",logRoutes);
 
-
-app.listen(PORT, async () => {
+server.listen(PORT, async () => {
     const client = await getClientPromise();
     client.db("FWE-Project");
 

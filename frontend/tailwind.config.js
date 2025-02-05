@@ -25,7 +25,7 @@ module.exports = {
   		colors: {
   			veryGrey: '#f0f7f6',
   			whiteSecond: '#fbfbfb',
-  			blueCiel: '#dae5ff'
+  			customblue: '#5599ff'
   		},
   		fontFamily: {
   			oswald: [
@@ -53,7 +53,8 @@ module.exports = {
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+			'spin-slow': 'spin 3s linear infinite'
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
