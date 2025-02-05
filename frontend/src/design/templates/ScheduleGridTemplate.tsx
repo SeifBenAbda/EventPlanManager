@@ -4,7 +4,7 @@ import { User } from "../../models/user.model";
 import ScheduleHeader from "../organisms/ScheduleHeader";
 import Header from "../organisms/Header";
 import { useState } from "react";
-//import DailyGrid from "../organisms/DailyGrid";
+import DailyGrid from "../organisms/DailyGrid";
 import MonthlyGrid from "../organisms/MonthlyGrid";
 
 interface ScheduleGridTemplateProps {
@@ -44,7 +44,7 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
         {/* Render the appropriate schedule grid */}
 
         {view === "daily" ? (
-          <WeeklyGrid
+          <DailyGrid
             initialStartDate={initialStartDate}
             allUsers={allUsers}
             schedules={schedules}
