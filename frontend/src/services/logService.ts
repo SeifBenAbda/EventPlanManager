@@ -13,7 +13,15 @@ export const getAllLogs = async () => {
         for (const log of data.logs) {
             const _log: Log = {
                 _id: log._id,
-                timestamp: new Date(log.timestamp).toISOString(),
+                timestamp: new Date(log.timestamp).toLocaleString("en-GB", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true,
+                }),
                 user_id: log.user_id,
                 target_id: log.target_id,
                 endpoint: log.endpoint,
