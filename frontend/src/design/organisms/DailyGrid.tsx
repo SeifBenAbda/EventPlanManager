@@ -6,6 +6,8 @@ import Button from "../atoms/Button";
 import DayEventCard from "../molecules/DayEventCard";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import EventDetailsDialog from "../molecules/EventDetailsDialog";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i); // [0, 1, 2, ..., 23]
 
@@ -19,9 +21,10 @@ interface DailyGridProps {
   getUserbyId: (id: string) => Promise<User>;
 }
 
-const DailyGrid: React.FC<DailyGridProps> = ({schedules}) => {
+const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUsers, onDeleteEvent, user, getUserbyId }) => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const containerRef = useRef<HTMLDivElement>(null);
+  const [selectedEvent, setSelectedEvent] = useState<Schedule | null>(null);
 
   const filteredSchedules = schedules.filter(
     (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
@@ -64,12 +67,30 @@ const DailyGrid: React.FC<DailyGridProps> = ({schedules}) => {
           </div>
         ))}
 
-          {/* EVENTS */}
-          <div className="absolute top-0 left-16 right-0">
-          {filteredSchedules.map((event) => (
-            <DayEventCard key={event._id} event={event} events={filteredSchedules} />
-          ))}
-        </div>
+      {/* EVENTS */}
+      <div className="absolute top-0 left-16 right-0">
+        {filteredSchedules.map((event) => (
+          <Dialog key={event._id}>
+            <DialogTrigger asChild>
+              <div onClick={() => setSelectedEvent(event)} className="cursor-pointer">
+                <DayEventCard key={event._id} event={event} events={filteredSchedules} />
+              </div>
+            </DialogTrigger>
+            {selectedEvent &&  (
+              <DialogContent>
+                <EventDetailsDialog
+                  event={selectedEvent}
+                  getUserbyId={getUserbyId}
+                  onUpdateEvent={onUpdateEvent}
+                  onDeleteEvent={onDeleteEvent}
+                  user={user}
+                  allUsers={allUsers}
+                />
+              </DialogContent>
+            )}
+          </Dialog>
+        ))}
+      </div>
 
         {/* CURRENT TIME LINE */}
         <CurrentTimeLine selectedDate={selectedDate} />

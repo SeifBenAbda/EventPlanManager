@@ -32,7 +32,7 @@ const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
 
   return (
     <div
-      className="absolute bg-blue-500 text-white p-2 rounded-lg shadow-md"
+      className="absolute bg-blue-500 text-white p-2 rounded-lg shadow-md hover:bg-blue-600"
       style={{
         top: `${topPosition}px`,  // Use px instead of %
         height: `${height}px`,    // Use px instead of %
