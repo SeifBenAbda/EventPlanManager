@@ -1,0 +1,114 @@
+import React, { useState, useEffect, useRef } from "react";
+import { format, addDays, startOfDay, addHours, isSameDay } from "date-fns";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Heading from "../atoms/Heading";
+import Button from "../atoms/Button";
+import DayEventCard from "../molecules/DayEventCard";
+import { Schedule } from "../../models/schedule.model";
+import { User } from "../../models/user.model";
+
+const HOURS = Array.from({ length: 24 }, (_, i) => i); // [0, 1, 2, ..., 23]
+
+interface DailyGridProps {
+  schedules: Schedule[];
+  allUsers: User[];
+  initialStartDate: Date;
+  onUpdateEvent: (updatedEvent: Schedule) => void;
+  onDeleteEvent: (id: string) => void;
+  user: User;
+  getUserbyId: (id: string) => Promise<User>;
+}
+
+const DailyGrid: React.FC<DailyGridProps> = ({schedules}) => {
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const filteredSchedules = schedules.filter(
+    (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
+  )
+
+  useEffect(() => {
+    // Auto-scroll to current hour
+    if (containerRef.current) {
+      const now = new Date();
+      const hourHeight = 60; // Adjust based on row height
+      containerRef.current.scrollTop = now.getHours() * hourHeight;
+    }
+  }, []);
+
+  return (
+    <div className="flex flex-col h-screen w-full bg-gray-100 border rounded-lg">
+      {/* HEADER */}
+      <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
+        <div className="flex items-center gap-4">
+          <Button variant='ghost' onClick={() => setSelectedDate(addDays(selectedDate, -1))}>
+            <ChevronLeft className="h-5 w-5" />
+          </Button>
+          <Button variant='ghost' onClick={() => setSelectedDate(addDays(selectedDate, 1))}>
+            <ChevronRight className="h-5 w-5" />
+          </Button>
+          <Heading level="h1"className="text-lg font-semibold">{format(selectedDate, "d MMMM yyyy, EEEE")}</Heading>
+        </div>
+      </div>
+
+      {/* SCROLLABLE GRID */} 
+      <div ref={containerRef} className="flex-1 overflow-y-auto relative">
+        {HOURS.map((hour) => (
+          <div key={hour} className="relative h-16 border-t border-gray-300">
+            {/* Hour Label */}
+            <div className="absolute left-0 w-16 text-gray-500 text-sm flex items-center justify-end pr-2">
+              {String(hour).padStart(2, "0")}
+            </div>
+            {/* Dotted half-hour line */}
+            <div className="absolute top-1/2 left-16 right-0 border-dotted border-t border-gray-300" />
+          </div>
+        ))}
+
+          {/* EVENTS */}
+          <div className="absolute top-0 left-16 right-0">
+          {filteredSchedules.map((event) => (
+            <DayEventCard key={event._id} event={event} events={filteredSchedules} />
+          ))}
+        </div>
+
+        {/* CURRENT TIME LINE */}
+        <CurrentTimeLine selectedDate={selectedDate} />
+      </div>
+    </div>
+  );
+};
+
+/* CURRENT TIME INDICATOR */
+const CurrentTimeLine: React.FC<{ selectedDate: Date }> = ({ selectedDate }) => {
+  const [timePosition, setTimePosition] = useState(getCurrentTimePosition());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimePosition(getCurrentTimePosition());
+    }, 60000); // Update every minute
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const isToday = isSameDay(new Date(), selectedDate);
+
+  if (!isToday) return null; // Hide if not today
+
+  return (
+    <div
+      className="absolute left-16 right-0 border-t-2 border-red-500 opacity-70"
+      style={{ top: `${timePosition}px` }}
+    >
+      <div className="absolute -left-4 -top-2 w-3 h-3 bg-red-500 rounded-full" />
+    </div>
+  );
+};
+
+/* Calculate the Y-position of the current time */
+const getCurrentTimePosition = () => {
+  const now = new Date();
+  return now.getHours() * 64 + (now.getMinutes() / 60) * 64;
+};
+
+
+export default DailyGrid;
