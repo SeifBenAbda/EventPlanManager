@@ -2,7 +2,7 @@ import Header from "@/design/organisms/Header";
 import { useUser } from "@/context/userContext";
 import { Ticket } from "@/models/ticket.model";
 import { useState, useEffect } from "react";
-import { getAllTickets, getTicketsByUserId } from "@/services/ticketService";
+import { getAllTickets, getTicketsByUserId, updateTicketAssignee } from "@/services/ticketService";
 import { buttonVariants } from "@/components/ui/button"
 import { Link, useNavigate } from "react-router-dom";
 import Heading from "@/design/atoms/Heading";
@@ -14,6 +14,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { Button } from "@/components/ui/button";
 
 const TicketPage = () => {
     const user = useUser();
@@ -68,6 +69,12 @@ const TicketPage = () => {
                                 const closedTickets = tickets.filter(ticket => ticket.status === "closed");
                                 setAllTickets(closedTickets);
                             });
+                        } else if (value === "assigned") {
+                            // Action for "Assigned to you"
+                            fetchTickets().then((tickets) => {
+                                const assignedTickets = tickets.filter(ticket => ticket.assigned_at === user.user?._id);
+                                setAllTickets(assignedTickets);
+                            });
                         }
                     }}>
                         <SelectTrigger className="w-[180px]">
@@ -77,6 +84,9 @@ const TicketPage = () => {
                             <SelectItem value="all">All</SelectItem>
                             <SelectItem value="open">Open</SelectItem>
                             <SelectItem value="closed">Closed</SelectItem>
+                            {user.user?.role === "admin" && (
+                                <SelectItem value="assigned">Assigned to you</SelectItem>
+                            )}
                         </SelectContent>
                     </Select>
                 
@@ -85,11 +95,26 @@ const TicketPage = () => {
                     )}
                 </div>
                 {allTickets.map(ticket => (
-                    <div key={ticket._id}>
-                        <Link to={'/schedule'} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4" })}>
-                            <p>{ticket.title}</p>
-                            <p>{ticket.description}</p>
-                            <p>{ticket.status}</p>
+                    <div className="" key={ticket._id}>
+                        <Link to={'/tickets/' + ticket._id + '/messages'} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4 h-20" })}>
+                            <div className="flex flex-row">
+                                <p className="w-40 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.title}</p>
+                                <p className="w-200 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.description}</p>
+                            </div>
+                            <div className="flex flex-row">
+                            {(user.user?.role === "admin" && ticket.assigned_at === null) && (
+                                <Button className="mr-20" onClick={(e) => {
+                                    e.preventDefault();
+                                    if (user.user?._id) {
+                                        updateTicketAssignee(ticket._id, user.user._id).then(() => fetchTickets().then((tickets) => setAllTickets(tickets)));
+                                    }
+                                }}>Assign yourself</Button>
+                            )}
+                            {ticket.assigned_at !== null && (
+                                <p className="w-40 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">Assigned</p>
+                            )}
+                                <p className={`${ticket.status === "open" ? "text-green-500" : "text-red-500"} self-center w-20 text-center`}>{ticket.status}</p>
+                            </div>
                         </Link>
                     </div>
                 ))}
