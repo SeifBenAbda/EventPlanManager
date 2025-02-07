@@ -30,7 +30,7 @@ export const getAllLogs = async (req: Request, res: Response) => {
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
-        const logs = await db.collection('logs').find().toArray();
+        const logs = await db.collection('logs').find().sort({ timestamp: -1 }).toArray();
 
         res.status(200).json({ status: 200, logs: logs });
     } catch (error) {
