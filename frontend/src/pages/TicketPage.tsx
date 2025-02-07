@@ -2,13 +2,11 @@ import Header from "@/design/organisms/Header";
 import { useUser } from "@/context/userContext";
 import { Ticket } from "@/models/ticket.model";
 import { useState, useEffect } from "react";
-import { getAllTickets, getTicketsByUserId, createTicket } from "@/services/ticketService";
-import { buttonVariants, Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea"
+import { getAllTickets, getTicketsByUserId } from "@/services/ticketService";
+import { buttonVariants } from "@/components/ui/button"
 import { Link, useNavigate } from "react-router-dom";
 import Heading from "@/design/atoms/Heading";
+import { CreateTicketDialog } from "@/design/organisms/CreateTicketDialog";
 import {
     Select,
     SelectContent,
@@ -16,22 +14,11 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-    DialogFooter,
-} from "@/components/ui/dialog"
 
 const TicketPage = () => {
     const user = useUser();
     const navigate = useNavigate();
     const [allTickets, setAllTickets] = useState<Ticket[]>([]);
-    const [newTicketTitle, setNewTicketTitle] = useState('');
-    const [newTicketDescription, setNewTicketDescription] = useState('');
 
     const fetchTickets = async () => {
         let tickets: Ticket[] = [];
@@ -94,41 +81,7 @@ const TicketPage = () => {
                     </Select>
                 
                     {user.user?.role === "user" && (
-                        <Dialog>
-                            <DialogTrigger asChild>
-                                <Button variant="outline">Create a new ticket</Button>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-[425px]">
-                                <DialogHeader>
-                                    <DialogTitle>New Ticket</DialogTitle>
-                                    <DialogDescription>
-                                        Make changes to your profile here. Click save when you're done.
-                                    </DialogDescription>
-                                </DialogHeader>
-                                <div className="grid gap-4 py-4">
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="name" className="text-right">
-                                            Title
-                                        </Label>
-                                        <Input onChange={(e) => setNewTicketTitle(e.target.value)} id="name" className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="description" className="text-right">
-                                            Description
-                                        </Label>
-                                        <Textarea onChange={(e) => setNewTicketDescription(e.target.value)} id="description" className="col-span-3 p-2 border rounded-md" rows={4} />
-                                    </div>
-                                </div>
-                                <DialogFooter>
-                                    <Button type="submit" onClick={async () => {
-                                        await createTicket(newTicketTitle, newTicketDescription)
-                                        fetchTickets().then((tickets) => {
-                                            setAllTickets(tickets);
-                                        });
-                                    }}>Submit</Button>
-                                </DialogFooter>
-                            </DialogContent>
-                        </Dialog>
+                        <CreateTicketDialog onCreateEvent={() => {fetchTickets().then((tickets) => setAllTickets(tickets))}}/>
                     )}
                 </div>
                 {allTickets.map(ticket => (
