@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
 import { generateLog } from '../../lib/generateLog';
+import { getSocketIO } from '../../lib/socket';
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
@@ -68,6 +69,7 @@ export const createMessage = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
@@ -89,6 +91,7 @@ export const createMessage = async (req: Request, res: Response) => {
 
         const newMessage = { _id: id, ticket: ticket._id, sender: sender._id, message, created_at };
         await db.collection('messages').insertOne(newMessage);
+        io.emit('refresh messages', 'New message created');
         res.status(201).json({ status: 201, message: newMessage });
     } catch (error) {
         errorHandler(res, error);
