@@ -1,11 +1,9 @@
 import { Ticket } from "./ticket.model";
-import { User } from "./user.model";
-
 
 export interface Message {
     _id: string;
     ticket : Ticket;
-    sender : string | User;
+    sender : string;
     message : string;
-    create_at: Date;
+    created_at: Date;
 }
