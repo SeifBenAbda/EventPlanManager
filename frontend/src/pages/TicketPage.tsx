@@ -99,7 +99,7 @@ const TicketPage = () => {
                         <Link to={'/tickets/' + ticket._id + '/messages'} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4 h-20" })}>
                             <div className="flex flex-row">
                                 <p className="w-40 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.title}</p>
-                                <p className="w-200 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.description}</p>
+                                <p className="w-80 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.description}</p>
                             </div>
                             <div className="flex flex-row">
                             {(user.user?.role === "admin" && ticket.assigned_at === null) && (
