@@ -25,9 +25,9 @@ export const getAllTickets = async () => {
         return tickets;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error fetching tickets:", error.message);
+            throw new Error(`${error.message}`);
         } else {
-            console.error("Unexpected error:", error);
+            throw new Error("Unexpected error");
         }
     }
 }
@@ -53,9 +53,9 @@ export const getTicketById = async (id: string) => {
         return ticket;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error fetching ticket:", error.message);
+            throw new Error(`${error.message}`);
         } else {
-            console.error("Unexpected error:", error);
+            throw new Error("Unexpected error");
         }
     }
 }
@@ -85,9 +85,9 @@ export const getTicketsByUserId = async (userId: string) => {
         return tickets;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error fetching tickets:", error.message);
+            throw new Error(`${error.message}`);
         } else {
-            console.error("Unexpected error:", error);
+            throw new Error("Unexpected error");
         }
     }
 }
@@ -109,9 +109,9 @@ export const createTicket = async (title: string, description: string) => {
         return data;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error creating ticket:", error.message);
+            throw new Error(`${error.message}`);
         } else {
-            console.error("Unexpected error:", error);
+            throw new Error("Unexpected error");
         }
     }
 }
@@ -133,9 +133,9 @@ export const updateTicketAssignee = async (id: string, assigned_at: string) => {
         return data;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error updating ticket assignee:", error.message);
+            throw new Error(`${error.message}`);
         } else {
-            console.error("Unexpected error:", error);
+            throw new Error("Unexpected error");
         }
     }
 }
@@ -157,9 +157,9 @@ export const updateTicketStatus = async (id: string, status: string) => {
         return data;
     } catch (error) {
         if (error instanceof Error) {
-            console.error("Error updating ticket status:", error.message);
+            throw new Error(`${error.message}`);
         } else {
-            console.error("Unexpected error:", error);
+            throw new Error("Unexpected error");
         }
     }
 }

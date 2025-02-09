@@ -5,6 +5,9 @@ import { Server } from 'http';
 import dotenv from 'dotenv';
 import { insertTestUser, insertTestTicket, insertTestMessage } from '../../lib/insertTestData';
 import { Db } from 'mongodb';
+import { initializeSocket } from '../../lib/socket';
+import { io as ClientSocket, Socket } from "socket.io-client";
+import { AddressInfo } from 'net';
 
 dotenv.config();
 
@@ -25,10 +28,12 @@ function deleteTestMessage(db: Db) {
 describe('Message Controller', () => {
     let agent: request.SuperTest<request.Test>;
     let server: Server;
+    let clientSocket: Socket;
     let cookie: string;
 
     beforeAll(async () => {
         server = app.listen();
+        initializeSocket(server);
         agent = request.agent(server) as unknown as request.SuperTest<request.Test>;
 
         const client = await getClientPromise();
@@ -61,6 +66,19 @@ describe('Message Controller', () => {
         // Close connection
         await client.close();
         server.close();
+    });
+
+    beforeEach((done) => {
+        const serverAddress = `http://localhost:${(server.address() as AddressInfo).port}`;
+        clientSocket = ClientSocket(serverAddress);
+        clientSocket.on("connect", done);
+    });
+      
+      // Close the client socket after each test
+    afterEach(() => {
+        if (clientSocket.connected) {
+          clientSocket.disconnect();
+        }
     });
 
     test('should get all messages by ticket id', async () => {
