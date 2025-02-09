@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { format, addDays, isSameDay } from "date-fns";
 import { Calendar1, ChevronLeft, ChevronRight } from "lucide-react";
-import Heading from "../atoms/Heading";
 import Button from "../atoms/Button";
 import DayEventCard from "../molecules/DayEventCard";
 import { Schedule } from "../../models/schedule.model";
