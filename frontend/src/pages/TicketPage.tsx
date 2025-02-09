@@ -89,35 +89,35 @@ const TicketPage = () => {
                             )}
                         </SelectContent>
                     </Select>
-                
+
                     {user.user?.role === "user" && (
-                        <CreateTicketDialog onCreateEvent={() => {fetchTickets().then((tickets) => setAllTickets(tickets))}}/>
+                        <CreateTicketDialog onCreateEvent={() => { fetchTickets().then((tickets) => setAllTickets(tickets)) }} />
                     )}
                 </div>
-                {allTickets.map(ticket => (
-                    <div className="" key={ticket._id}>
-                        <Link to={'/tickets/' + ticket._id + '/messages'} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4 h-20" })}>
-                            <div className="flex flex-row">
-                                <p className="w-40 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.title}</p>
-                                <p className="w-80 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.description}</p>
+                <div className="flex flex-col">
+                    {allTickets.map(ticket => (
+                        <Link to={'/tickets/' + ticket._id + '/messages'} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4 h-full" })}>
+                            <div className="flex flex-row p-5">
+                                <Heading level="h1" className="w-60 overflow-hidden text-ellipsis whitespace-nowrap text-lg">{ticket.title}</Heading>
+                                <p className="w-80 ml-10 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.description}</p>
                             </div>
-                            <div className="flex flex-row">
-                            {(user.user?.role === "admin" && ticket.assigned_at === null) && (
-                                <Button className="mr-20" onClick={(e) => {
-                                    e.preventDefault();
-                                    if (user.user?._id) {
-                                        updateTicketAssignee(ticket._id, user.user._id).then(() => fetchTickets().then((tickets) => setAllTickets(tickets)));
-                                    }
-                                }}>Assign yourself</Button>
-                            )}
-                            {ticket.assigned_at !== null && (
-                                <p className="w-40 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">Assigned</p>
-                            )}
+                            <div className="flex flex-row p-5">
+                                {(user.user?.role === "admin" && ticket.assigned_at === null) && (
+                                    <Button className="mr-20" onClick={(e) => {
+                                        e.preventDefault();
+                                        if (user.user?._id) {
+                                            updateTicketAssignee(ticket._id, user.user._id).then(() => fetchTickets().then((tickets) => setAllTickets(tickets)));
+                                        }
+                                    }}>Assign yourself</Button>
+                                )}
+                                {ticket.assigned_at !== null && (
+                                    <p className="w-40 ml-20 overflow-hidden text-ellipsis whitespace-nowrap">Assigned</p>
+                                )}
                                 <p className={`${ticket.status === "open" ? "text-green-500" : "text-red-500"} self-center w-20 text-center`}>{ticket.status}</p>
                             </div>
                         </Link>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
         </div>
     );
