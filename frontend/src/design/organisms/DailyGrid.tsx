@@ -8,6 +8,8 @@ import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import EventDetailsDialog from "../molecules/EventDetailsDialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i); // [0, 1, 2, ..., 23]
 
@@ -24,10 +26,18 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
   const [selectedDate, setSelectedDate] = useState(new Date());
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedEvent, setSelectedEvent] = useState<Schedule | null>(null);
+  const [openPopover, setOpenPopover] = useState<boolean>(false);
 
   const filteredSchedules = schedules.filter(
     (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
   )
+
+  const handleDateChange = (date: Date | undefined) => {
+    if (date) {
+      setSelectedDate(date);
+      setOpenPopover(false); // Close the popover
+    }
+  };
 
   useEffect(() => {
     // Auto-scroll to current hour
@@ -55,7 +65,24 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
           <Button variant='ghost' onClick={() => setSelectedDate(addDays(selectedDate, 1))}>
             <ChevronRight className="h-5 w-5" />
           </Button>
-          <Heading level="h1"className="text-lg font-semibold">{format(selectedDate, "d MMMM yyyy, EEEE")}</Heading>
+          <Popover open={openPopover} onOpenChange={setOpenPopover}>
+            <PopoverTrigger asChild>
+              <Button
+                variant={"ghost"}
+                className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
+              >
+                {format(selectedDate, "d MMMM yyyy, EEEE")}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0">
+            <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={handleDateChange}
+                className="rounded-md border shadow-md"
+              />
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
 
