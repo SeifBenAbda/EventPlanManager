@@ -26,7 +26,7 @@ const NavMenu: React.FC = () => {
         setActiveLink('Logs');
         break;
       default:
-        setActiveLink('Schedules');
+        // setActiveLink('Schedules');
     }
   }, [location.pathname]);
 
