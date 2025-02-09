@@ -3,7 +3,6 @@ import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isS
 import MonthDayBlock from "../molecules/MonthDayBlock";  // Import new MonthDayBlock
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
-import Heading from "../atoms/Heading";
 import Button from "../atoms/Button";
 import { ChevronRight, ChevronLeft, Calendar1 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
