@@ -72,9 +72,9 @@ const MessagePage = () => {
         <div>
             <Header />
             <div className="flex flex-row my-6 w-full h-[calc(100vh-96px)]">
-                <div className="flex flex-col w-1/3 ml-6 h-full border border-black p-4 rounded-tl-lg rounded-bl-lg">
+                <div className="flex flex-col gap-5 w-1/3 ml-6 h-full border border-black p-4 rounded-tl-lg rounded-bl-lg">
                     <Heading level="h1" className="text-xl font-oswald">Title: {ticket?.title}</Heading>
-                    <p>Description: {ticket?.description}</p>
+                    <p className="mt-2">Description: {ticket?.description}</p>
                     <p>Created at: {ticket?.created_at instanceof Date ? ticket.created_at.toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) : "N/A"}</p>
                     <p>Created by: {ticket?.created_by}</p>
                     <p>Status: {ticket?.status}</p>
@@ -93,16 +93,16 @@ const MessagePage = () => {
                     <Heading level="h1" className="text-xl font-oswald p-4">Chat support</Heading>
                     <div className="flex flex-col border-t border-black h-full overflow-y-auto mt-2 mb-4" ref={(el) => { if (el) el.scrollTop = el.scrollHeight; }}>
                     {allMessages.map((message) => (
-                        <div key={message._id} className={`flex flex-col border border-gray-300 p-2 my-2 w-fit rounded-lg ${message.sender === user.user?._id ? 'self-end bg-[#5599ff] text-white mr-4' : 'ml-4'}`}>
-                            <p>{message.message}</p>
-                            <p className="text-[11px]">{message.created_at instanceof Date ? message.created_at.toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) : "N/A"}</p>
+                        <div key={message._id} className={`flex flex-col border border-gray-300 p-2 my-2 max-w-md w-fit rounded-lg ${message.sender === user.user?._id ? 'self-end bg-[#5599ff] text-white mr-4' : 'ml-4'}`}>
+                            <p className="w-full break-words">{message.message}</p>
+                            <p className="self-end text-[11px]">{message.created_at instanceof Date ? message.created_at.toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"}</p>
                         </div>
                     ))}
                     </div>
                     
-                    <form className="flex flex-row w-full p-2 bg-gray-200">
-                        <Input className="rounded-none border-t border-black" type="text" value={message} onChange={(e) => setMessage(e.target.value)} />
-                        <Button className="rounded-none" onClick={(e) => {
+                    <form className="flex flex-row w-full p-4 bg-gray-200">
+                        <Input className="rounded-tr-none rounded-br-none border-black" type="text" value={message} onChange={(e) => setMessage(e.target.value)} />
+                        <Button className="rounded-tl-none rounded-bl-none" onClick={(e) => {
                             e.preventDefault();
                             if (ticketId) {
                                 createMessage(ticketId, message).then(() => {
