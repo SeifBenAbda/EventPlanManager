@@ -4,9 +4,10 @@ import DayColumn from "../molecules/DayColumn";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import Button from "../atoms/Button";
-import { ChevronRight, ChevronLeft, Calendar1 } from "lucide-react";
+import { ChevronRight, ChevronLeft, Calendar1, MoreVertical } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
+import ExportPDFButton from "../atoms/ExportPDFButton";
 
 interface WeeklyGridProps {
   schedules: Schedule[];
@@ -61,6 +62,18 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, onUpdateEv
                 className="rounded-md border shadow-md"
                 mode="single" // Mode single to only select one date at a time
               />
+            </PopoverContent>
+          </Popover>
+        </div>
+        <div>
+        <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg">
+                <MoreVertical className="h-5 w-5 bg-transparent" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-2 mr-10">
+              <ExportPDFButton schedules={schedules} />
             </PopoverContent>
           </Popover>
         </div>
