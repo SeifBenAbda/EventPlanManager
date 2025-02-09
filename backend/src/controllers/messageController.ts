@@ -12,6 +12,42 @@ const errorHandler = (res: Response, error: unknown) => {
     }
 }
 
+export const getLatestMesageByTicketId = async (req: Request, res: Response) => {
+    if (req.method !== 'GET') {
+        res.status(405).json({ status: 405, message: 'Method not allowed' });
+        return;
+    }
+
+    try {
+        const client = await getClientPromise();
+        const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
+        const db = client.db(dbName);
+
+        const { ticketId } = req.params;
+
+        if (!ticketId) {
+            generateLog(db, req.body.callerId, null, '/tickets/:ticketId/messages/latest', 'GET', 400, 'ticketId field is required');
+            res.status(400).json({ status: 400, message: 'Ticket Id is required' });
+            return;
+        }
+
+        const ticket = await db.collection('tickets').findOne({ _id: new ObjectId(ticketId) });
+
+        if (!ticket) {
+            generateLog(db, req.body.callerId, new ObjectId(ticketId), '/tickets/:ticketId/messages/latest', 'GET', 404, 'Ticket not found');
+            res.status(404).json({ status: 404, message: 'Ticket not found' });
+            return;
+        }
+
+        const messages = await db.collection('messages').find({ 'ticket': new ObjectId(ticketId) }).sort({ created_at: -1 }).limit(1).toArray();
+
+        generateLog(db, req.body.callerId, new ObjectId(ticketId), '/tickets/:ticketId/messages/latest', 'GET', 200, 'OK');
+        res.status(200).json({ status: 200, message: messages[0] });
+    } catch (error) {
+        errorHandler(res, error);
+    }
+}
+
 export const getMessagesByTicketId = async (req: Request, res: Response) => {
     if (req.method !== 'GET') {
         res.status(405).json({ status: 405, message: 'Method not allowed' });
