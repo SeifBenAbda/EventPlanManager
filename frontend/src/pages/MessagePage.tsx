@@ -72,7 +72,7 @@ const MessagePage = () => {
         <div>
             <Header />
             <div className="flex flex-row my-6 w-full h-[calc(100vh-96px)]">
-                <div className="flex flex-col w-1/3 ml-6 h-full border border-gray-300 p-4 rounded-tl-lg rounded-bl-lg">
+                <div className="flex flex-col w-1/3 ml-6 h-full border border-black p-4 rounded-tl-lg rounded-bl-lg">
                     <Heading level="h1" className="text-xl font-oswald">Title: {ticket?.title}</Heading>
                     <p>Description: {ticket?.description}</p>
                     <p>Created at: {ticket?.created_at instanceof Date ? ticket.created_at.toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) : "N/A"}</p>
@@ -89,27 +89,28 @@ const MessagePage = () => {
                     }}>Close ticket</Button>
                     }
                 </div>
-                <div className="flex flex-col w-2/3 mr-6 h-full border-t border-r border-b rounded-tr-lg rounded-br-lg border-gray-300 p-4">
-                    <Heading level="h1" className="text-xl font-oswald">Chat support</Heading>
-                    <div className="flex flex-col border-t h-full overflow-y-auto mt-6 mb-4" ref={(el) => { if (el) el.scrollTop = el.scrollHeight; }}>
+                <div className="flex flex-col w-2/3 mr-6 h-full border-t border-r border-b rounded-tr-lg rounded-br-lg border-black">
+                    <Heading level="h1" className="text-xl font-oswald p-4">Chat support</Heading>
+                    <div className="flex flex-col border-t border-black h-full overflow-y-auto mt-2 mb-4" ref={(el) => { if (el) el.scrollTop = el.scrollHeight; }}>
                     {allMessages.map((message) => (
-                        <div key={message._id} className={`flex flex-col border border-gray-300 p-4 my-2 w-fit rounded-lg ${message.sender === user.user?._id ? 'self-end bg-[#5599ff] text-white' : ''}`}>
+                        <div key={message._id} className={`flex flex-col border border-gray-300 p-2 my-2 w-fit rounded-lg ${message.sender === user.user?._id ? 'self-end bg-[#5599ff] text-white mr-4' : 'ml-4'}`}>
                             <p>{message.message}</p>
-                            <p>{message.created_at instanceof Date ? message.created_at.toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) : "N/A"}</p>
+                            <p className="text-[11px]">{message.created_at instanceof Date ? message.created_at.toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) : "N/A"}</p>
                         </div>
                     ))}
                     </div>
                     
-                    <div className="flex flex-row">
-                        <Input type="text" value={message} onChange={(e) => setMessage(e.target.value)} />
-                        <Button onClick={() => {
+                    <form className="flex flex-row w-full p-2 bg-gray-200">
+                        <Input className="rounded-none border-t border-black" type="text" value={message} onChange={(e) => setMessage(e.target.value)} />
+                        <Button className="rounded-none" onClick={(e) => {
+                            e.preventDefault();
                             if (ticketId) {
                                 createMessage(ticketId, message).then(() => {
                                     setMessage("");
                                 });
                             }
                         }}>Send</Button>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
