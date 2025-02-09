@@ -96,7 +96,7 @@ const TicketPage = () => {
                 </div>
                 <div className="flex flex-col">
                     {allTickets.map(ticket => (
-                        <Link to={'/tickets/' + ticket._id + '/messages'} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4 h-full" })}>
+                        <Link to={'/tickets/' + ticket._id + '/messages'} key={ticket._id} className={buttonVariants({ variant: "outline", className: "flex flex-row justify-between bg-gray-200 rounded-md w-full mt-4 h-full" })}>
                             <div className="flex flex-row p-5">
                                 <Heading level="h1" className="w-60 overflow-hidden text-ellipsis whitespace-nowrap text-lg">{ticket.title}</Heading>
                                 <p className="w-80 ml-10 overflow-hidden text-ellipsis whitespace-nowrap">{ticket.description}</p>
