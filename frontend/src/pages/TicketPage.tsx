@@ -3,6 +3,7 @@ import { useUser } from "@/context/userContext";
 import { Ticket } from "@/models/ticket.model";
 import { useState, useEffect } from "react";
 import { getAllTickets, getTicketsByUserId, updateTicketAssignee } from "@/services/ticketService";
+import { createMessage } from "@/services/messageService";
 import { buttonVariants } from "@/components/ui/button"
 import { Link, useNavigate } from "react-router-dom";
 import Heading from "@/design/atoms/Heading";
@@ -106,6 +107,7 @@ const TicketPage = () => {
                                     <Button className="mr-20" onClick={(e) => {
                                         e.preventDefault();
                                         if (user.user?._id) {
+                                            createMessage(ticket._id, 'Your Ticket is assigned to ' + user.user.username)
                                             updateTicketAssignee(ticket._id, user.user._id).then(() => fetchTickets().then((tickets) => setAllTickets(tickets)));
                                         }
                                     }}>Assign yourself</Button>
