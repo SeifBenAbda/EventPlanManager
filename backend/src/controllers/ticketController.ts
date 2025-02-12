@@ -30,7 +30,7 @@ export const getAllTickets = async (req: Request, res: Response) => {
             return;
         }
 
-        const tickets = await db.collection('tickets').find().toArray();
+        const tickets = await db.collection('tickets').find().sort({ created_at: -1 }).toArray();
 
         generateLog(db, req.body.callerId, null, '/tickets', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, tickets: tickets });
@@ -100,7 +100,7 @@ export const getTicketsByUserId = async (req: Request, res: Response) => {
             return;
         }
 
-        const ticketsOfUser = await db.collection('tickets').find({ 'created_by': new ObjectId(userId) }).toArray();
+        const ticketsOfUser = await db.collection('tickets').find({ 'created_by': new ObjectId(userId) }).sort({ created_at: -1 }).toArray();
 
         generateLog(db, req.body.callerId, new ObjectId(userId), '/tickets/user/:userId', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, tickets: ticketsOfUser });
