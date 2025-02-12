@@ -53,5 +53,3 @@ deploy:
   script:
     - docker info  # Debugging step to check Docker is available
     - docker compose build
-  tags:
-    - docker
