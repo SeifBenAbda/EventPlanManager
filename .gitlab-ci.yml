@@ -44,7 +44,8 @@ deploy:
   stage: build docker
   image: docker:20.10.16
   services:
-    - docker:20.10.16-dind
+    - name: docker:20.10.16-dind
+      command: ["--tls=false", "--host=tcp://0.0.0.0:2375"]
   variables:
     DOCKER_TLS_CERTDIR: "/"
     DOCKER_HOST: "tcp://localhost:2375"
@@ -53,3 +54,4 @@ deploy:
   script:
     - docker info  # Debugging step to check Docker is available
     - docker compose build
+  privileged: true
