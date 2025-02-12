@@ -6,7 +6,7 @@ import Loading from './design/atoms/loading';
 import SchedulePage from './pages/SchedulePage';
 import TicketPage from './pages/TicketPage';
 import LogPage from './pages/LogPage';
-import MessagePage from './pages/MessgePage';
+import MessagePage from './pages/MessagePage';
 
 const App: React.FC = () => {
   const { user, checkAuth } = useAuth();

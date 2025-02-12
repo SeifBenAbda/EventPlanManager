@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import getClientPromise from '../../lib/mongodb';
 import { ObjectId } from 'mongodb';
 import { generateLog } from '../../lib/generateLog';
+import { getSocketIO } from '../../lib/socket';
 
 const errorHandler = (res: Response, error: unknown) => {
     if (error instanceof Error) {
@@ -30,7 +31,7 @@ export const getAllTickets = async (req: Request, res: Response) => {
             return;
         }
 
-        const tickets = await db.collection('tickets').find().toArray();
+        const tickets = await db.collection('tickets').find().sort({ created_at: -1 }).toArray();
 
         generateLog(db, req.body.callerId, null, '/tickets', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, tickets: tickets });
@@ -100,7 +101,7 @@ export const getTicketsByUserId = async (req: Request, res: Response) => {
             return;
         }
 
-        const ticketsOfUser = await db.collection('tickets').find({ 'created_by': new ObjectId(userId) }).toArray();
+        const ticketsOfUser = await db.collection('tickets').find({ 'created_by': new ObjectId(userId) }).sort({ created_at: -1 }).toArray();
 
         generateLog(db, req.body.callerId, new ObjectId(userId), '/tickets/user/:userId', 'GET', 200, 'OK');
         res.status(200).json({ status: 200, tickets: ticketsOfUser });
@@ -116,6 +117,7 @@ export const createTicket = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
@@ -146,6 +148,7 @@ export const createTicket = async (req: Request, res: Response) => {
         await db.collection('tickets').insertOne(newTicket);
 
         generateLog(db, req.body.callerId, newTicket._id, '/tickets', 'POST', 201, 'New ticket created');
+        io.emit('refresh tickets', 'New ticket created');
         res.status(201).json({ status: 201, ticket: newTicket });
     } catch (error) {
         errorHandler(res, error);
@@ -159,6 +162,7 @@ export const updateTicket = async (req: Request, res: Response) => {
     }
 
     try {
+        const io = getSocketIO();
         const client = await getClientPromise();
         const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
         const db = client.db(dbName);
@@ -235,6 +239,7 @@ export const updateTicket = async (req: Request, res: Response) => {
         await db.collection('tickets').updateOne({ _id: new ObjectId(ticketId) }, { $set: updatedTicket });
         
         generateLog(db, req.body.callerId, new ObjectId(ticketId), '/tickets/:ticketId', 'PUT', 200, 'Ticket updated');
+        io.emit('refresh tickets', 'Ticket updated');
         res.status(200).json({ status: 200, ticket: updatedTicket});
     } catch (error) {
         errorHandler(res, error);
