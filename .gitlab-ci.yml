@@ -39,10 +39,10 @@ deploy:
   image: docker
   services:
     - name: docker:dind
-  variables:
-    DOCKER_TLS_CERTDIR: ""
-    DOCKER_HOST: tcp://localhost:2375
-    DOCKER_DRIVER: "overlay2"
+  # variables:
+  #   DOCKER_TLS_CERTDIR: ""
+  #   DOCKER_HOST: tcp://localhost:2375
+  #   DOCKER_DRIVER: "overlay2"
   before_script:
     - echo "Waiting for Docker daemon to start..."
     - sleep 20  # ⏳ Wait to ensure `dind` starts properly
