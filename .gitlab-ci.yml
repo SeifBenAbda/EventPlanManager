@@ -48,4 +48,5 @@ deploy:
   script:
     - cd backend
     - docker --version
+    - dockerd
     - docker build .
