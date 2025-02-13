@@ -36,16 +36,15 @@ build:
 
 deploy:
   stage: build docker
-  image: docker
+  image: docker:20.10.16
   services:
-    - name: docker:dind
-      alias: docker
-  variables:
-    DOCKER_TLS_CERTDIR: "/certs"
-    DOCKER_HOST: tcp://localhost:2376
-    DOCKER_DRIVER: "overlay2"
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker:20.10.16-dind
+  # variables:
+  #   DOCKER_TLS_CERTDIR: "/certs"
+  #   DOCKER_HOST: tcp://localhost:2376
+  #   DOCKER_DRIVER: "overlay2"
+  # before_script:
+  #   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker info
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   
