@@ -33,7 +33,7 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, onUpdateEv
   };
 
   return (
-    <div className="p-4 border rounded-xl shadow-lg bg-gray-50">
+    <div className="p-4 border rounded-xl">
       {/* Header */}
       <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm rounded-t-xl">
         <div className="flex items-center gap-3">
