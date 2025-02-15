@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth} from "date-fns";
-import MonthDayBlock from "../molecules/MonthDayBlock";  // Import new MonthDayBlock
+import React, { useState, useMemo } from "react";
+import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth } from "date-fns";
+import MonthDayBlock from "../molecules/MonthDayBlock";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import Button from "../atoms/Button";
@@ -27,24 +27,22 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
   allUsers,
 }) => {
   const [startDate, setStartDate] = useState(new Date());
+  const [openPopover, setOpenPopover] = useState(false);
+
   const startOfMonthDate = startOfMonth(startDate);
   const endOfMonthDate = endOfMonth(startDate);
-  const [openPopover, setOpenPopover] = useState<boolean>(false);
-
-  // Calculate the grid days by starting from the start of the week of the first day of the month
   const startOfGrid = startOfWeek(startOfMonthDate);
   const endOfGrid = endOfWeek(endOfMonthDate);
-    
-  const [monthDays, setMonthDays] = useState<Date[]>([]);
 
-  useEffect(() => {
+  // ✅ Use `useMemo` to compute `monthDays` only when `startOfGrid` or `endOfGrid` changes
+  const monthDays = useMemo(() => {
     let currentDate = startOfGrid;
     const days = [];
     while (currentDate <= endOfGrid) {
       days.push(currentDate);
       currentDate = addDays(currentDate, 1);
     }
-    setMonthDays(days);
+    return days;
   }, [startOfGrid, endOfGrid]);
 
   // Weekday labels for the header row
@@ -55,19 +53,16 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
       {/* Header */}
       <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
         <div className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          onClick={() => setStartDate(new Date())}
-        >
-          <Calendar1 /> Today
-        </Button>
-          <Button onClick={() => setStartDate(subDays(startDate, 30))} variant='ghost'>
-            <ChevronLeft className="h-5 w-5"/>
+          <Button variant="ghost" onClick={() => setStartDate(new Date())}>
+            <Calendar1 /> Today
           </Button>
-          <Button onClick={() => setStartDate(addDays(startDate, 30))} variant='ghost'>
-            <ChevronRight className="h-5 w-5"/>
+          <Button onClick={() => setStartDate(subDays(startDate, 30))} variant="ghost">
+            <ChevronLeft className="h-5 w-5" />
           </Button>
-        <Popover open={openPopover} onOpenChange={setOpenPopover}>
+          <Button onClick={() => setStartDate(addDays(startDate, 30))} variant="ghost">
+            <ChevronRight className="h-5 w-5" />
+          </Button>
+          <Popover open={openPopover} onOpenChange={setOpenPopover}>
             <PopoverTrigger asChild>
               <Button
                 variant={"ghost"}
@@ -77,17 +72,20 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
-              <MonthPicker selectedMonth={startDate} onMonthSelect={(date) => {
+              <MonthPicker
+                selectedMonth={startDate}
+                onMonthSelect={(date) => {
                   if (date) {
                     setStartDate(date);
                     setOpenPopover(false); // Close the popover
                   }
-                }} />
+                }}
+              />
             </PopoverContent>
           </Popover>
         </div>
         <div>
-        <Popover>
+          <Popover>
             <PopoverTrigger asChild>
               <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg">
                 <MoreVertical className="h-5 w-5 bg-transparent" />
@@ -115,7 +113,7 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
           <div
             key={date.toISOString()}
             className={`border p-2 ${isSameMonth(date, startOfMonthDate) ? "" : "opacity-50"}`}
-            style={{ minHeight: '8rem' }}
+            style={{ minHeight: "8rem" }}
           >
             <MonthDayBlock
               date={date}
