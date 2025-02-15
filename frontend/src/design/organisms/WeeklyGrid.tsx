@@ -40,10 +40,10 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, onUpdateEv
           <Button variant="ghost" onClick={() => setStartDate(startOfWeek(new Date(), { weekStartsOn: 0 }))}>
             <Calendar1 className="text-gray-600" /> Today
           </Button>
-          <Button onClick={() => setStartDate(subDays(startDate, 7))} variant="ghost" className="p-2 bg-gray-200 hover:bg-gray-300 rounded-lg">
+          <Button onClick={() => setStartDate(subDays(startDate, 7))} variant="ghost">
             <ChevronLeft className="h-5 w-5 text-gray-600" />
           </Button>
-          <Button onClick={() => setStartDate(addDays(startDate, 7))} variant="ghost" className="p-2 bg-gray-200 hover:bg-gray-300 rounded-lg">
+          <Button onClick={() => setStartDate(addDays(startDate, 7))} variant="ghost">
             <ChevronRight className="h-5 w-5 text-gray-600" />
           </Button>
           <Popover open={openPopover} onOpenChange={setOpenPopover}>
