@@ -36,6 +36,7 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
         title: "Event Deleted",
         description: `The event "${event.title}" has been successfully deleted.`,
       });
+      console.error("Error deleting event:", error);
     }
   }
 
@@ -53,6 +54,7 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
         title: "Event Update Failed",
         description: `Failed to update the event "${updatedEvent.title}".`,
       });
+      console.error("Error updating event:", error);
     }
   }
 
