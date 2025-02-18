@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Link, useNavigate } from "react-router-dom";
 import Heading from "@/design/atoms/Heading";
 import { CreateTicketDialog } from "@/design/organisms/CreateTicketDialog";
+import io from "socket.io-client";
 import {
     Select,
     SelectContent,
@@ -34,13 +35,20 @@ const TicketPage = () => {
         return tickets || [];
     };
 
+    const setupSocket = () => {
+        const socket = io("http://localhost:4000");
+        socket.on("refresh tickets", () => {
+            fetchTickets().then((tickets) => setAllTickets(tickets));
+        });
+    }
+
     useEffect(() => {
         if (!user.user) {
             navigate("/login");
         } else {
             fetchTickets().then((tickets) => {
                 setAllTickets(tickets);
-            });
+            }).then(() => setupSocket());
         }
     }, []);
 
