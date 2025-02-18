@@ -78,28 +78,28 @@ const MessagePage = () => {
         }
     }
 
-    useEffect(() => {
+    const setupSocket = () => {
         const socket = io("http://localhost:4000");
         const handleRefreshMessages = () => {
             fetchAllMessagesByTicketId();
         };
 
-        const handleRefreshTickets = () => {
+        const handleRefreshTicket = () => {
             fetchTicketById();
         }
 
-        socket.on("refresh messages", handleRefreshMessages);
-        socket.on("refresh tickets", handleRefreshTickets);
+        socket.on("refresh messages for ticket " + ticket?._id, handleRefreshMessages);
+        socket.on("refresh ticket " + ticket?._id, handleRefreshTicket);
+    }
 
-        return () => {
-            socket.off("refresh messages", handleRefreshMessages);
-            socket.disconnect();
-        };
+
+    useEffect(() => {
+        
     }, []);
 
     useEffect(() => {
         fetchTicketById()
-        fetchAllMessagesByTicketId();
+        fetchAllMessagesByTicketId().then(() => setupSocket());
     }, [ticketId]);
 
     return (
