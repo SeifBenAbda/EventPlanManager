@@ -24,6 +24,7 @@ import { Plus } from "lucide-react";
 import { Schedule } from "@/models/schedule.model";
 import { User } from "@/models/user.model";
 import {format} from "date-fns";
+import { useToast } from "@/hooks/use-toast"
 
 
 interface AddEventDialogProps {
@@ -36,6 +37,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
   allUsers = [],
 }) => {
   const [open, setOpen] = useState(false); // State to manage dialog visibility
+  const { toast } = useToast();
   const [newEvent, setNewEvent] = useState<Schedule>({
     _id: "",
     participants: [], // Array of ObjectId strings
@@ -105,7 +107,11 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
     }
 
     onAdd(newEvent);
-
+    toast({
+      variant: "success",
+      title: "Event Added",
+      description: `The event "${newEvent.title}" has been successfully added.`,
+    });
     // Reset form and errors
     setNewEvent({
       _id: "",

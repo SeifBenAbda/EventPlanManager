@@ -14,6 +14,7 @@ import {
     DialogTrigger,
     DialogFooter,
 } from "@/components/ui/dialog"
+import { useToast } from "@/hooks/use-toast"
 
 interface CreateTicketDialogProps {
     onCreateEvent: () => void;
@@ -22,6 +23,7 @@ interface CreateTicketDialogProps {
 export const CreateTicketDialog: React.FC<CreateTicketDialogProps> = ({ onCreateEvent }) => {
     const [newTicketTitle, setNewTicketTitle] = useState('');
     const [newTicketDescription, setNewTicketDescription] = useState('');
+    const { toast } = useToast();
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -55,6 +57,11 @@ export const CreateTicketDialog: React.FC<CreateTicketDialogProps> = ({ onCreate
                             onCreateEvent();
                             setNewTicketTitle('');
                             setNewTicketDescription('');
+                            toast({
+                                variant: "success",
+                                title: "Ticket sent",
+                                description: `Our support team will get back to you soon.`,
+                              });
                         }}>Submit</Button>
                     </DialogClose>
                 </DialogFooter>

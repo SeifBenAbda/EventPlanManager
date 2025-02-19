@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import EditEventDialog from "./EditEventDialog";
 import { Trash } from 'lucide-react';
 import Button from "../atoms/Button";
+import { useToast } from "@/hooks/use-toast"
 
 interface EventDetailsDialogProps {
   event: Schedule;
@@ -19,6 +20,41 @@ interface EventDetailsDialogProps {
 
 const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserbyId, user, onUpdateEvent, allUsers, onDeleteEvent }) => {
   const [participantNames, setParticipantNames] = useState<string[]>([]);
+  const { toast } = useToast();
+
+  const handleDeleteEvent = async (id: string) => {
+    try {
+      await onDeleteEvent(id);
+      toast({
+        variant: "success",
+        title: "Event Deleted",
+        description: `The event "${event.title}" has been successfully deleted.`,
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Event Deleted",
+        description: `The event "${event.title}" has been successfully deleted.`,
+      });
+    }
+  }
+
+  const handleUpdateEvent = async (updatedEvent: Schedule) => {
+    try {
+      await onUpdateEvent(updatedEvent);
+      toast({
+        variant: "success",
+        title: "Event Updated",
+        description: `The event "${updatedEvent.title}" has been successfully updated.`,
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Event Update Failed",
+        description: `Failed to update the event "${updatedEvent.title}".`,
+      });
+    }
+  }
 
   useEffect(() => {
     const fetchParticipantNames = async () => {
@@ -68,8 +104,8 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
         </div>
         {user.role === 'admin' && (
         <div>
-        <EditEventDialog event={event} onSave={onUpdateEvent} allUsers={allUsers} />
-        <Button variant="ghost" onClick={() => onDeleteEvent(event._id)}>
+        <EditEventDialog event={event} onSave={handleUpdateEvent} allUsers={allUsers} />
+        <Button variant="ghost" onClick={() => handleDeleteEvent(event._id)}>
             <Trash />
         </Button>
         </div>

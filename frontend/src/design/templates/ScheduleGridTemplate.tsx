@@ -59,7 +59,7 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
             user={user}
             getUserbyId={getUserbyId}
           />
-        ) : (
+        ) :  view === "monthly" ?(
           <MonthlyGrid
             allUsers={allUsers}
             schedules={schedules}
@@ -68,7 +68,8 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
             user={user}
             getUserbyId={getUserbyId}
           />
-        )}
+        )
+        : null}
       </div>
     </div>
   );

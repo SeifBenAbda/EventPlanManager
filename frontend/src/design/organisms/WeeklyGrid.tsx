@@ -33,17 +33,17 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, onUpdateEv
   };
 
   return (
-    <div className="p-4 border rounded-xl shadow-lg bg-gray-50">
+    <div className="p-4 border rounded-xl">
       {/* Header */}
       <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm rounded-t-xl">
         <div className="flex items-center gap-3">
           <Button variant="ghost" onClick={() => setStartDate(startOfWeek(new Date(), { weekStartsOn: 0 }))}>
             <Calendar1 className="text-gray-600" /> Today
           </Button>
-          <Button onClick={() => setStartDate(subDays(startDate, 7))} variant="ghost" className="p-2 bg-gray-200 hover:bg-gray-300 rounded-lg">
+          <Button onClick={() => setStartDate(subDays(startDate, 7))} variant="ghost">
             <ChevronLeft className="h-5 w-5 text-gray-600" />
           </Button>
-          <Button onClick={() => setStartDate(addDays(startDate, 7))} variant="ghost" className="p-2 bg-gray-200 hover:bg-gray-300 rounded-lg">
+          <Button onClick={() => setStartDate(addDays(startDate, 7))} variant="ghost">
             <ChevronRight className="h-5 w-5 text-gray-600" />
           </Button>
           <Popover open={openPopover} onOpenChange={setOpenPopover}>
