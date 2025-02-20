@@ -53,7 +53,7 @@ export const fetchAllUsers = async (): Promise<ApiResponse> => {
     const data = await response.json();
 
     // Ensure the data matches the User interface
-    const users: User[] = data.users.map((user: any) => ({
+    const users: User[] = data.users.map((user: User) => ({
       _id: user._id,
       username: user.username,
       role: user.role,
