@@ -57,6 +57,7 @@ const MessagePage = () => {
             setTicket(ticket);
             fetchTicketCreator(ticket?.created_by || "")
             fetchTicketAssignee(ticket?.assigned_at || "")
+            return ticket._id;
         } catch (error) {
             if (error instanceof Error && error.message === "Failed to fetch tickets: Unauthorized") {
                 navigate("/login");
@@ -78,7 +79,11 @@ const MessagePage = () => {
         }
     }
 
-    const setupSocket = () => {
+    const setupSocket = (ticket_id: string | undefined) => {
+        if (!ticket_id) {
+            return;
+        }
+        
         const socket = io("http://localhost:4000");
         const handleRefreshMessages = () => {
             fetchAllMessagesByTicketId();
@@ -86,21 +91,16 @@ const MessagePage = () => {
 
         const handleRefreshTicket = () => {
             fetchTicketById();
-        }
-
-        socket.on("refresh messages for ticket " + ticket?._id, handleRefreshMessages);
-        socket.on("refresh ticket " + ticket?._id, handleRefreshTicket);
+        };
+        
+        socket.on("refresh messages for ticket " + ticket_id, handleRefreshMessages);
+        socket.on("refresh ticket " + ticket_id, handleRefreshTicket);
     }
 
-
     useEffect(() => {
-        
+        fetchTicketById().then((ticket_id) => setupSocket(ticket_id));
+        fetchAllMessagesByTicketId();
     }, []);
-
-    useEffect(() => {
-        fetchTicketById()
-        fetchAllMessagesByTicketId().then(() => setupSocket());
-    }, [ticketId]);
 
     return (
         <div>
@@ -116,11 +116,7 @@ const MessagePage = () => {
                     
                     {user.user?.role === 'admin' && ticket?.status === "open" &&
                     <Button onClick={() => {
-                        if (ticketId) {
-                            updateTicketStatus(ticketId, "closed").then(() => {
-                                fetchTicketById();
-                            });
-                        }
+                        if (ticketId) updateTicketStatus(ticketId, "closed")
                     }}>Close ticket</Button>
                     }
                 </div>
