@@ -11,12 +11,16 @@ const LoginPage = () => {
   const { handleLogin } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    await handleLogin(username, password, () => navigate('/dashboard'));
+    const res = await handleLogin(username, password, () => navigate('/dashboard'));
+    if (!res) {
+      setError('Invalid username or password');
+    }
     setIsLoading(false);
   };
 
@@ -74,6 +78,11 @@ const LoginPage = () => {
                 'Sign In'
               )}
             </motion.button>
+            {error && (
+                <div className="text-center text-red-500">
+                {error}
+                </div>
+            )}
           </form>
         </div>
       </motion.div>
