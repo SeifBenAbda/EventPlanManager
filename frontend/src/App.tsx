@@ -27,18 +27,18 @@ const App: React.FC = () => {
     return <Loading />;
   }
 
-
-  const isLoggedIn = Boolean(user);
+  console.log("User : ", user);
+  const isLoggedIn = user !== null && user !== undefined;
 
   return (
     <Router>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/schedule" element={<SchedulePage />} />
-        <Route path='/tickets' element={<TicketPage />} />
-        <Route path='/logs' element={<LogPage />} />
-        <Route path='/profile' element={<ProfilePage />} />
-        <Route path='/tickets/:ticketId/messages' element={<MessagePage />} />
+        <Route path="/schedule" element={isLoggedIn ? <SchedulePage /> : <Navigate to="/login" />} />
+        <Route path="/tickets" element={isLoggedIn ? <TicketPage /> : <Navigate to="/login" />} />
+        <Route path="/logs" element={isLoggedIn ? <LogPage /> : <Navigate to="/login" />} />
+        <Route path="/profile" element={isLoggedIn ? <ProfilePage /> : <Navigate to="/login" />} />
+        <Route path="/tickets/:ticketId/messages" element={isLoggedIn ? <MessagePage /> : <Navigate to="/login" />} />
         <Route path="*" element={<Navigate to={isLoggedIn ? "/schedule" : "/login"} />} />
       </Routes>
     </Router>

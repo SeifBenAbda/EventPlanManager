@@ -3,8 +3,17 @@ import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { useUser } from "../context/userContext";
 import { useEffect, useState } from "react";
-import { useUsers } from '../hooks/useUsers'; // Import your custom hook
+import { CreatedUser, useCreateUser, useDeleteUser, useUpdateUser, useUsers } from '../hooks/useUsers'; // Import your custom hook
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { EditUserDialog } from "../design/organisms/EditUserDialog";
+import { User } from "../models/user.model";
+import { useToast } from "../hooks/use-toast";
+import { Toaster } from "../components/ui/toaster";
+import { AddUserDialog } from "@/design/organisms/AddUserDialog";
+import { DeleteUserDialog } from "@/design/organisms/DeleteUserDialog";
+import useAuth from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
+
 
 
 
@@ -36,44 +45,131 @@ const GlobalInformations = () => {
 
 
 function ManageUsers() {
-    // Use the useUsers hook to fetch data
+    const { user: currentUser } = useUser(); // Get the current user
     const { data, isLoading, isError, error } = useUsers();
-
-    // Handle loading state
+    const updateUserMutation = useUpdateUser();
+    const addUserMutation = useCreateUser();
+    const { toast } = useToast();
+    const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false);
+    const [userToEdit, setUserToEdit] = useState<User | null>(null);
+    const [userToDelete, setUserToDelete] = useState<User | null>(null);
+    const deleteUserMutation = useDeleteUser();
+    const { handleLogout } = useAuth();
+    const navigate = useNavigate();
     if (isLoading) {
         return <div className="text-center py-4">Loading users...</div>;
     }
 
-    // Handle error state
     if (isError) {
         return <div className="text-center py-4 text-red-500">Error: {error.message}</div>;
     }
 
-    // Handle empty data state
     if (!data || data.users.length === 0) {
         return <div className="text-center py-4">No users found.</div>;
     }
 
     // Handle edit action
-    const handleEdit = (userId: string) => {
-        console.log('Edit user with ID:', userId);
-        // Add your edit logic here (e.g., open a modal or navigate to an edit page)
+    const handleEdit = (user: User) => {
+        setUserToEdit(user); // Set the user to edit
     };
 
-    // Handle delete action
-    const handleDelete = (userId: string) => {
-        console.log('Delete user with ID:', userId);
-        // Add your delete logic here (e.g., confirm deletion and call an API)
+    const handleDelete = (user: User) => {
+        setUserToDelete(user); // Set the user to delete and open the dialog
     };
 
-    const tableHeaderStyle = "py-3 px-4 border-b text-whiteSecond text-center font-oswald font-normal"; // Increased padding
-    const tableContentStyle = "py-3 px-4 border-b text-black text-center font-oswald font-normal"; // Increased padding
-    const editUserBtnStyle = "font-oswald text-base hover:bg-customblue text-whiteSecond hover:text-whiteSecond bg-customblue border border-customblue w-16"; // Added width
-    const deleteUserBtnStyle = "font-oswald text-base hover:bg-red-500 text-whiteSecond hover:text-whiteSecond bg-red-500 border border-red-500 w-16"; // Added width
+    const handleAddUser = () => {
+        setIsAddUserDialogOpen(true);
+    };
+
+    const handleUpdateUser = async (updatedUser: User) => {
+        try {
+            await updateUserMutation.mutateAsync(updatedUser);
+            setUserToEdit(null);
+
+            // Check if the updated user is the current user
+            if (updatedUser._id === currentUser?._id) {
+                toast({
+                    variant: "default",
+                    title: "Changes Applied",
+                    description: "You must log in again after applying changes.",
+                    duration: 3000, // Dismiss toast after 3 seconds
+                });
+                setTimeout(() => {
+                    handleLogout(navigate);
+                }, 3000);               
+            } else {
+                toast({
+                    variant: "success",
+                    title: "User updated",
+                    description: "The user information has been updated successfully.",
+                });
+            }
+        } catch (error) {
+            toast({
+                variant: "destructive",
+                title: "Update failed",
+                description: "There was an error updating the user information.",
+            });
+        }
+    };
+
+    const handleAddUserSubmit = async (newUser: CreatedUser) => {
+        try {
+            await addUserMutation.mutateAsync(newUser);
+            setIsAddUserDialogOpen(false); // Close the dialog after successful addition
+            toast({
+                variant: "success",
+                title: "User added",
+                description: "The user has been added successfully.",
+            });
+        } catch (error) {
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "There was an error adding the user.",
+            });
+        }
+    };
+
+    const handleDeleteUser = async (user: User) => {
+        try {
+            await deleteUserMutation.mutateAsync(user._id); // Pass the user ID to the mutation
+            setUserToDelete(null); // Close the dialog after successful deletion
+            toast({
+                variant: "success",
+                title: "User deleted",
+                description: "The user has been deleted successfully.",
+            });
+        } catch (error) {
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "There was an error deleting the user.",
+            });
+        }
+    };
+
+    const tableHeaderStyle = "py-3 px-4 border-b text-whiteSecond text-center font-oswald font-normal";
+    const tableContentStyle = "py-3 px-4 border-b text-black text-center font-oswald font-normal";
+    const editUserBtnStyle = "font-oswald text-base hover:bg-customblue text-whiteSecond hover:text-whiteSecond bg-customblue border border-customblue w-16";
+    const deleteUserBtnStyle = "font-oswald text-base hover:bg-red-500 text-whiteSecond hover:text-whiteSecond bg-red-500 border border-red-500 w-16";
+    const addUserBtnStyle = "font-oswald text-base hover:bg-green-500 text-whiteSecond hover:text-whiteSecond bg-green-500 border border-green-500";
 
     return (
         <div className="flex flex-col w-full p-2">
-            <h1 className="text-2xl font-oswald mb-4">Manage Users</h1>
+            <Toaster />
+            {/* Header with "Manage Users" and "Add New User" button */}
+            <div className="flex justify-between items-center mb-4">
+                <h1 className="text-2xl font-oswald">Manage Users</h1>
+                <Button
+                    onClick={handleAddUser}
+                    className={addUserBtnStyle}
+                >
+                    Add New User
+                </Button>
+            </div>
+
+            {/* Users Table */}
             <div className="overflow-x-auto rounded-lg shadow-sm">
                 <table className="min-w-full bg-whiteSecond border border-whiteSecond">
                     <thead>
@@ -91,25 +187,70 @@ function ManageUsers() {
                                 <td className={tableContentStyle}>{user.role}</td>
                                 <td className={tableContentStyle}>
                                     <Button
-                                        onClick={() => handleEdit(user._id)}
+                                        onClick={() => handleEdit(user)}
                                         className={editUserBtnStyle}
                                     >
                                         Edit
                                     </Button>
                                 </td>
                                 <td className={tableContentStyle}>
-                                    <Button
-                                        onClick={() => handleDelete(user._id)}
-                                        className={deleteUserBtnStyle}
-                                    >
-                                        Delete
-                                    </Button>
+                                    {user.username === currentUser?.username ? (
+                                        <Button
+                                            disabled
+                                            className={`${deleteUserBtnStyle} opacity-50 cursor-not-allowed`}
+                                        >
+                                            Delete
+                                        </Button>
+                                    ) : (
+                                        <Button
+                                            onClick={() => handleDelete(user)} // Pass the user to handleDelete
+                                            className={deleteUserBtnStyle}
+                                        >
+                                            Delete
+                                        </Button>
+                                    )}
                                 </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
             </div>
+
+            {/* Edit User Dialog */}
+            {userToEdit && (
+                <EditUserDialog
+                    user={userToEdit}
+                    open={!!userToEdit}
+                    onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setUserToEdit(null);
+                        }
+                    }}
+                    onUpdateUser={handleUpdateUser}
+                    isCurrentUser={userToEdit._id === currentUser?._id} // Pass this prop
+                />
+            )}
+
+            {/* Add User Dialog */}
+            <AddUserDialog
+                open={isAddUserDialogOpen}
+                onOpenChange={setIsAddUserDialogOpen}
+                onAddUser={handleAddUserSubmit}
+            />
+
+            {/* Delete User Dialog */}
+            {userToDelete && (
+                <DeleteUserDialog
+                    user={userToDelete}
+                    open={!!userToDelete}
+                    onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setUserToDelete(null); // Close the dialog
+                        }
+                    }}
+                    onDeleteUser={handleDeleteUser}
+                />
+            )}
         </div>
     );
 }
@@ -153,7 +294,7 @@ export function ProfilePage() {
             <div className="relative">
                 <Header />
                 <div className="flex flex-col pl-24 w-full relative pt-16">
-                    <h1 className="text-4xl text-customblue font-oswald mb-4">Profil</h1>
+                    <h1 className="text-4xl text-customblue font-oswald mb-4">Profile</h1>
 
                     <div className="flex justify-start w-full">
                         <Card className="w-11/12 bg-whiteSecond border-whiteSecond">
