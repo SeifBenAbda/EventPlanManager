@@ -24,7 +24,7 @@ const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({ onAddEvent, allUsers, u
           onChange={(e) => onViewChange(e.target.value as "daily" | "weekly" | "monthly")} 
           className="p-2 border rounded-lg"
         >
-          <option value="daily font-oswald font-normal">Daily View</option>
+          <option value="daily">Daily View</option>
           <option value="weekly">Weekly View</option>
           <option value="monthly">Monthly View</option>
         </select>
