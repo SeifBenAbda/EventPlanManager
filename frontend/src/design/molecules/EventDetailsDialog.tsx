@@ -31,6 +31,7 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
         description: `The event "${event.title}" has been successfully deleted.`,
       });
     } catch (error) {
+      console.error("Error deleting event:", error);
       toast({
         variant: "destructive",
         title: "Event Deleted",
@@ -49,6 +50,7 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
         description: `The event "${updatedEvent.title}" has been successfully updated.`,
       });
     } catch (error) {
+      console.error("Error updating event:", error);
       toast({
         variant: "destructive",
         title: "Event Update Failed",

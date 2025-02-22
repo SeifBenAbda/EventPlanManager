@@ -27,6 +27,7 @@ module.exports = {
   			whiteSecond: '#fbfbfb',
   			customblue: '#5599ff',
 			lightBlue: '#c5d8f5',
+			normalGrey:'#e8ecf1'
   		},
   		fontFamily: {
   			oswald: [

@@ -29,7 +29,7 @@ export const loginUser = async (username: string, password: string) => {
   });
 
   if (!response.ok) {
-    throw new Error('Login failed');
+    return null;
   }
 
   const user = await response.json();

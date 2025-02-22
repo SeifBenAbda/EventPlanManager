@@ -3,8 +3,18 @@ import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { useUser } from "../context/userContext";
 import { useEffect, useState } from "react";
-import { useUsers } from '../hooks/useUsers'; // Import your custom hook
+import { CreatedUser, useCreateUser, useDeleteUser, useUpdateUser, useUsers } from '../hooks/useUsers';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { EditUserDialog } from "../design/organisms/EditUserDialog";
+import { User } from "../models/user.model";
+import { useToast } from "../hooks/use-toast";
+import { Toaster } from "../components/ui/toaster";
+import { AddUserDialog } from "@/design/organisms/AddUserDialog";
+import { DeleteUserDialog } from "@/design/organisms/DeleteUserDialog";
+import useAuth from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
+import { UserSchedulesDialog } from "@/design/organisms/UserSchedulesDialog";
+import { Input } from "@/components/ui/input";
 
 
 
@@ -35,45 +45,156 @@ const GlobalInformations = () => {
 
 
 
-function ManageUsers() {
-    // Use the useUsers hook to fetch data
-    const { data, isLoading, isError, error } = useUsers();
 
-    // Handle loading state
+function ManageUsers() {
+    const { user: currentUser } = useUser(); // Get the current user
+    const { data, isLoading, isError, error } = useUsers();
+    const updateUserMutation = useUpdateUser();
+    const addUserMutation = useCreateUser();
+    const { toast } = useToast();
+    const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false);
+    const [userToEdit, setUserToEdit] = useState<User | null>(null);
+    const [userToDelete, setUserToDelete] = useState<User | null>(null);
+    const [userToViewSchedules, setUserToViewSchedules] = useState<User | null>(null);
+    const deleteUserMutation = useDeleteUser();
+    const { handleLogout } = useAuth();
+    const navigate = useNavigate();
+
+    const [searchQuery, setSearchQuery] = useState("");
+
     if (isLoading) {
         return <div className="text-center py-4">Loading users...</div>;
     }
 
-    // Handle error state
     if (isError) {
         return <div className="text-center py-4 text-red-500">Error: {error.message}</div>;
     }
 
-    // Handle empty data state
     if (!data || data.users.length === 0) {
         return <div className="text-center py-4">No users found.</div>;
     }
 
-    // Handle edit action
-    const handleEdit = (userId: string) => {
-        console.log('Edit user with ID:', userId);
-        // Add your edit logic here (e.g., open a modal or navigate to an edit page)
+    const filteredUsers = data.users.filter((user) =>
+        user.username.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    const handleEdit = (user: User) => {
+        setUserToEdit(user);
     };
 
-    // Handle delete action
-    const handleDelete = (userId: string) => {
-        console.log('Delete user with ID:', userId);
-        // Add your delete logic here (e.g., confirm deletion and call an API)
+    const handleDelete = (user: User) => {
+        setUserToDelete(user); 
     };
 
-    const tableHeaderStyle = "py-3 px-4 border-b text-whiteSecond text-center font-oswald font-normal"; // Increased padding
-    const tableContentStyle = "py-3 px-4 border-b text-black text-center font-oswald font-normal"; // Increased padding
-    const editUserBtnStyle = "font-oswald text-base hover:bg-customblue text-whiteSecond hover:text-whiteSecond bg-customblue border border-customblue w-16"; // Added width
-    const deleteUserBtnStyle = "font-oswald text-base hover:bg-red-500 text-whiteSecond hover:text-whiteSecond bg-red-500 border border-red-500 w-16"; // Added width
+    const handleAddUser = () => {
+        setIsAddUserDialogOpen(true);
+    };
+
+    const handleViewSchedules = (user: User) => {
+        setUserToViewSchedules(user); 
+    };
+
+    const handleUpdateUser = async (updatedUser: User) => {
+        try {
+            await updateUserMutation.mutateAsync(updatedUser);
+            setUserToEdit(null);
+
+            if (updatedUser._id === currentUser?._id) {
+                toast({
+                    variant: "default",
+                    title: "Changes Applied",
+                    description: "You must log in again after applying changes.",
+                    duration: 3000, 
+                });
+                setTimeout(() => {
+                    handleLogout(navigate);
+                }, 3000);
+            } else {
+                toast({
+                    variant: "success",
+                    title: "User updated",
+                    description: "The user information has been updated successfully.",
+                });
+            }
+        } catch (error) {
+            console.error("Error updating user:", error);
+            toast({
+                variant: "destructive",
+                title: "Update failed",
+                description: "There was an error updating the user information.",
+            });
+        }
+    };
+
+    const handleAddUserSubmit = async (newUser: CreatedUser) => {
+        try {
+            await addUserMutation.mutateAsync(newUser);
+            setIsAddUserDialogOpen(false);
+            toast({
+                variant: "success",
+                title: "User added",
+                description: "The user has been added successfully.",
+            });
+        } catch (error) {
+            console.error("Error adding user:", error);
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "There was an error adding the user.",
+            });
+        }
+    };
+
+    const handleDeleteUser = async (user: User) => {
+        try {
+            await deleteUserMutation.mutateAsync(user._id); 
+            setUserToDelete(null);
+            toast({
+                variant: "success",
+                title: "User deleted",
+                description: "The user has been deleted successfully.",
+            });
+        } catch (error) {
+            console.error("Error deleting user:", error);
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "There was an error deleting the user.",
+            });
+        }
+    };
+
+    const tableHeaderStyle = "py-3 px-4 border-b text-whiteSecond text-center font-oswald font-normal";
+    const tableContentStyle = "py-3 px-4 border-b text-black text-center font-oswald font-normal";
+    const editUserBtnStyle = "font-oswald text-base hover:bg-customblue text-whiteSecond hover:text-whiteSecond bg-customblue border border-customblue w-16";
+    const deleteUserBtnStyle = "font-oswald text-base hover:bg-red-500 text-whiteSecond hover:text-whiteSecond bg-red-500 border border-red-500 w-16";
+    const addUserBtnStyle = "font-oswald text-base hover:bg-green-500 text-whiteSecond hover:text-whiteSecond bg-green-500 border border-green-500";
 
     return (
         <div className="flex flex-col w-full p-2">
-            <h1 className="text-2xl font-oswald mb-4">Manage Users</h1>
+            <Toaster />
+            <div className="flex justify-between items-center mb-4">
+                <h1 className="text-2xl font-oswald">Manage Users</h1>
+                <Button
+                    onClick={handleAddUser}
+                    className={addUserBtnStyle}
+                >
+                    Add New User
+                </Button>
+            </div>
+
+            {/* Search Field */}
+            <div className="mb-4">
+                <Input
+                    type="text"
+                    placeholder="Search user..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-52 p-2 border border-normalGrey bg-normalGrey text-base font-oswald font-normal rounded-md"
+                />
+            </div>
+
+            {/* Users Table */}
             <div className="overflow-x-auto rounded-lg shadow-sm">
                 <table className="min-w-full bg-whiteSecond border border-whiteSecond">
                     <thead>
@@ -82,27 +203,46 @@ function ManageUsers() {
                             <th className={tableHeaderStyle}>Role</th>
                             <th className={tableHeaderStyle}>Edit</th>
                             <th className={tableHeaderStyle}>Delete</th>
+                            <th className={tableHeaderStyle}>Schedules</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {data.users.map((user) => (
+                        {filteredUsers.map((user) => (
                             <tr key={user._id} className="hover:bg-lightBlue cursor-pointer">
                                 <td className={tableContentStyle}>{user.username}</td>
                                 <td className={tableContentStyle}>{user.role}</td>
                                 <td className={tableContentStyle}>
                                     <Button
-                                        onClick={() => handleEdit(user._id)}
+                                        onClick={() => handleEdit(user)}
                                         className={editUserBtnStyle}
                                     >
                                         Edit
                                     </Button>
                                 </td>
                                 <td className={tableContentStyle}>
+                                    {user.username === currentUser?.username ? (
+                                        <Button
+                                            disabled
+                                            className={`${deleteUserBtnStyle} opacity-50 cursor-not-allowed`}
+                                        >
+                                            Delete
+                                        </Button>
+                                    ) : (
+                                        <Button
+                                            onClick={() => handleDelete(user)}
+                                            className={deleteUserBtnStyle}
+                                        >
+                                            Delete
+                                        </Button>
+                                    )}
+                                </td>
+                                <td className={tableContentStyle}>
                                     <Button
-                                        onClick={() => handleDelete(user._id)}
-                                        className={deleteUserBtnStyle}
+                                        onClick={() => handleViewSchedules(user)}
+                                        className="font-oswald text-base hover:bg-whiteSecond 
+                                        text-black hover:text-black bg-whiteSecond border border-black pl-2 pr-2"
                                     >
-                                        Delete
+                                        View Schedules
                                     </Button>
                                 </td>
                             </tr>
@@ -110,6 +250,55 @@ function ManageUsers() {
                     </tbody>
                 </table>
             </div>
+
+            {/* Edit User Dialog */}
+            {userToEdit && (
+                <EditUserDialog
+                    user={userToEdit}
+                    open={!!userToEdit}
+                    onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setUserToEdit(null);
+                        }
+                    }}
+                    onUpdateUser={handleUpdateUser}
+                    isCurrentUser={userToEdit._id === currentUser?._id}
+                />
+            )}
+
+            {/* Add User Dialog */}
+            <AddUserDialog
+                open={isAddUserDialogOpen}
+                onOpenChange={setIsAddUserDialogOpen}
+                onAddUser={handleAddUserSubmit}
+            />
+
+            {/* Delete User Dialog */}
+            {userToDelete && (
+                <DeleteUserDialog
+                    user={userToDelete}
+                    open={!!userToDelete}
+                    onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setUserToDelete(null); // Close the dialog
+                        }
+                    }}
+                    onDeleteUser={handleDeleteUser}
+                />
+            )}
+
+            {/* User Schedules Dialog */}
+            {userToViewSchedules && (
+                <UserSchedulesDialog
+                    user={userToViewSchedules}
+                    open={!!userToViewSchedules}
+                    onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setUserToViewSchedules(null); // Close the dialog
+                        }
+                    }}
+                />
+            )}
         </div>
     );
 }
@@ -121,13 +310,11 @@ export function ProfilePage() {
     const { user } = useUser();
     const queryClient = new QueryClient();
 
-    // Define steps based on user group
     const adminSteps = ["My Informations", "Manage Users"];
     const userSteps = ["My Informations"];
 
     const isAdmin = user?.role == "admin";
 
-    // Use appropriate steps array based on user group
     const steps = isAdmin ? adminSteps : userSteps;
 
     const renderStepContent = () => {
@@ -141,7 +328,6 @@ export function ProfilePage() {
         }
     };
 
-    // Ensure activeStep stays within bounds when switching user types
     useEffect(() => {
         if (!isAdmin && activeStep >= userSteps.length) {
             setActiveStep(0);
@@ -153,7 +339,7 @@ export function ProfilePage() {
             <div className="relative">
                 <Header />
                 <div className="flex flex-col pl-24 w-full relative pt-16">
-                    <h1 className="text-4xl text-customblue font-oswald mb-4">Profil</h1>
+                    <h1 className="text-4xl text-customblue font-oswald mb-4">Profile</h1>
 
                     <div className="flex justify-start w-full">
                         <Card className="w-11/12 bg-whiteSecond border-whiteSecond">

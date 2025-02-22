@@ -49,18 +49,7 @@ const NavMenu: React.FC = () => {
   const nonActiveOptionSytle = 'w-24 bg-transparent border border-whiteSecond text-whiteSecond font-oswald hover:bg-lightWhite hover:border-whiteSecond hover:bg-transparent';
 
   if (isMobile) {
-    return (
-      <div className="block md:hidden"> {/* Hide on larger screens */}
-        <select
-          onChange={(e) => handleNavClick(e.target.options[e.target.selectedIndex].text, e.target.value)}
-          value={location.pathname}
-          className="bg-veryGrey text-highBlue border rounded-md p-2"
-        >
-          <option value="/car-request">Dossier Voiture</option>
-          <option value="/carTracking">Suivi Devis Voiture</option>
-        </select>
-      </div>
-    );
+    return <></>
   }
 
   return (
