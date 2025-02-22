@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { format, addDays, isSameDay } from "date-fns";
+import { format, isSameDay } from "date-fns";
 import DayEventCard from "../molecules/DayEventCard";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";

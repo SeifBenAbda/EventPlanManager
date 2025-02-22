@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { addDays, startOfWeek, subDays } from "date-fns";
+import { addDays, startOfWeek } from "date-fns";
 import DayColumn from "../molecules/DayColumn";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";

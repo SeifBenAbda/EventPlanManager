@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth, format } from "date-fns";
+import { addDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth, format } from "date-fns";
 import MonthDayBlock from "../molecules/MonthDayBlock";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
