@@ -20,8 +20,11 @@ interface DayColumnProps {
 
 const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, allUsers, onDeleteEvent, user, getUserbyId }) => {
   const [selectedEvent, setSelectedEvent] = useState<Schedule | null>(null);
-  const formattedDate = format(date, "MM/dd");
-  const day = format(date, "E");
+  const formattedDate = format(date, "dd");
+  const day = format(date, "E").toUpperCase();
+
+  const today = format(new Date(), "yyyy-MM-dd");
+  const isToday = format(date, "yyyy-MM-dd") === today;
 
   const filteredSchedules = schedules
   .filter(
@@ -30,14 +33,17 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
   .sort((a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime());
 
   return (
-    <div className="p-2 m-0 border-r">
-      <Heading level="h3" className="mb-2 text-center font-oswald">
+    <div className="m-0 border-r ">
+      <div className="bg-gray-100 ">
+      <Heading level="h3" className={`pt-2 text-center font-source_sans font-bold text-gray-600 text-xs ${isToday ? "text-blue-700" : "text-gray-600"}`}>
         {day}
       </Heading>
-      <Heading level="h3" className="mb-2 pb-2 text-center font-semibold border-b font-oswald">
+      <Heading level="h3" className={`mb-2 pb-2 text-center font-semibold border-b font-source_sans font-bold text-xl ${isToday ? "border-b-4 border-blue-700 text-blue-700" : "text-gray-600"}`}>
         {formattedDate}
       </Heading>
+      </div>
       
+      <div className="p-2 ">
       {filteredSchedules.length > 0 ? (
         filteredSchedules.map((schedule) => (
           <Dialog key={schedule._id}>
@@ -58,6 +64,7 @@ const DayColumn: React.FC<DayColumnProps> = ({ date, schedules, onUpdateEvent, a
       ) : (
         <Text className="text-sm text-gray-500 text-center">No Events</Text>
       )}
+      </div>
     </div>
   );
 };
