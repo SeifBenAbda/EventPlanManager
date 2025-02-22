@@ -5,8 +5,9 @@ import { Schedule } from "../models/schedule.model";
 import { User } from "../models/user.model";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/userContext";
-import { getUserById, fetchAllUsers } from "@/services/userService";
-import { useDeleteSchedule, useUpdateSchedule, useCreateSchedule } from "@/hooks/useSchedule";
+import { getUserById } from "@/services/userService";
+import { fetchAllUsers } from "@/services/apiService";
+import { useDeleteSchedule, useUpdateSchedule, useCreateSchedule, useSchedules } from "@/hooks/useSchedule";
 import { fetchAllSchedules, fetchUserSchedules } from "@/services/scheduleService";
 import io from "socket.io-client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -49,8 +50,8 @@ export const SchedulePage: React.FC = () => {
 
   const getAllUsers = async () => {
     try {
-      const allUsers = await fetchAllUsers();
-      setAllUsers(allUsers);
+      const response = await fetchAllUsers();
+      setAllUsers(response.users);
     } catch (error) {
       if (error instanceof Error) {
         console.error("Error fetching user:", error.message);
@@ -63,8 +64,6 @@ export const SchedulePage: React.FC = () => {
   const handleUpdateEvent = async (updatedEvent: Schedule) => {
     try {
       await updateScheduleMutation.mutateAsync(updatedEvent);
-      // Update the schedules list with the newly added schedule
-      getAllSchedules();
     } catch (error) {
       if (error instanceof Error) {
         console.error("Error updating schedule:", error.message);
@@ -77,8 +76,6 @@ export const SchedulePage: React.FC = () => {
   const handleAddEvent = async (newEvent: Schedule) => {
     try {
       await createScheduleMutation.mutateAsync(newEvent);
-      // Update the schedules list with the newly added schedule
-      getAllSchedules();
     } catch (error) {
       console.error("Failed to add schedule:", error);
     }
@@ -87,8 +84,6 @@ export const SchedulePage: React.FC = () => {
   const handleDeleteEvent = async (id: string) => {
     try {
       await deleteScheduleMutation.mutateAsync(id);
-      // Update the schedules list with the newly added schedule
-      getAllSchedules();
     } catch (error) {
       if (error instanceof Error) {
         console.error("Error deleting schedule:", error.message);
