@@ -48,8 +48,8 @@ const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
           <Text className="text-xs">{format(startDate, "HH:mm")} - {format(endDate, "HH:mm")}</Text>
         </>
       ) : (
-        <div className="w-full h-full flex items-center text-xs text-white">
-          <Text className="text-sm font-semibold">{event.title}</Text>
+        <div className="w-full h-full flex items-center">
+          <Text className="text-xs font-semibold">{event.title}</Text>
         </div>
       )}
     </div>
