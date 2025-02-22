@@ -3,11 +3,7 @@ import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isS
 import MonthDayBlock from "../molecules/MonthDayBlock";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
-import Button from "../atoms/Button";
-import { ChevronRight, ChevronLeft, Calendar1, MoreVertical } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { MonthPicker } from "@/components/ui/monthpicker";
-import ExportPDFButton from "../atoms/ExportPDFButton";
+import GridHeader from "../molecules/GridHeader";
 
 interface MonthlyGridProps {
   schedules: Schedule[];
@@ -47,58 +43,28 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
     return days;
   }, [startOfGrid, endOfGrid]);
 
+  const handleDateChange = (date: Date | undefined) => {
+    if (date) {
+      setStartDate(date);
+      setOpenPopover(false); // Close the popover
+    }
+  };
+
   // Weekday labels for the header row
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className="p-2 border rounded-lg h-max">
-      {/* Header */}
-      <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" onClick={() => setStartDate(new Date())}>
-            <Calendar1 /> Today
-          </Button>
-          <Button onClick={() => setStartDate(subDays(startDate, 30))} variant="ghost">
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
-          <Button onClick={() => setStartDate(addDays(startDate, 30))} variant="ghost">
-            <ChevronRight className="h-5 w-5" />
-          </Button>
-          <Popover open={openPopover} onOpenChange={setOpenPopover}>
-            <PopoverTrigger asChild>
-              <Button
-                variant={"ghost"}
-                className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
-              >
-                {`${startOfMonthDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0">
-              <MonthPicker
-                selectedMonth={startDate}
-                onMonthSelect={(date) => {
-                  if (date) {
-                    setStartDate(date);
-                    setOpenPopover(false); // Close the popover
-                  }
-                }}
-              />
-            </PopoverContent>
-          </Popover>
-        </div>
-        <div>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg">
-                <MoreVertical className="h-5 w-5 bg-transparent" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-2 mr-10">
-              <ExportPDFButton schedules={schedules} />
-            </PopoverContent>
-          </Popover>
-        </div>
-      </div>
+    <div className="border rounded-lg h-max">
+    <GridHeader
+          startDate={startDate}
+          setStartDate={setStartDate}
+          openPopover={openPopover}
+          setOpenPopover={setOpenPopover}
+          handleDateChange={handleDateChange}
+          schedules={schedules}
+          handleTodayClick={() => setStartDate(new Date())}
+          viewType="monthly"
+        />
 
       {/* Weekly Day Names Row */}
       <div className="grid grid-cols-7 gap-2 text-center font-source_sans font-bold border-t">
