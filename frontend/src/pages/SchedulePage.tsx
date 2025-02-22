@@ -5,6 +5,7 @@ import { Schedule } from "../models/schedule.model";
 import { User } from "../models/user.model";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/userContext";
+import { getUserById } from "@/services/userService";
 import io from "socket.io-client";
 
 const SchedulePage: React.FC = () => {
@@ -12,6 +13,8 @@ const SchedulePage: React.FC = () => {
   const { user } = useUser();
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
+  // const getAllSchedules = useSchedules();
+
 
   const getAllSchedules = async () => {
     try {
@@ -143,26 +146,6 @@ const SchedulePage: React.FC = () => {
     }
   }
   
-  const getUserbyId = async (userId: string): Promise<User> => {
-    try {
-      const response = await fetch(`http://localhost:4000/users/${userId}`, {
-        credentials: "include",
-      });
-      if (!response.ok) {
-        throw new Error(`Failed to fetch user: ${response.statusText}`);
-      }
-      const data = await response.json();
-      return data.user as User;
-    } catch (error) {
-      if (error instanceof Error) {
-        console.error("Error fetching user:", error.message);
-      } else {
-        console.error("Unexpected error:", error);
-      }
-      throw error; // Re-throw the error to handle it in the calling function
-    }
-  };
-  
   const socket = io("http://localhost:4000");
   socket.on("refresh schedules", () => {
     if (!user) {
@@ -204,7 +187,7 @@ const SchedulePage: React.FC = () => {
         onUpdateEvent={handleUpdateEvent}
         onAddEvent={handleAddEvent}
         onDeleteEvent={handleDeleteEvent}
-        getUserbyId={getUserbyId}
+        getUserbyId={getUserById}
       />
       ) : (
       <div className="flex justify-center items-center h-full w-full">
