@@ -11,6 +11,7 @@ const useAuth = () => {
 
   const checkAuth = async () => {
       try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const userData: User|any = await fetchUserById();
         if (userData) {
           setUser(userData);
@@ -29,7 +30,11 @@ const useAuth = () => {
   const handleLogin = async (username: string, password: string, navigate: (path: string) => void) => {
     try {
       const userId = await loginUser(username, password);
+      if (!userId) {
+        return null;
+      }
       saveUserId(userId);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const userData: User|any = await fetchUserById();
       setUser(userData);
       navigate('/schedule');
