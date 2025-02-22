@@ -16,6 +16,7 @@ const parseISOToArray = (isoString: string): [number, number, number, number, nu
 
 export const generateICS = async (req: Request, res: Response): Promise<void> => {
   try {
+    const ics = require('ics')
     console.log('Entering generateICS function');  // Log when the function starts
 
     // Extract userRole and userId from the request body (added more detailed logging)
@@ -74,9 +75,13 @@ export const generateICS = async (req: Request, res: Response): Promise<void> =>
     }).filter(event => event !== null); // Remove invalid events
 
     console.log('Generated events for ICS:', events);
+    
+
+    console.log('ICS Object:', ics);
+
 
     // Create the ICS file
-    ics.createEvents(events, (error, value) => {
+    ics.createEvents(events, (error:any, value:any) => {
       if (error) {
         console.error("Error generating ICS:", error);
         return res.status(500).send("Error generating calendar file");
