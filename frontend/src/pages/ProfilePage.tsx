@@ -3,7 +3,7 @@ import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { useUser } from "../context/userContext";
 import { useEffect, useState } from "react";
-import { CreatedUser, useCreateUser, useDeleteUser, useUpdateUser, useUsers } from '../hooks/useUsers';
+import { CreatedUser, useCreateUser, useDeleteUser, useUpdateUser, useUpdateUserPassword, useUsers } from '../hooks/useUsers';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { EditUserDialog } from "../design/organisms/EditUserDialog";
 import { User } from "../models/user.model";
@@ -15,12 +15,67 @@ import useAuth from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { UserSchedulesDialog } from "@/design/organisms/UserSchedulesDialog";
 import { Input } from "@/components/ui/input";
+import { Eye, EyeOff } from "lucide-react";
 
 
 
 const GlobalInformations = () => {
     const { user } = useUser();
-    const informationStyle = "text-xl text-black font-oswald font-normal"
+    const updateUserPasswordMutation = useUpdateUserPassword();
+    const { toast } = useToast();
+
+    // State for password fields
+    const [newPassword, setNewPassword] = useState("");
+    const [repeatPassword, setRepeatPassword] = useState("");
+    const [error, setError] = useState("");
+
+    // State for password visibility
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+
+    // Handle password update
+    const handleUpdatePassword = async () => {
+        if (newPassword !== repeatPassword) {
+            setError("Passwords do not match.");
+            return;
+        }
+
+        if (!newPassword || !repeatPassword) {
+            setError("Please fill in both fields.");
+            return;
+        }
+
+        try {
+            // Call the mutation to update the password
+            await updateUserPasswordMutation.mutateAsync({
+                username: user?.username || "", // Ensure username is not undefined
+                password: newPassword,
+                role: user?.role || "", // Ensure role is not undefined
+            });
+
+            // Clear fields and error on success
+            setNewPassword("");
+            setRepeatPassword("");
+            setError("");
+
+            // Show success toast
+            toast({
+                variant: "success",
+                title: "Password Updated",
+                description: "Your password has been updated successfully.",
+            });
+        } catch (error) {
+            // Show error toast
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "There was an error updating your password.",
+            });
+        }
+    };
+
+    const informationStyle = "text-xl text-black font-oswald font-normal";
+
     return (
         <div className="flex flex-col w-full p-2">
             <h1 className="text-2xl font-oswald text-highBlue">My Informations</h1>
@@ -35,6 +90,60 @@ const GlobalInformations = () => {
                         <p className={informationStyle}>{user?.username}</p>
                         <p className={informationStyle}>{user?.role}</p>
                         <p className={informationStyle}>{user?.created_at.toDateString()}</p>
+                    </div>
+                </div>
+
+                {/* Update Password Section */}
+                <div className="mt-8">
+                    <h2 className="text-xl font-oswald text-highBlue mb-4">Update Password</h2>
+                    <div className="flex flex-col space-y-4">
+                        {/* Password Fields Row */}
+                        <div className="flex flex-row space-x-4">
+                            <div className="relative w-full">
+                                <Input
+                                    type={showNewPassword ? "text" : "password"}
+                                    placeholder="New Password"
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-oswald font-normal pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowNewPassword(!showNewPassword)}
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+                                >
+                                    {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
+                            <div className="relative w-full">
+                                <Input
+                                    type={showRepeatPassword ? "text" : "password"}
+                                    placeholder="Repeat New Password"
+                                    value={repeatPassword}
+                                    onChange={(e) => setRepeatPassword(e.target.value)}
+                                    className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-oswald font-normal pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+                                >
+                                    {showRepeatPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Button and Error Message */}
+                        <div className="flex flex-col space-y-2">
+                            <Button
+                                onClick={handleUpdatePassword}
+                                disabled={updateUserPasswordMutation.isPending}
+                                className="w-fit bg-customblue hover:bg-customblue text-whiteSecond font-oswald font-normal p-2 rounded-md"
+                            >
+                                {updateUserPasswordMutation.isPending ? "Updating..." : "Update Password"}
+                            </Button>
+                            {error && <p className="text-red-500 text-sm">{error}</p>}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -83,7 +192,7 @@ function ManageUsers() {
     };
 
     const handleDelete = (user: User) => {
-        setUserToDelete(user); 
+        setUserToDelete(user);
     };
 
     const handleAddUser = () => {
@@ -91,7 +200,7 @@ function ManageUsers() {
     };
 
     const handleViewSchedules = (user: User) => {
-        setUserToViewSchedules(user); 
+        setUserToViewSchedules(user);
     };
 
     const handleUpdateUser = async (updatedUser: User) => {
@@ -104,7 +213,7 @@ function ManageUsers() {
                     variant: "default",
                     title: "Changes Applied",
                     description: "You must log in again after applying changes.",
-                    duration: 3000, 
+                    duration: 3000,
                 });
                 setTimeout(() => {
                     handleLogout(navigate);
@@ -145,7 +254,7 @@ function ManageUsers() {
 
     const handleDeleteUser = async (user: User) => {
         try {
-            await deleteUserMutation.mutateAsync(user._id); 
+            await deleteUserMutation.mutateAsync(user._id);
             setUserToDelete(null);
             toast({
                 variant: "success",
