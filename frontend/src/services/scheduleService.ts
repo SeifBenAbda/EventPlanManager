@@ -28,6 +28,32 @@ export const fetchAllSchedules = async () => {
   }
 };
 
+export const fetchUserSchedules = async (userId: string) => {
+  try {
+    const response = await fetch(`${API_URL}/schedules/user/${userId}`, {
+      credentials: "include",
+    });
+    if (!response.ok) {
+      throw new Error(`Failed to fetch schedules: ${response.statusText}`);
+    }
+    const data = await response.json();
+    const schedules: Schedule[] = data.schedules.map((schedule: Schedule) => ({
+      _id: schedule._id,
+      title: schedule.title,
+      description: schedule.description,
+      location: schedule.location,
+      start_time: new Date(schedule.start_time),
+      end_time: new Date(schedule.end_time),
+      created_at: new Date(schedule.created_at),
+      created_by: schedule.created_by,
+      participants: schedule.participants,
+    }));
+    return schedules;
+  } catch (error) {
+    throw error;
+  }
+};
+
 export const createSchedule = async (newSchedule: Schedule) => {
   try {
     const response = await fetch(`${API_URL}/schedules`, {
