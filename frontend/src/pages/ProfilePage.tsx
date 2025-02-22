@@ -72,6 +72,7 @@ const GlobalInformations = () => {
                 title: "Error",
                 description: "There was an error updating your password.",
             });
+            console.error("Error updating password:", error);
         }
     };
 
