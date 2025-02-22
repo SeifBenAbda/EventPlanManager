@@ -7,22 +7,22 @@ import {
 } from "../../components/ui/select";
 
 interface UserSelectTypes {
-    value?: string; // The current value of the select
-    onChange: (value: string) => void; // Callback to handle value changes
+    value?: string;
+    onChange: (value: string) => void;
 }
 
 const UserRoleSelect = ({ value, onChange }: UserSelectTypes) => {
     const optionStyle = "text-black cursor-pointer font-oswald font-normal";
     const selectedOptionStyle = "text-black cursor-pointer font-oswald";
 
-    console.log("Current Value:", value); // Debugging: Log the current value
+    console.log("Current Value:", value);
 
     return (
         <Select value={value} onValueChange={onChange}>
             <SelectTrigger className="w-full border border-normalGrey bg-normalGrey text-black font-oswald">
                 <SelectValue
                     className={selectedOptionStyle}
-                    placeholder={value} // Show the current value as placeholder
+                    placeholder={value}
                 />
             </SelectTrigger>
             <SelectContent className="border-normalGrey bg-normalGrey cursor-pointer">

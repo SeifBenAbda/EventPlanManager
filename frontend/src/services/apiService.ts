@@ -1,5 +1,6 @@
 import { User } from "@/models/user.model";
 import { getUserId } from "./authService";
+import { Schedule } from "@/models/schedule.model";
 
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -176,5 +177,80 @@ export const deleteUser = async (userId: string): Promise<void> => {
     console.error("Error fetching users:", err);
     // Throw the error or return a default ApiResponse object
     throw err; // or return { users: [], status: 500 };
+  }
+}
+
+
+export const fetchUserSchedules = async (userId: string): Promise<Schedule[]> => {
+  try {
+    const response = await fetch(`${API_URL}/schedules/user/${userId}`, {
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      // Handle non-OK responses
+      throw new Error(`Failed to fetch schedules for user: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    console.log("data", data);
+    // Ensure the data matches the Schedule interface
+    const schedules: Schedule[] = data.schedules.map((schedule: any) => ({
+      _id: schedule._id,
+      title: schedule.title,
+      description: schedule.description,
+      location: schedule.location,
+      start_time: new Date(schedule.start_time),
+      end_time: new Date(schedule.end_time),
+      created_at: new Date(schedule.created_at),
+      created_by: schedule.created_by,
+      participants: schedule.participants,
+    }));
+
+    return schedules;
+  } catch (err) {
+    console.error("Error fetching user schedules:", err);
+    // Throw the error or return a default ApiResponse object
+    throw err; // or return [];
+  }
+}
+
+
+export const updateSchedule = async (updatedSchedule: Schedule): Promise<Schedule> => {
+  try {
+    const response = await fetch(`${API_URL}/schedules/${updatedSchedule._id}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(updatedSchedule),
+    });
+
+    if (!response.ok) {
+      // Handle non-OK responses
+      throw new Error(`Failed to update schedule: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+
+    // Ensure the data matches the Schedule interface
+    const schedule: Schedule = {
+      _id: data.schedule._id,
+      title: data.schedule.title,
+      description: data.schedule.description,
+      location: data.schedule.location,
+      start_time: new Date(data.schedule.start_time),
+      end_time: new Date(data.schedule.end_time),
+      created_at: new Date(data.schedule.created_at),
+      created_by: data.schedule.created_by,
+      participants: data.schedule.participants,
+    };
+
+    return schedule;
+  } catch (err) {
+    console.error("Error updating schedule:", err);
+    // Throw the error or return a default ApiResponse object
+    throw err; // or return [];
   }
 }

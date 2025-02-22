@@ -11,12 +11,11 @@ const useAuth = () => {
 
   const checkAuth = async () => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const userData: User|any = await fetchUserById(); // Get user data with valid token
+        const userData: User|any = await fetchUserById();
         if (userData) {
           setUser(userData);
         } else {
-          removeUserId(); // Token is invalid
+          removeUserId();
           setUser(null);
         }
       } catch (err) {
@@ -34,10 +33,8 @@ const useAuth = () => {
         return null;
       }
       saveUserId(userId);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const userData: User|any = await fetchUserById();
       setUser(userData);
-      //TODO : navigate to the home page
       navigate('/schedule');
     } catch (err) {
       if (err instanceof Error) {

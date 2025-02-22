@@ -9,10 +9,10 @@ interface ApiResponse {
 
 export const useUsers = () => {
   return useQuery<ApiResponse>({
-    queryKey: ['users'], // Include all dependencies in the key
+    queryKey: ['users'],
     queryFn: () => fetchAllUsers(),
-    staleTime: 0, // Data is always considered stale
-    refetchOnWindowFocus: false, // Optional: Disable refetching on window focus if not needed
+    staleTime: 0,
+    refetchOnWindowFocus: false,
   });
 };
 
@@ -28,7 +28,6 @@ export const useUpdateUser = () => {
     return useMutation<updateUserResponse, Error, User>({
         mutationFn: (updatedUser: User) => updateUser(updatedUser),
         onSuccess: () => {
-            // Invalidate and refetch the users list
             queryClient.invalidateQueries({ queryKey: ['users'] });
         },
     });
@@ -52,7 +51,6 @@ export const useCreateUser = () => {
             return response.user;
         },
         onSuccess: () => {
-            // Invalidate and refetch the users list
             queryClient.invalidateQueries({ queryKey: ['users'] });
         },
     });
@@ -64,14 +62,12 @@ export const useDeleteUser = () => {
 
     return useMutation<void, Error, string>({
         mutationFn: async (userId: string) => {
-            await deleteUser(userId); // Call the API to delete the user
+            await deleteUser(userId);
         },
         onSuccess: () => {
-            // Invalidate and refetch the users list
             queryClient.invalidateQueries({ queryKey: ['users'] });
         },
         onError: (error) => {
-            // Handle errors (e.g., show a toast notification)
             console.error("Error deleting user:", error);
         },
     });
