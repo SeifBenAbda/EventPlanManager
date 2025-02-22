@@ -48,9 +48,10 @@ const GlobalInformations = () => {
         try {
             // Call the mutation to update the password
             await updateUserPasswordMutation.mutateAsync({
-                username: user?.username || "", // Ensure username is not undefined
+                username: user?.username || "",
                 password: newPassword,
-                role: user?.role || "", // Ensure role is not undefined
+                role: user?.role || "", 
+                userId: user?._id || "", 
             });
 
             // Clear fields and error on success
