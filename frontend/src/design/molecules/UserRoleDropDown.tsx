@@ -15,8 +15,6 @@ const UserRoleSelect = ({ value, onChange }: UserSelectTypes) => {
     const optionStyle = "text-black cursor-pointer font-oswald font-normal";
     const selectedOptionStyle = "text-black cursor-pointer font-oswald";
 
-    console.log("Current Value:", value);
-
     return (
         <Select value={value} onValueChange={onChange}>
             <SelectTrigger className="w-full border border-normalGrey bg-normalGrey text-black font-oswald">
