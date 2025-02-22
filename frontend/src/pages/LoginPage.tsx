@@ -4,6 +4,8 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import useAuth from '../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
+import logo from '../assets/logo-square.svg';
+import loginImage from '../assets/login-page-image.svg';
 
 const LoginPage = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -29,20 +31,19 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-veryGrey flex items-center justify-center p-4">
+    <div className="min-h-screen bg-blue-300 flex items-center justify-center gap-20 p-4 bg-cover bg-center select-none" >
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-whiteSecond rounded-2xl shadow-xl overflow-hidden w-full max-w-md"
-      >
-        <div className="p-8">
-          <h2 className="text-3xl font-bold text-center text-gray-800 mb-8 font-oswald">
-            Welcome Back!
-          </h2>
+        className="bg-whiteSecond rounded-3xl shadow-xl overflow-hidden w-full max-w-md mr-10"
+      > 
+        <div className="p-8 select-none">
+          <img src={logo} alt="logo" className="select-none w-50 max-w-[200px] mx-auto" />
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <Label className="text-gray-600 block mb-2 font-oswald">Username</Label>
+              <Label className="text-gray-600 block mb-2 font-Verdana">Username</Label>
               <Input
                 type="text"
                 className="w-full px-4 py-3 rounded-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition duration-200"
@@ -52,7 +53,7 @@ const LoginPage = () => {
             </div>
 
             <div>
-              <Label className="text-gray-600 block mb-2 font-oswald">Password</Label>
+              <Label className="text-gray-600 block mb-2 font-Verdana">Password</Label>
               <Input
                 type="password"
                 className="w-full px-4 py-3 rounded-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 transition duration-200"
@@ -64,7 +65,7 @@ const LoginPage = () => {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className={`w-full py-3 rounded-lg text-white font-oswald transition duration-200 ${isLoading
+              className={`w-full py-3 rounded-lg text-white font-Verdana transition duration-200 ${isLoading
                 ? 'bg-customblue cursor-not-allowed'
                 : 'bg-customblue hover:bg-customblue'
                 }`}
@@ -86,6 +87,12 @@ const LoginPage = () => {
           </form>
         </div>
       </motion.div>
+
+      <img 
+        src={loginImage} 
+        alt="Login Illustration" 
+        className="max-w-3xl lg:w-full select-non hidden md:block"
+      />
     </div>
   );
 };
