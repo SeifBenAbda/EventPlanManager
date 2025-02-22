@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth } from "date-fns";
+import { addDays, subDays, startOfMonth, endOfMonth, startOfWeek, endOfWeek, isSameMonth, format } from "date-fns";
 import MonthDayBlock from "../molecules/MonthDayBlock";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
@@ -28,6 +28,8 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
 }) => {
   const [startDate, setStartDate] = useState(new Date());
   const [openPopover, setOpenPopover] = useState(false);
+
+  const today = format(new Date(), "yyyy-MM-dd");
 
   const startOfMonthDate = startOfMonth(startDate);
   const endOfMonthDate = endOfMonth(startDate);
@@ -99,7 +101,7 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
       </div>
 
       {/* Weekly Day Names Row */}
-      <div className="grid grid-cols-7 gap-2 text-center font-bold border-t">
+      <div className="grid grid-cols-7 gap-2 text-center font-source_sans font-bold border-t">
         {weekdays.map((day, index) => (
           <div key={index} className="p-2">
             {day}
@@ -112,7 +114,8 @@ const MonthlyGrid: React.FC<MonthlyGridProps> = ({
         {monthDays.map((date) => (
           <div
             key={date.toISOString()}
-            className={`border p-2 ${isSameMonth(date, startOfMonthDate) ? "" : "opacity-50"}`}
+            className={`border p-2 ${isSameMonth(date, startOfMonthDate) ? "" : "opacity-50"}
+             ${format(date, "yyyy-MM-dd") === today ? "border-2 border-blue-400" : ""}`}
             style={{ minHeight: "8rem" }}
           >
             <MonthDayBlock

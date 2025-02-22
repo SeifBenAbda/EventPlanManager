@@ -26,7 +26,7 @@ const ScheduleGridTemplate: React.FC<ScheduleGridTemplateProps> = ({
   user,
   getUserbyId,
 }) => {
-  const [view, setView] = useState<"daily" | "weekly" | "monthly">("weekly");
+  const [view, setView] = useState<string>("weekly");
 
   return (
     <div className="relative">
