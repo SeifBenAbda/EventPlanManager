@@ -1,8 +1,10 @@
 import { User } from "@/models/user.model";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const getUserById = async (id: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/users/${id}`, {
+        const response = await fetch(`${API_URL}/users/${id}`, {
             credentials: "include",
         });
         if (!response.ok) {
