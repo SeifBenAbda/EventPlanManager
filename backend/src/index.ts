@@ -9,6 +9,7 @@ import messageRoutes from "./routes/messageRoutes";
 import logRoutes from "./routes/logRoutes";
 import http from "http";
 import { initializeSocket } from "../lib/socket";
+import icsRoutes from "./routes/icsRoutes";
 
 const PORT = 4000;
 const app = express();
@@ -29,6 +30,7 @@ app.use("/schedules",scheduleRoutes);
 app.use("/tickets",ticketRoutes);
 app.use("/messages",messageRoutes);
 app.use("/logs",logRoutes);
+app.use("/ics", icsRoutes);
 
 server.listen(PORT, async () => {
     const client = await getClientPromise();
