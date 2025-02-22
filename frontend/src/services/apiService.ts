@@ -117,6 +117,43 @@ export const updateUser = async (updatedUser: User): Promise<updateUserResponse>
   }
 };
 
+export const updateUserPassword = async (updatedUser: CreatedUser,userId  : string): Promise<updateUserResponse> => {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(updatedUser),
+    });
+
+    if (!response.ok) {
+      // Handle non-OK responses
+      throw new Error(`Failed to update user ${updatedUser.username} : ${response.statusText}`);
+    }
+
+    const data = await response.json();
+
+    
+    const user: User = {
+      _id: data.user._id,
+      username: data.user.username,
+      role: data.user.role,
+      created_at: new Date(data.user.created_at),
+    };
+
+    return {
+      user,
+      status: data.status, // Use the status from the response
+    };
+  } catch (err) {
+    console.error("Error fetching users:", err);
+    // Throw the error or return a default ApiResponse object
+    throw err; // or return { users: [], status: 500 };
+  }
+};
+
 
 
 interface CreatedUser {

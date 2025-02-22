@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { User } from '@/models/user.model';
-import { createUser, deleteUser, fetchAllUsers, updateUser } from '../services/apiService';
+import { createUser, deleteUser, fetchAllUsers, updateUser, updateUserPassword } from '../services/apiService';
 
 interface ApiResponse {
     users: User[];
@@ -35,12 +35,23 @@ export const useUpdateUser = () => {
 
 
 
+export const useUpdateUserPassword = () => {
+    const queryClient = useQueryClient();
+    return useMutation<updateUserResponse, Error, CreatedUser>({
+        mutationFn: (updatedUser: CreatedUser) => updateUserPassword(updatedUser, updatedUser.userId!),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['users'] });
+        },
+    });
+}
+
+
 export interface CreatedUser {
     username: string;
     password: string;
     role: string;
+    userId?: string | undefined;
 }
-
 
 
 export const useCreateUser = () => {
