@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/userContext";
 import { getUserById } from "@/services/userService";
 import { fetchAllUsers } from "@/services/apiService";
-import { useDeleteSchedule, useUpdateSchedule, useCreateSchedule, useSchedules } from "@/hooks/useSchedule";
+import { useDeleteSchedule, useUpdateSchedule, useCreateSchedule } from "@/hooks/useSchedule";
 import { fetchAllSchedules, fetchUserSchedules } from "@/services/scheduleService";
 import io from "socket.io-client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
