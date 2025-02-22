@@ -11,7 +11,7 @@ interface EditUserDialogProps {
     open: boolean;
     onOpenChange: (isOpen: boolean) => void;
     onUpdateUser: (updatedUser: User) => void;
-    isCurrentUser: boolean; // Add this prop to check if the user is the current user
+    isCurrentUser: boolean;
 }
 
 export const EditUserDialog: React.FC<EditUserDialogProps> = ({
@@ -19,17 +19,14 @@ export const EditUserDialog: React.FC<EditUserDialogProps> = ({
     open,
     onOpenChange,
     onUpdateUser,
-    isCurrentUser, // Pass this prop from the parent component
+    isCurrentUser,
 }) => {
     const [username, setUsername] = useState(user.username);
     const [role, setRole] = useState(user.role);
 
-    // Effect to ensure no text is selected when dialog opens
     useEffect(() => {
         if (open) {
-            // Small delay to ensure DOM is ready
             setTimeout(() => {
-                // Deselect any text that might be selected
                 window.getSelection()?.removeAllRanges();
             }, 0);
         }
