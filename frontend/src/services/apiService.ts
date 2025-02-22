@@ -53,6 +53,7 @@ export const fetchAllUsers = async (): Promise<fetchUsersResponse> => {
     const data = await response.json();
 
     // Ensure the data matches the User interface
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const users: User[] = data.users.map((user: any) => ({
       _id: user._id,
       username: user.username,
@@ -193,9 +194,8 @@ export const fetchUserSchedules = async (userId: string): Promise<Schedule[]> =>
     }
 
     const data = await response.json();
-    console.log("data", data);
     // Ensure the data matches the Schedule interface
-    const schedules: Schedule[] = data.schedules.map((schedule: any) => ({
+    const schedules: Schedule[] = data.schedules.map((schedule: Schedule) => ({
       _id: schedule._id,
       title: schedule.title,
       description: schedule.description,

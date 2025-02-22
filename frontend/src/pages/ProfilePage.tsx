@@ -117,6 +117,7 @@ function ManageUsers() {
                 });
             }
         } catch (error) {
+            console.error("Error updating user:", error);
             toast({
                 variant: "destructive",
                 title: "Update failed",
@@ -135,6 +136,7 @@ function ManageUsers() {
                 description: "The user has been added successfully.",
             });
         } catch (error) {
+            console.error("Error adding user:", error);
             toast({
                 variant: "destructive",
                 title: "Error",
@@ -153,6 +155,7 @@ function ManageUsers() {
                 description: "The user has been deleted successfully.",
             });
         } catch (error) {
+            console.error("Error deleting user:", error);
             toast({
                 variant: "destructive",
                 title: "Error",
