@@ -66,7 +66,7 @@ const GridHeader: React.FC<GridHeaderProps> = ({
           <PopoverTrigger asChild>
             <Button
               variant="ghost"
-              className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
+              className="text-lg font-source_sans font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
             >
                 {viewType === "daily" ? (
                   startDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })
