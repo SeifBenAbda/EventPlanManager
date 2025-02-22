@@ -49,7 +49,7 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
   }, []);
 
   return (
-    <div className="flex flex-col h-screen w-full bg-gray-100 border rounded-lg">
+    <div className="flex flex-col h-[83vh] w-full bg-gray-100 border rounded-lg select-none">
       {/* HEADER */}
       <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
         <div className="flex items-center gap-4">
@@ -69,7 +69,7 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
             <PopoverTrigger asChild>
               <Button
                 variant={"ghost"}
-                className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
+                className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent select-none"
               >
                 {format(selectedDate, "d MMMM yyyy, EEEE")}
               </Button>
@@ -87,7 +87,7 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
         <div>
         <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg">
+              <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg ">
                 <MoreVertical className="h-5 w-5 bg-transparent" />
               </Button>
             </PopoverTrigger>
