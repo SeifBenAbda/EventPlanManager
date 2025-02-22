@@ -14,7 +14,7 @@ interface TicketStatusSelectTypes {
 }
 
 const TicketStatusSelect = ({ value, onChange }: TicketStatusSelectTypes) => {
-    const optionStyle = "text-black cursor-pointer font-oswald font-normal";
+    // const optionStyle = "text-black cursor-pointer font-oswald font-normal";
     const selectedOptionStyle = "text-black cursor-pointer font-oswald";
 
      const user = useUser();

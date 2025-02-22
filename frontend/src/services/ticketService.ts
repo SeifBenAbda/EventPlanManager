@@ -1,8 +1,10 @@
 import { Ticket } from "@/models/ticket.model";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const getAllTickets = async () => {
     try {
-        const response = await fetch("http://localhost:4000/tickets/", {
+        const response = await fetch(`${API_URL}/tickets/`, {
             credentials: "include",
         });
         if (!response.ok) {
@@ -34,7 +36,7 @@ export const getAllTickets = async () => {
 
 export const getTicketById = async (id: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/${id}`, {
+        const response = await fetch(`${API_URL}/tickets/${id}`, {
             credentials: "include",
         });
         if (!response.ok) {
@@ -62,7 +64,7 @@ export const getTicketById = async (id: string) => {
 
 export const getTicketsByUserId = async (userId: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/user/${userId}`, {
+        const response = await fetch(`${API_URL}/tickets/user/${userId}`, {
             credentials: "include",
         });
         if (!response.ok) {
@@ -94,7 +96,7 @@ export const getTicketsByUserId = async (userId: string) => {
 
 export const createTicket = async (title: string, description: string) => {
     try {
-        const response = await fetch("http://localhost:4000/tickets/", {
+        const response = await fetch(`${API_URL}/tickets/`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -118,7 +120,7 @@ export const createTicket = async (title: string, description: string) => {
 
 export const updateTicketAssignee = async (id: string, assigned_at: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/${id}`, {
+        const response = await fetch(`${API_URL}/tickets/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -142,7 +144,7 @@ export const updateTicketAssignee = async (id: string, assigned_at: string) => {
 
 export const updateTicketStatus = async (id: string, status: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/tickets/${id}`, {
+        const response = await fetch(`${API_URL}/tickets/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
