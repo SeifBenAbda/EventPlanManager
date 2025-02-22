@@ -120,8 +120,8 @@ const EditEventDialog: React.FC<EditEventDialogProps> = ({
         </Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit Event</DialogTitle>
+      <DialogHeader>
+          <DialogTitle className="font-source_sans">Edit Event</DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           {/* Title */}
@@ -142,26 +142,32 @@ const EditEventDialog: React.FC<EditEventDialogProps> = ({
 
           {/* Start Time */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="start_time">Start Time</Label>
+            <Label htmlFor="start_time" className="font-source_sans">Start Time</Label>
             <Input
               id="start_time"
               type="datetime-local"
               name="start_time"
-              value={format(editedEvent.start_time, "yyyy-MM-dd'T'HH:mm")}
+              value={editedEvent.start_time ? format(new Date(editedEvent.start_time), "yyyy-MM-dd'T'HH:mm") : ""}
               onChange={handleInputChange}
             />
+            {errors.start_time && (
+              <p className="text-red-500 text-sm">{errors.start_time}</p>
+            )}
           </div>
 
           {/* End Time */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="end_time">End Time</Label>
+            <Label htmlFor="end_time" className="font-source_sans">End Time</Label>
             <Input
               id="end_time"
               type="datetime-local"
               name="end_time"
-              value={format(editedEvent.end_time, "yyyy-MM-dd'T'HH:mm")}
+              value={editedEvent.end_time ? format(new Date(editedEvent.end_time), "yyyy-MM-dd'T'HH:mm") : ""}
               onChange={handleInputChange}
             />
+              {errors.end_time && (
+                <p className="text-red-500 text-sm">{errors.end_time}</p>
+              )}
           </div>
 
           {/* Description */}

@@ -84,7 +84,7 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
       <DialogHeader>
         <DialogTitle>{event.title}</DialogTitle>
       </DialogHeader>
-
+  
       <div className="space-y-2">
         <Text className="text-gray-600">{event.description}</Text>
         <Text>
@@ -96,23 +96,30 @@ const EventDetailsDialog: React.FC<EventDetailsDialogProps> = ({ event, getUserb
         <Text>
           <strong>Location:</strong> {event.location || "Not specified"}
         </Text>
+  
+        {/* Participants Inline Display */}
         <div>
-          <Text className="font-semibold">Participants:</Text>
-          <ul className="list-disc pl-5 text-gray-700">
+          <Text className="font-semibold mb-3">Participants:</Text>
+          <div className="flex flex-wrap gap-x-2 gap-y-1 text-gray-700">
             {participantNames.length > 0 ? (
-              participantNames.map((name, index) => <li key={index}>{name}</li>)
+              participantNames.map((name, index) => (
+                <span key={index} className="bg-gray-200 px-2 py-1 rounded-md text-sm">
+                  {name}
+                </span>
+              ))
             ) : (
               <Text className="text-sm text-gray-500">No participants</Text>
             )}
-          </ul>
+          </div>
         </div>
+  
         {user.role === 'admin' && (
-        <div>
-        <EditEventDialog event={event} onSave={handleUpdateEvent} allUsers={allUsers} />
-        <Button variant="ghost" onClick={() => handleDeleteEvent(event._id)}>
-            <Trash />
-        </Button>
-        </div>
+          <div className="flex items-center space-x-2">
+            <EditEventDialog event={event} onSave={handleUpdateEvent} allUsers={allUsers} />
+            <Button variant="ghost" onClick={() => handleDeleteEvent(event._id)}>
+              <Trash />
+            </Button>
+          </div>
         )}
       </div>
     </div>

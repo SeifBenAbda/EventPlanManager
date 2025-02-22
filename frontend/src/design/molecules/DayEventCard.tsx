@@ -10,6 +10,7 @@ interface DayEventCardProps {
 
 const PIXELS_PER_HOUR = 64;
 const PIXELS_PER_MINUTE = PIXELS_PER_HOUR / 60;
+const MIN_HEIGHT_FOR_TEXT = 40;
 
 const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
   const startDate = new Date(event.start_time);
@@ -33,7 +34,7 @@ const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
 
   return (
     <div
-      className="absolute bg-blue-500 text-white p-2 rounded-lg shadow-md hover:bg-blue-600"
+      className="absolute bg-blue-500 text-white p-2 rounded-lg shadow-md hover:bg-blue-600 select-none"
       style={{
         top: `${topPosition}px`,  // Use px instead of %
         height: `${height}px`,    // Use px instead of %
@@ -41,8 +42,16 @@ const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
         left: `${leftPosition}%`,
       }}
     >
-      <Text className="text-sm font-semibold">{event.title}</Text>
-      <Text className="text-xs">{format(startDate, "HH:mm")} - {format(endDate, "HH:mm")}</Text>
+      {height >= MIN_HEIGHT_FOR_TEXT ? (
+        <>
+          <Text className="text-sm font-semibold">{event.title}</Text>
+          <Text className="text-xs">{format(startDate, "HH:mm")} - {format(endDate, "HH:mm")}</Text>
+        </>
+      ) : (
+        <div className="w-full h-full flex items-center">
+          <Text className="text-xs font-semibold">{event.title}</Text>
+        </div>
+      )}
     </div>
   );
 };
