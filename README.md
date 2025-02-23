@@ -69,7 +69,7 @@ Ensure that the relevant ports are free on your system.
     ```bash
     git clone https://code.fbi.h-da.de/stthdinhh/fwe-project-zeitplan-manager.git
     ```
-2. Copy **.env.example** to **.env** in backend directory and configure your environment settings for.
+2. Copy **.env.example** to **.env** in backend directory and configure your environment settings.
 
 3. Build and run both backend and frontend:
     ```bash
@@ -181,9 +181,7 @@ Press `Ctrl + C` to stop the backend and frontenf server if it's running.
 The project includes automated tests for the backend using Jest. To run the tests, use the following command:
 
 ```bash
-cd backend
-npm install
-npm run test
+npm run test:backend
 ```
 ## Linting
 We use ESLint for maintaining code quality.
