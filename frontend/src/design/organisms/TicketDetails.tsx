@@ -5,7 +5,6 @@ import { getUserById } from "@/services/userService";
 import { useUser } from "@/context/userContext";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { updateTicketStatus } from "@/services/ticketService";
 import { useMessaging } from "@/hooks/useMessages";
 import { Message } from "@/models/message.model";
 
@@ -29,7 +28,7 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
             const user = await getUserById(id);
             setTicketCreator(user);
         } catch (error) {
-            //
+            console.error("Failed to fetch ticket creator: ", error);
         }
     };
 
@@ -40,6 +39,7 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
             console.log("This Ticket is Assigned to : ", user.username);
         } catch (error) {
             setAssignee(null);
+            console.error("Failed to fetch ticket assignee: ", error);
         }
     };
 

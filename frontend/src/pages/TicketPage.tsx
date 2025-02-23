@@ -2,7 +2,7 @@ import Header from "@/design/organisms/Header";
 import { useUser } from "@/context/userContext";
 import { Ticket } from "@/models/ticket.model";
 import { useState, useEffect } from "react";
-import { getAllTickets, getTicketsByUserId, updateTicketAssignee, updateTicketStatus } from "@/services/ticketService";
+import { getAllTickets, getTicketsByUserId, updateTicketAssignee, updateTicketStatus, getTicketById } from "@/services/ticketService";
 import { createMessage } from "@/services/messageService";
 import Heading from "@/design/atoms/Heading";
 import { CreateTicketDialog } from "@/design/organisms/CreateTicketDialog";
@@ -11,7 +11,6 @@ import { TicketCard } from "@/design/organisms/TicketCard";
 import TicketStatusSelect from "@/design/molecules/TicketStatusDropDown";
 import { useNavigate } from "react-router-dom";
 import { TicketDetails } from "@/design/organisms/TicketDetails";
-import { set } from "date-fns";
 
 const TicketPage = () => {
     const user = useUser();
@@ -64,7 +63,7 @@ const TicketPage = () => {
     };
 
     const handleTicketClick = (ticket: Ticket) => {
-        setSelectedTicket(ticket); // Set the selected ticket
+        getTicketById(ticket._id).then((ticket) => setSelectedTicket(ticket));
     };
 
     const handleCloseTicket = async (ticketId: string) => {

@@ -16,9 +16,6 @@ const parseISOToArray = (isoString: string): [number, number, number, number, nu
 
 export const generateICS = async (req: Request, res: Response): Promise<void> => {
   try {
-    const ics = require('ics')
-    console.log('Entering generateICS function');  // Log when the function starts
-
     // Extract userRole and userId from the request body (added more detailed logging)
     const userRole = req.body.callerRole;
     const userId = req.body.callerId;
@@ -53,6 +50,7 @@ export const generateICS = async (req: Request, res: Response): Promise<void> =>
     }
 
     // Now we map the schedules to events
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const events: EventAttributes[] = schedules.map((schedule: any) => {
       if (!schedule.start_time || !schedule.end_time) {
         console.warn(`Schedule missing start or end time: ${schedule._id}`);
@@ -81,7 +79,8 @@ export const generateICS = async (req: Request, res: Response): Promise<void> =>
 
 
     // Create the ICS file
-    ics.createEvents(events, (error:any, value:any) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ics.createEvents(events, (error: any, value: any) => {
       if (error) {
         console.error("Error generating ICS:", error);
         return res.status(500).send("Error generating calendar file");

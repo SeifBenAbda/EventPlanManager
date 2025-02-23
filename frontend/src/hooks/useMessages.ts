@@ -29,6 +29,7 @@ export const useMessaging = (ticketId: string) => {
                 console.log("This Ticket is Assigned to : ", user.username);
             } catch (error) {
                 setAssignee(null);
+                console.error("Failed to fetch ticket assignee: ", error);
             }
         };
 
