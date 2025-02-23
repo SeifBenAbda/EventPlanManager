@@ -8,92 +8,92 @@ import { Button } from "@/components/ui/button";
 import { useMessaging } from "@/hooks/useMessages";
 import { Message } from "@/models/message.model";
 
-
 interface TicketDetailsProps {
-    ticket: Ticket;
-    onCloseTicket: (ticketId: string) => void; // New prop for handling ticket close
+  ticket: Ticket;
+  onCloseTicket: (ticketId: string) => void; // New prop for handling ticket close
 }
 
 export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => {
-    const [ticketCreator, setTicketCreator] = useState<User | null>(null);
-    const [assignee, setAssignee] = useState<User | null>(null);
-    const user = useUser();
-    const messagesEndRef = useRef<HTMLDivElement>(null); // Ref for auto-scrolling
+  const [ticketCreator, setTicketCreator] = useState<User | null>(null);
+  const [assignee, setAssignee] = useState<User | null>(null);
+  const user = useUser();
+  const messagesEndRef = useRef<HTMLDivElement>(null); // Ref for auto-scrolling
 
-    // Use the custom hook for messaging
-    const { allMessages, message, setMessage, handleSendMessage, ticketAssignee } = useMessaging(ticket._id);
+  // Use the custom hook for messaging
+  const { allMessages, message, setMessage, handleSendMessage, ticketAssignee } = useMessaging(ticket._id);
 
-    const fetchTicketCreator = async (id: string) => {
-        try {
-            const user = await getUserById(id);
-            setTicketCreator(user);
-        } catch (error) {
-            console.error("Failed to fetch ticket creator:", error);
-        }
-    };
+  const fetchTicketCreator = async (id: string) => {
+    try {
+      const user = await getUserById(id);
+      setTicketCreator(user);
+    } catch (error) {
+      console.error("Failed to fetch ticket creator:", error);
+    }
+  };
 
-    const fetchTicketAssignee = async (id: string) => {
-        try {
-            const user = await getUserById(id);
-            setAssignee(user);
-        } catch (error) {
-            console.error("Failed to fetch ticket assignee:", error);
-            setAssignee(null);
-        }
-    };
+  const fetchTicketAssignee = async (id: string) => {
+    try {
+      const user = await getUserById(id);
+      setAssignee(user);
+    } catch (error) {
+      console.error("Failed to fetch ticket assignee:", error);
+      setAssignee(null);
+    }
+  };
 
-    useEffect(() => {
-        fetchTicketCreator(ticket.created_by || "");
-        fetchTicketAssignee(ticket.assigned_at || "");
-    }, [ticket._id, ticketAssignee]);
+  useEffect(() => {
+    fetchTicketCreator(ticket.created_by || "");
+    fetchTicketAssignee(ticket.assigned_at || "");
+  }, [ticket._id, ticketAssignee]);
 
-    // Auto-scroll to the bottom when messages are updated
-    useEffect(() => {
-        if (messagesEndRef.current) {
-            messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-        }
-    }, [allMessages]);
+  // Auto-scroll to the bottom when messages are updated
+  useEffect(() => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [allMessages]);
 
-    const handleCloseTicket = async () => {
-        if (ticket._id) {
-            await onCloseTicket(ticket._id); // Call the onCloseTicket callback
-        }
-    };
+  const handleCloseTicket = async () => {
+    if (ticket._id) {
+      await onCloseTicket(ticket._id); // Call the onCloseTicket callback
+    }
+  };
 
-    const getStatusDecoration = (status: string) => {
-        if (status === "open") {
-            return "bg-green-500 border-green-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
-        } else {
-            return "bg-red-500 border-red-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
-        }
-    };
+  const getStatusDecoration = (status: string) => {
+    if (status === "open") {
+      return "bg-green-500 border-green-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
+    } else {
+      return "bg-red-500 border-red-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
+    }
+  };
 
-    const getMessageDateColor = (message_sender: string) => {
-        const isAdmin = user.user?.role === "admin";
-        if (isAdmin) {
-            return user.user?._id === message_sender ? "text-whiteSecond" : "text-gray-600";
-        } else {
-            return user.user?._id === message_sender ? "text-whiteSecond" : "text-gray-600";
-        }
-    };
+  const getMessageDateColor = (message_sender: string) => {
+    const isAdmin = user.user?.role === "admin";
+    if (isAdmin) {
+      return user.user?._id === message_sender ? "text-whiteSecond" : "text-gray-600";
+    } else {
+      return user.user?._id === message_sender ? "text-whiteSecond" : "text-gray-600";
+    }
+  };
 
-    return (
-        <div className="flex flex-col h-full">
-            {/* Ticket Information */}
-            <div className="p-6 border-b border-gray-200">
-                <div className="flex justify-between">
-                    {/* Left Column: Status and Creation Date */}
-                    <div className="flex flex-col space-y-2">
-                        <div className="flex flex-row space-x-2 items-center">
-                            <div className="font-oswald font-normal">Status : </div>
-                            <div className={getStatusDecoration(ticket.status)}>{ticket.status}</div>
-                        </div>
-                        <p className="text-gray-700 text-sm font-oswald">
-                            Created at: {new Date(ticket.created_at).toLocaleDateString()}
-                        </p>
-                    </div>
+  return (
+    <div className="flex flex-col h-full">
+      {/* Ticket Information */}
+      <div className="p-6 border-b border-gray-200">
+        <div className="flex justify-between">
+          {/* Left Column: Status and Creation Date */}
+          <div className="flex flex-col space-y-2">
+            <div className="flex flex-row space-x-2 items-center">
+              <div className="font-oswald font-normal">Status : </div>
+              <div className={getStatusDecoration(ticket.status)}>{ticket.status}</div>
+            </div>
+            <p className="text-gray-700 text-sm font-oswald">
+              Created at: {new Date(ticket.created_at).toLocaleDateString()}
+            </p>
+          </div>
 
-                    {/* Center Column: Title and Description */}
+          {/* Center Column: Title and Description */}
+          <div className="flex flex-col space-y-2 text-center"></div>
                     <div className="flex flex-col space-y-2 text-center">
                         <h2 className="text-xl font-oswald">{ticket.title}</h2>
                         <p className="text-gray-700 text-sm font-oswald">{ticket.description}</p>
