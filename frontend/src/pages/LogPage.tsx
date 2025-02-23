@@ -6,22 +6,24 @@ import { columns } from "@/design/molecules/LogColumn";
 import { LogTable } from "@/design/organisms/LogTable";
 
 const LogPage = () => {
-    const [logs, setLogs] = useState<Log[]>([]);
-    useEffect(() => {
-        const fetchLogs = async () => {
-            const logs = await getAllLogs();
-            if (logs) {
-                setLogs(logs);
-            }
-        };
-        fetchLogs();
-    }, []);
-    return (
-        <div>
-            <Header />
-            <LogTable columns={columns} data={logs} />
-        </div>
-    );
+  const [logs, setLogs] = useState<Log[]>([]);
+  
+  useEffect(() => {
+    const fetchLogs = async () => {
+      const logs = await getAllLogs();
+      if (logs) {
+        setLogs(logs);
+      }
+    };
+    fetchLogs();
+  }, []);
+  
+  return (
+    <div>
+      <Header />
+      <LogTable columns={columns} data={logs} />
+    </div>
+  );
 }
 
 export default LogPage;
