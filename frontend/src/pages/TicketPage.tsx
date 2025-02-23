@@ -2,7 +2,7 @@ import Header from "@/design/organisms/Header";
 import { useUser } from "@/context/userContext";
 import { Ticket } from "@/models/ticket.model";
 import { useState, useEffect } from "react";
-import { getAllTickets, getTicketsByUserId, updateTicketAssignee, updateTicketStatus } from "@/services/ticketService";
+import { getAllTickets, getTicketById, getTicketsByUserId, updateTicketAssignee, updateTicketStatus } from "@/services/ticketService";
 import { createMessage } from "@/services/messageService";
 import Heading from "@/design/atoms/Heading";
 import { CreateTicketDialog } from "@/design/organisms/CreateTicketDialog";
@@ -63,7 +63,9 @@ const TicketPage = () => {
     };
 
     const handleTicketClick = (ticket: Ticket) => {
-        setSelectedTicket(ticket); // Set the selected ticket
+        getTicketById(ticket._id).then((ticket) => {
+            setSelectedTicket(ticket); // Set the selected ticket
+        });
     };
 
     const handleCloseTicket = async (ticketId: string) => {
