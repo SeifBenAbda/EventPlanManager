@@ -83,7 +83,6 @@ export const EditUserDialog: React.FC<EditUserDialogProps> = ({
                             <UserRoleSelect
                                 value={role}
                                 onChange={(value) => {
-                                    console.log("New Role:", value);
                                     setRole(value);
                                 }}
                             />

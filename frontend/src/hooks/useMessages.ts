@@ -2,14 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { Message } from "@/models/message.model";
 import { createMessage, getAllMessagesByTicketId } from "@/services/messageService";
 import io, { Socket } from "socket.io-client";
-import { getUserById } from "@/services/userService";
 import { User } from "@/models/user.model";
 
 export const useMessaging = (ticketId: string) => {
     const [allMessages, setAllMessages] = useState<Message[]>([]);
     const [message, setMessage] = useState<string>("");
     const socketRef = useRef<Socket | null>(null);
-    const [ticketAssignee, setAssignee] = useState<User | null>(null);
+    const [ticketAssignee] = useState<User | null>(null);
 
     const fetchAllMessagesByTicketId = async () => {
         if (!ticketId) return;
@@ -20,18 +19,6 @@ export const useMessaging = (ticketId: string) => {
             console.error("Failed to fetch messages:", error);
         }
     };
-
-
-    const fetchTicketAssignee = async (id: string) => {
-            try {
-                const user = await getUserById(id);
-                setAssignee(user);
-                console.log("This Ticket is Assigned to : ", user.username);
-            } catch (error) {
-                setAssignee(null);
-            }
-        };
-
 
     useEffect(() => {
         // Only create socket connection if we don't have one
@@ -46,12 +33,9 @@ export const useMessaging = (ticketId: string) => {
 
         // Setup event listener
         const eventName = "refresh messages";
-        console.log("Setting up listener for:", eventName); // Debug log
 
         socket.on(eventName, () => {
-            console.log("Received refresh event"); // Debug log
             fetchAllMessagesByTicketId();
-            fetchTicketAssignee(ticketId);
         });
 
         // Cleanup function

@@ -21,7 +21,6 @@ export const getAllLogs = async (req: Request, res: Response) => {
     const { callerRole } = req.body;
 
     if (callerRole !== 'admin') {
-        console.log(callerRole);
         res.status(403).json({ status: 403, message: 'Forbidden' });
         return
     }

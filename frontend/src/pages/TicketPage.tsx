@@ -11,7 +11,6 @@ import { TicketCard } from "@/design/organisms/TicketCard";
 import TicketStatusSelect from "@/design/molecules/TicketStatusDropDown";
 import { useNavigate } from "react-router-dom";
 import { TicketDetails } from "@/design/organisms/TicketDetails";
-import { set } from "date-fns";
 
 const TicketPage = () => {
     const user = useUser();
