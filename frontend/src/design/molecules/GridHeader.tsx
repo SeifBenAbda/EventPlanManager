@@ -5,6 +5,8 @@ import { subDays, addDays } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 import ExportPDFButton from "../atoms/ExportPDFButton";
 import { MonthPicker } from "@/components/ui/monthpicker";
+import { useState } from "react";
+import { Link } from "react-router-dom"; // Import Link for navigation
 
 interface GridHeaderProps {
   startDate: Date;
@@ -13,7 +15,7 @@ interface GridHeaderProps {
   setOpenPopover: (open: boolean) => void;
   handleDateChange: (date: Date | undefined) => void;
   schedules: any[]; // Adjust the type if you have a Schedule model
-  viewType?: "daily" | "weekly" | "monthly" ; // New prop to control the picker type
+  viewType?: "daily" | "weekly" | "monthly"; // New prop to control the picker type
   handleTodayClick: () => void;
 }
 
@@ -27,6 +29,7 @@ const GridHeader: React.FC<GridHeaderProps> = ({
   handleTodayClick,
   viewType = "daily",
 }) => {
+
   return (
     <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm rounded-t-xl sticky top-0 z-10">
       <div className="flex items-center gap-3">
@@ -34,33 +37,33 @@ const GridHeader: React.FC<GridHeaderProps> = ({
           <Calendar1 className="text-gray-600" /> Today
         </Button>
         <Button
-        onClick={() => {
+          onClick={() => {
             if (viewType === "monthly") {
-            setStartDate(subDays(startDate, 30));
+              setStartDate(subDays(startDate, 30));
             } else if (viewType === "daily") {
-            setStartDate(subDays(startDate, 1));
+              setStartDate(subDays(startDate, 1));
             } else {
-            setStartDate(subDays(startDate, 7));
+              setStartDate(subDays(startDate, 7));
             }
-        }}
-        variant="ghost"
+          }}
+          variant="ghost"
         >
-        <ChevronLeft className="h-5 w-5 text-gray-600" />
+          <ChevronLeft className="h-5 w-5 text-gray-600" />
         </Button>
 
         <Button
-        onClick={() => {
+          onClick={() => {
             if (viewType === "monthly") {
-            setStartDate(addDays(startDate, 30));
+              setStartDate(addDays(startDate, 30));
             } else if (viewType === "daily") {
-            setStartDate(addDays(startDate, 1));
+              setStartDate(addDays(startDate, 1));
             } else {
-            setStartDate(addDays(startDate, 7));
+              setStartDate(addDays(startDate, 7));
             }
-        }}
-        variant="ghost"
+          }}
+          variant="ghost"
         >
-        <ChevronRight className="h-5 w-5 text-gray-600" />
+          <ChevronRight className="h-5 w-5 text-gray-600" />
         </Button>
         <Popover open={openPopover} onOpenChange={setOpenPopover}>
           <PopoverTrigger asChild>
@@ -68,24 +71,37 @@ const GridHeader: React.FC<GridHeaderProps> = ({
               variant="ghost"
               className="text-lg font-source_sans font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
             >
-                {viewType === "daily" ? (
-                  startDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })
-                ) : (
-                  `${startDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`
-                )}
+              {viewType === "daily" ? (
+                startDate.toLocaleDateString("en-US", {
+                  weekday: "long",
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })
+              ) : (
+                `${startDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`
+              )}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0">
-          {viewType === "monthly" ? (
-            <MonthPicker selectedMonth={startDate} onMonthSelect={handleDateChange} />
+            {viewType === "monthly" ? (
+              <MonthPicker selectedMonth={startDate} onMonthSelect={handleDateChange} />
             ) : (
-            <Calendar selected={startDate} onSelect={handleDateChange} className="rounded-md border shadow-md" mode="single" />
+              <Calendar
+                selected={startDate}
+                onSelect={handleDateChange}
+                className="rounded-md border shadow-md"
+                mode="single"
+              />
             )}
           </PopoverContent>
         </Popover>
       </div>
-      <div>
+      <div className="flex items-center gap-2">
         <ExportPDFButton schedules={schedules} />
+        <Link to="/subscribe">
+          <Button variant="outline">Subscribe</Button>
+        </Link>
       </div>
     </div>
   );
