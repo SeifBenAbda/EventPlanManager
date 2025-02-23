@@ -70,7 +70,8 @@ export const SchedulePage: React.FC = () => {
     if (!user) {
       navigate("/login");
     } else {
-      user.role === "admin" ? (refetchAllSchedules(), refetchAllUsers()) : refetchUserSchedules();
+      const refetch = user.role === "admin" ? [refetchAllSchedules, refetchAllUsers] : [refetchUserSchedules];
+      refetch.forEach(fn => fn());
     }
   });
 

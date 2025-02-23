@@ -105,9 +105,9 @@ export const UserSchedulesDialog: React.FC<UserSchedulesDialogProps> = ({
                         <div className="text-center py-4">Loading schedules...</div>
                     ) : isError ? (
                         <div className="text-center py-4 text-red-500">Error loading schedules.</div>
-                    ) : data && data.length > 0 ? (
+                    ) : data && data.schedules.length > 0 ? (
                         <ul className="space-y-2">
-                            {data.map((schedule) => (
+                            {data.schedules.map((schedule) => (
                                 <li key={schedule._id} className="p-2 border rounded-md flex justify-between items-center">
                                     <div>
                                         <div className="font-semibold">{schedule.title}</div>

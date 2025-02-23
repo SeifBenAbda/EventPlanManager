@@ -12,6 +12,7 @@ interface GridHeaderProps {
   openPopover: boolean;
   setOpenPopover: (open: boolean) => void;
   handleDateChange: (date: Date | undefined) => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   schedules: any[]; // Adjust the type if you have a Schedule model
   viewType?: "daily" | "weekly" | "monthly" ; // New prop to control the picker type
   handleTodayClick: () => void;
