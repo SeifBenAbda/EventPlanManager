@@ -40,7 +40,6 @@ const App: React.FC = () => {
           <Route path="/tickets" element={isLoggedIn ? <TicketPage /> : <Navigate to="/login" />} />
           <Route path="/logs" element={isLoggedIn ? <LogPage /> : <Navigate to="/login" />} />
           <Route path="/profile" element={isLoggedIn ? <ProfilePage /> : <Navigate to="/login" />} />
-          <Route path="/tickets/:ticketId/messages" element={isLoggedIn ? <MessagePage /> : <Navigate to="/login" />} />
           <Route path="/subscribe" element={isLoggedIn ? <SubscribePage /> : <Navigate to="/login" />} />
           <Route path="*" element={<Navigate to={isLoggedIn ? "/schedule" : "/login"} />} />
         </Routes>
