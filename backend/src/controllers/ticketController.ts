@@ -239,6 +239,7 @@ export const updateTicket = async (req: Request, res: Response) => {
         await db.collection('tickets').updateOne({ _id: new ObjectId(ticketId) }, { $set: updatedTicket });
         
         generateLog(db, req.body.callerId, new ObjectId(ticketId), '/tickets/:ticketId', 'PUT', 200, 'Ticket updated');
+        io.emit('refresh ticket ' + ticket._id, 'Ticket updated');
         io.emit('refresh tickets', 'Ticket updated');
         res.status(200).json({ status: 200, ticket: updatedTicket});
     } catch (error) {

@@ -33,7 +33,12 @@ module.exports = {
   			oswald: [
   				'Fjalla One',
   				'sans-serif'
-  			]
+  			],
+			source_sans: [
+				'Source Sans 3',
+				'sans-serif'
+			]
+
   		},
   		keyframes: {
   			'accordion-down': {

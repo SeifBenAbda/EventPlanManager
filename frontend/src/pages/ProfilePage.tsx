@@ -3,7 +3,7 @@ import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { useUser } from "../context/userContext";
 import { useEffect, useState } from "react";
-import { CreatedUser, useCreateUser, useDeleteUser, useUpdateUser, useUsers } from '../hooks/useUsers'; // Import your custom hook
+import { CreatedUser, useCreateUser, useDeleteUser, useUpdateUser, useUpdateUserPassword, useUsers } from '../hooks/useUsers';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { EditUserDialog } from "../design/organisms/EditUserDialog";
 import { User } from "../models/user.model";
@@ -13,13 +13,71 @@ import { AddUserDialog } from "@/design/organisms/AddUserDialog";
 import { DeleteUserDialog } from "@/design/organisms/DeleteUserDialog";
 import useAuth from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-
+import { UserSchedulesDialog } from "@/design/organisms/UserSchedulesDialog";
+import { Input } from "@/components/ui/input";
+import { Eye, EyeOff } from "lucide-react";
 
 
 
 const GlobalInformations = () => {
     const { user } = useUser();
-    const informationStyle = "text-xl text-black font-oswald font-normal"
+    const updateUserPasswordMutation = useUpdateUserPassword();
+    const { toast } = useToast();
+
+    // State for password fields
+    const [newPassword, setNewPassword] = useState("");
+    const [repeatPassword, setRepeatPassword] = useState("");
+    const [error, setError] = useState("");
+
+    // State for password visibility
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+
+    // Handle password update
+    const handleUpdatePassword = async () => {
+        if (newPassword !== repeatPassword) {
+            setError("Passwords do not match.");
+            return;
+        }
+
+        if (!newPassword || !repeatPassword) {
+            setError("Please fill in both fields.");
+            return;
+        }
+
+        try {
+            // Call the mutation to update the password
+            await updateUserPasswordMutation.mutateAsync({
+                username: user?.username || "",
+                password: newPassword,
+                role: user?.role || "", 
+                userId: user?._id || "", 
+            });
+
+            // Clear fields and error on success
+            setNewPassword("");
+            setRepeatPassword("");
+            setError("");
+
+            // Show success toast
+            toast({
+                variant: "success",
+                title: "Password Updated",
+                description: "Your password has been updated successfully.",
+            });
+        } catch (error) {
+            // Show error toast
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "There was an error updating your password.",
+            });
+            console.error("Error updating password:", error);
+        }
+    };
+
+    const informationStyle = "text-xl text-black font-oswald font-normal";
+
     return (
         <div className="flex flex-col w-full p-2">
             <h1 className="text-2xl font-oswald text-highBlue">My Informations</h1>
@@ -36,10 +94,65 @@ const GlobalInformations = () => {
                         <p className={informationStyle}>{user?.created_at.toDateString()}</p>
                     </div>
                 </div>
+
+                {/* Update Password Section */}
+                <div className="mt-8">
+                    <h2 className="text-xl font-oswald text-highBlue mb-4">Update Password</h2>
+                    <div className="flex flex-col space-y-4">
+                        {/* Password Fields Row */}
+                        <div className="flex flex-row space-x-4">
+                            <div className="relative w-full">
+                                <Input
+                                    type={showNewPassword ? "text" : "password"}
+                                    placeholder="New Password"
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-oswald font-normal pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowNewPassword(!showNewPassword)}
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+                                >
+                                    {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
+                            <div className="relative w-full">
+                                <Input
+                                    type={showRepeatPassword ? "text" : "password"}
+                                    placeholder="Repeat New Password"
+                                    value={repeatPassword}
+                                    onChange={(e) => setRepeatPassword(e.target.value)}
+                                    className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-oswald font-normal pr-10"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+                                >
+                                    {showRepeatPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Button and Error Message */}
+                        <div className="flex flex-col space-y-2">
+                            <Button
+                                onClick={handleUpdatePassword}
+                                disabled={updateUserPasswordMutation.isPending}
+                                className="w-fit bg-customblue hover:bg-customblue text-whiteSecond font-oswald font-normal p-2 rounded-md"
+                            >
+                                {updateUserPasswordMutation.isPending ? "Updating..." : "Update Password"}
+                            </Button>
+                            {error && <p className="text-red-500 text-sm">{error}</p>}
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );
 }
+
 
 
 
@@ -53,9 +166,13 @@ function ManageUsers() {
     const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false);
     const [userToEdit, setUserToEdit] = useState<User | null>(null);
     const [userToDelete, setUserToDelete] = useState<User | null>(null);
+    const [userToViewSchedules, setUserToViewSchedules] = useState<User | null>(null);
     const deleteUserMutation = useDeleteUser();
     const { handleLogout } = useAuth();
     const navigate = useNavigate();
+
+    const [searchQuery, setSearchQuery] = useState("");
+
     if (isLoading) {
         return <div className="text-center py-4">Loading users...</div>;
     }
@@ -68,17 +185,24 @@ function ManageUsers() {
         return <div className="text-center py-4">No users found.</div>;
     }
 
-    // Handle edit action
+    const filteredUsers = data.users.filter((user) =>
+        user.username.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
     const handleEdit = (user: User) => {
-        setUserToEdit(user); // Set the user to edit
+        setUserToEdit(user);
     };
 
     const handleDelete = (user: User) => {
-        setUserToDelete(user); // Set the user to delete and open the dialog
+        setUserToDelete(user);
     };
 
     const handleAddUser = () => {
         setIsAddUserDialogOpen(true);
+    };
+
+    const handleViewSchedules = (user: User) => {
+        setUserToViewSchedules(user);
     };
 
     const handleUpdateUser = async (updatedUser: User) => {
@@ -86,17 +210,16 @@ function ManageUsers() {
             await updateUserMutation.mutateAsync(updatedUser);
             setUserToEdit(null);
 
-            // Check if the updated user is the current user
             if (updatedUser._id === currentUser?._id) {
                 toast({
                     variant: "default",
                     title: "Changes Applied",
                     description: "You must log in again after applying changes.",
-                    duration: 3000, // Dismiss toast after 3 seconds
+                    duration: 3000,
                 });
                 setTimeout(() => {
                     handleLogout(navigate);
-                }, 3000);               
+                }, 3000);
             } else {
                 toast({
                     variant: "success",
@@ -105,6 +228,7 @@ function ManageUsers() {
                 });
             }
         } catch (error) {
+            console.error("Error updating user:", error);
             toast({
                 variant: "destructive",
                 title: "Update failed",
@@ -116,13 +240,14 @@ function ManageUsers() {
     const handleAddUserSubmit = async (newUser: CreatedUser) => {
         try {
             await addUserMutation.mutateAsync(newUser);
-            setIsAddUserDialogOpen(false); // Close the dialog after successful addition
+            setIsAddUserDialogOpen(false);
             toast({
                 variant: "success",
                 title: "User added",
                 description: "The user has been added successfully.",
             });
         } catch (error) {
+            console.error("Error adding user:", error);
             toast({
                 variant: "destructive",
                 title: "Error",
@@ -133,14 +258,15 @@ function ManageUsers() {
 
     const handleDeleteUser = async (user: User) => {
         try {
-            await deleteUserMutation.mutateAsync(user._id); // Pass the user ID to the mutation
-            setUserToDelete(null); // Close the dialog after successful deletion
+            await deleteUserMutation.mutateAsync(user._id);
+            setUserToDelete(null);
             toast({
                 variant: "success",
                 title: "User deleted",
                 description: "The user has been deleted successfully.",
             });
         } catch (error) {
+            console.error("Error deleting user:", error);
             toast({
                 variant: "destructive",
                 title: "Error",
@@ -158,7 +284,6 @@ function ManageUsers() {
     return (
         <div className="flex flex-col w-full p-2">
             <Toaster />
-            {/* Header with "Manage Users" and "Add New User" button */}
             <div className="flex justify-between items-center mb-4">
                 <h1 className="text-2xl font-oswald">Manage Users</h1>
                 <Button
@@ -167,6 +292,17 @@ function ManageUsers() {
                 >
                     Add New User
                 </Button>
+            </div>
+
+            {/* Search Field */}
+            <div className="mb-4">
+                <Input
+                    type="text"
+                    placeholder="Search user..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-52 p-2 border border-normalGrey bg-normalGrey text-base font-oswald font-normal rounded-md"
+                />
             </div>
 
             {/* Users Table */}
@@ -178,10 +314,11 @@ function ManageUsers() {
                             <th className={tableHeaderStyle}>Role</th>
                             <th className={tableHeaderStyle}>Edit</th>
                             <th className={tableHeaderStyle}>Delete</th>
+                            <th className={tableHeaderStyle}>Schedules</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {data.users.map((user) => (
+                        {filteredUsers.map((user) => (
                             <tr key={user._id} className="hover:bg-lightBlue cursor-pointer">
                                 <td className={tableContentStyle}>{user.username}</td>
                                 <td className={tableContentStyle}>{user.role}</td>
@@ -203,12 +340,21 @@ function ManageUsers() {
                                         </Button>
                                     ) : (
                                         <Button
-                                            onClick={() => handleDelete(user)} // Pass the user to handleDelete
+                                            onClick={() => handleDelete(user)}
                                             className={deleteUserBtnStyle}
                                         >
                                             Delete
                                         </Button>
                                     )}
+                                </td>
+                                <td className={tableContentStyle}>
+                                    <Button
+                                        onClick={() => handleViewSchedules(user)}
+                                        className="font-oswald text-base hover:bg-whiteSecond 
+                                        text-black hover:text-black bg-whiteSecond border border-black pl-2 pr-2"
+                                    >
+                                        View Schedules
+                                    </Button>
                                 </td>
                             </tr>
                         ))}
@@ -227,7 +373,7 @@ function ManageUsers() {
                         }
                     }}
                     onUpdateUser={handleUpdateUser}
-                    isCurrentUser={userToEdit._id === currentUser?._id} // Pass this prop
+                    isCurrentUser={userToEdit._id === currentUser?._id}
                 />
             )}
 
@@ -251,6 +397,19 @@ function ManageUsers() {
                     onDeleteUser={handleDeleteUser}
                 />
             )}
+
+            {/* User Schedules Dialog */}
+            {userToViewSchedules && (
+                <UserSchedulesDialog
+                    user={userToViewSchedules}
+                    open={!!userToViewSchedules}
+                    onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setUserToViewSchedules(null); // Close the dialog
+                        }
+                    }}
+                />
+            )}
         </div>
     );
 }
@@ -262,13 +421,11 @@ export function ProfilePage() {
     const { user } = useUser();
     const queryClient = new QueryClient();
 
-    // Define steps based on user group
     const adminSteps = ["My Informations", "Manage Users"];
     const userSteps = ["My Informations"];
 
     const isAdmin = user?.role == "admin";
 
-    // Use appropriate steps array based on user group
     const steps = isAdmin ? adminSteps : userSteps;
 
     const renderStepContent = () => {
@@ -282,7 +439,6 @@ export function ProfilePage() {
         }
     };
 
-    // Ensure activeStep stays within bounds when switching user types
     useEffect(() => {
         if (!isAdmin && activeStep >= userSteps.length) {
             setActiveStep(0);

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { User } from '@/models/user.model';
-import { createUser, deleteUser, fetchAllUsers, updateUser } from '../services/apiService';
+import { createUser, deleteUser, fetchAllUsers, updateUser, updateUserPassword } from '../services/apiService';
 
 interface ApiResponse {
     users: User[];
@@ -9,10 +9,10 @@ interface ApiResponse {
 
 export const useUsers = () => {
   return useQuery<ApiResponse>({
-    queryKey: ['users'], // Include all dependencies in the key
+    queryKey: ['users'],
     queryFn: () => fetchAllUsers(),
-    staleTime: 0, // Data is always considered stale
-    refetchOnWindowFocus: false, // Optional: Disable refetching on window focus if not needed
+    staleTime: 0,
+    refetchOnWindowFocus: false,
   });
 };
 
@@ -28,7 +28,6 @@ export const useUpdateUser = () => {
     return useMutation<updateUserResponse, Error, User>({
         mutationFn: (updatedUser: User) => updateUser(updatedUser),
         onSuccess: () => {
-            // Invalidate and refetch the users list
             queryClient.invalidateQueries({ queryKey: ['users'] });
         },
     });
@@ -36,12 +35,23 @@ export const useUpdateUser = () => {
 
 
 
+export const useUpdateUserPassword = () => {
+    const queryClient = useQueryClient();
+    return useMutation<updateUserResponse, Error, CreatedUser>({
+        mutationFn: (updatedUser: CreatedUser) => updateUserPassword(updatedUser, updatedUser.userId!),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['users'] });
+        },
+    });
+}
+
+
 export interface CreatedUser {
     username: string;
     password: string;
     role: string;
+    userId?: string | undefined;
 }
-
 
 
 export const useCreateUser = () => {
@@ -52,7 +62,6 @@ export const useCreateUser = () => {
             return response.user;
         },
         onSuccess: () => {
-            // Invalidate and refetch the users list
             queryClient.invalidateQueries({ queryKey: ['users'] });
         },
     });
@@ -64,14 +73,12 @@ export const useDeleteUser = () => {
 
     return useMutation<void, Error, string>({
         mutationFn: async (userId: string) => {
-            await deleteUser(userId); // Call the API to delete the user
+            await deleteUser(userId);
         },
         onSuccess: () => {
-            // Invalidate and refetch the users list
             queryClient.invalidateQueries({ queryKey: ['users'] });
         },
         onError: (error) => {
-            // Handle errors (e.g., show a toast notification)
             console.error("Error deleting user:", error);
         },
     });
