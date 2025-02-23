@@ -2,6 +2,14 @@ import { User } from "../models/user.model";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+export const saveTokenLocalStorage = (token: string) => {
+  localStorage.setItem('token', token);
+};
+
+export const deleteTokenLocalStorage = () => {
+  localStorage.removeItem('token');
+};
+
 if (!API_URL) {
   throw new Error('API_URL is not defined in the environment variables');
 }
@@ -27,13 +35,14 @@ export const loginUser = async (username: string, password: string) => {
     credentials: 'include', // Add this line
     body: JSON.stringify({ username, password }),
   });
+  
 
   if (!response.ok) {
     return null;
   }
 
   const user = await response.json();
-  
+  saveTokenLocalStorage(user["token"]);
   return user["_id"];
 };
 
