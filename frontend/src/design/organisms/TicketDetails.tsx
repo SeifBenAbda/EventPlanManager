@@ -95,18 +95,18 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
           {/* Center Column: Title and Description */}
           <div className="flex flex-col space-y-2 text-center"></div>
                     <div className="flex flex-col space-y-2 text-center">
-                        <h2 className="text-xl font-oswald">{ticket.title}</h2>
-                        <p className="text-gray-700 text-sm font-oswald">{ticket.description}</p>
+                        <h2 className="text-xl font-source_sans">{ticket.title}</h2>
+                        <p className="text-gray-700 text-sm font-source_sans">{ticket.description}</p>
                     </div>
 
                     {/* Right Column: Creator, Assignee, and Close Button */}
                     <div className="flex flex-col space-y-2">
-                        <p className="text-sm text-gray-600 font-oswald">Created by: {ticketCreator?.username || "Loading..."}</p>
-                        <p className="text-sm text-gray-600 font-oswald">
+                        <p className="text-sm text-gray-600 font-source_sans">Created by: {ticketCreator?.username || "Loading..."}</p>
+                        <p className="text-sm text-gray-600 font-source_sans">
                             Assigned to: {assignee?.username || "Unassigned"}
                         </p>
                         {user.user?.role === "admin" && ticket.status === "open" && (
-                            <Button onClick={handleCloseTicket} className="bg-red-500 hover:bg-red-600 text-white font-oswald">
+                            <Button onClick={handleCloseTicket} className="bg-red-500 hover:bg-red-600 text-white font-source_sans">
                                 Close Ticket
                             </Button>
                         )}
