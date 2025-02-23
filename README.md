@@ -2,9 +2,6 @@
 
 **Zeitplan Manager** is a scheduling platform designed to help organizers efficiently manage and showcase schedules for users and teams. It empowers administrators to seamlessly create, modify, and display events such as competitions, meetings, and other time-sensitive activities. In addition, the platform includes a robust ticketing system, allowing users to easily communicate with organizers for support and assistance.
 
-![Login Page](assets/Login-Page.png)
-![Schedule Page](assets/Schedule-Page.png)
-
 ## Table of Contents
 1. [Features](#features)
 2. [Tech Stack](#tech-stack)
@@ -12,20 +9,20 @@
 4. [API Documentaion](#api-documentation)
 5. [Testing](#testing)
 6. [Linting](#linting)
-7. [Contributors](#contributors)
+8. [Contributors](#contributors)
 
 ## Features
 - **JWT Authentication**:  Secure user authentication using JSON Web Tokens, ensuring only verified users can access protected resources.
 - **User Management**:  Admins can create, update, delete, and manage user accounts and roles, maintaining a secure and organized platform.
-![Profile Page](assets/Profile-Page.png)
+
 - **Schedule Management**: Admins can fully manage events (create, edit, delete), while users have read-only access to view schedules.
-![Schedule Page](assets/Schedule-Page-Weekly.png)
+
 - **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
-![Ticket Message Page]()
+
 - **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
-![Log Page](assets/Log-Page.png)
+
 - **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
-![PDF File](assets/PDF-File.png)
+
 
 ## Tech Stack
 - **Backend:** Express (Node.js)
@@ -72,36 +69,26 @@ Ensure that the relevant ports are free on your system.
     ```bash
     git clone https://code.fbi.h-da.de/stthdinhh/fwe-project-zeitplan-manager.git
     ```
+2. Copy **.env.example** to **.env** in backend directory and configure your environment settings for.
 
-2. Navigate to the backend directory and install the necessary packages:
+3. Build and run both backend and frontend:
     ```bash
-    cd backend
-    npm install
-    ```
-3. Copy **.env.example** to **.env** and configure your environment settings.
-
-4. Build and run the backend:
-    ```bash
-    npm run build
     npm run start
-    ```
-
-5. Navigate to the frontend directory and install the necessary packages:
-    ```bash
-    cd ../frontend
-    npm install -g pnpm   
-    pnpm install --frozen-lockfile
-    ```
-
-6. Run frontend:
-    ```bash
-    npm run dev
     ```
 
 The backend will be available at [http://localhost:4000](http://localhost:4000).  
 The frontend will be available at [http://localhost:5173](http://localhost:5173).
 
 Ensure that the relevant ports are free on your system.
+
+### Stop running the app
+To stop the app when running with Docker:
+    ```bash
+    docker-compose down
+    ```
+
+To stop the app when running it locally (both backend and frontend):
+Press `Ctrl + C` to stop the backend and frontenf server if it's running.
 
 ## API Documentation
 
@@ -201,16 +188,8 @@ npm run test
 ## Linting
 We use ESLint for maintaining code quality.
 
-To run linting for the backend, use:
+To run linting for both backend and frontend, use:
 ```bash
-cd backend
-npm install
-npm run lint
-```
-To run linting for the frontend, use:
-```bash
-cd ../frontend
-pnpm install --frozen-lockfile
 npm run lint
 ```
 ## Contributors
