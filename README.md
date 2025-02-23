@@ -3,7 +3,7 @@
 **Zeitplan Manager** is a scheduling platform designed to help organizers efficiently manage and showcase schedules for users and teams. It empowers administrators to seamlessly create, modify, and display events such as competitions, meetings, and other time-sensitive activities. In addition, the platform includes a robust ticketing system, allowing users to easily communicate with organizers for support and assistance.
 
 ![Login Page](assets/Login-Page.png)
-![Schedule Page](assets/Schedule-page.png)
+![Schedule Page](assets/Schedule-Page.png)
 
 ## Table of Contents
 1. [Features](#features)
