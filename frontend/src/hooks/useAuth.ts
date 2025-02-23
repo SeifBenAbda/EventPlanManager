@@ -4,6 +4,7 @@ import { loginUser, fetchUserById, saveUserId, removeUserId } from '../services/
 import { useUser } from '../context/userContext';
 import { User } from './../models/user.model';
 import { logoutUser } from '../services/authService';
+import { deleteTokenLocalStorage } from '../services/authService';
 
 const useAuth = () => {
   const { user, setUser } = useUser();
@@ -18,11 +19,13 @@ const useAuth = () => {
         } else {
           removeUserId();
           setUser(null);
+          deleteTokenLocalStorage();
         }
       } catch (err) {
         console.error(err);
         removeUserId();
         setUser(null);
+        deleteTokenLocalStorage();
       }
     
   };
@@ -52,6 +55,7 @@ const useAuth = () => {
     setUser(null);
     logoutUser();
     navigate('/login');
+    deleteTokenLocalStorage();
   };
 
   return { user, handleLogin, handleLogout, checkAuth, error };
