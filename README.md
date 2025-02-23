@@ -17,13 +17,13 @@
 ## Features
 - **JWT Authentication**:  Secure user authentication using JSON Web Tokens, ensuring only verified users can access protected resources.
 - **User Management**:  Admins can create, update, delete, and manage user accounts and roles, maintaining a secure and organized platform.
-![Profile-Page](assets/Profile-Page.png)
+![Profile Page](assets/Profile-Page.png)
 - **Schedule Management**: Admins can fully manage events (create, edit, delete), while users have read-only access to view schedules.
 ![Schedule Page](assets/Schedule-Page-Weekly.png)
 - **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
-![Ticket-Message-Page]()
+![Ticket Message Page]()
 - **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
-![Log-Page](assets/Log-Page.png)
+![Log Page](assets/Log-Page.png)
 - **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
 ![PDF File](assets/PDF-File.png)
 
