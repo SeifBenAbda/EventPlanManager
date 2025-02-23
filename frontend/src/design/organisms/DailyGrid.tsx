@@ -1,15 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { format, addDays, isSameDay } from "date-fns";
-import { Calendar1, ChevronLeft, ChevronRight, MoreVertical } from "lucide-react";
-import Button from "../atoms/Button";
+import { format, isSameDay } from "date-fns";
 import DayEventCard from "../molecules/DayEventCard";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import EventDetailsDialog from "../molecules/EventDetailsDialog";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
-import ExportPDFButton from "../atoms/ExportPDFButton";
+import GridHeader from "../molecules/GridHeader";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i); // [0, 1, 2, ..., 23]
 
@@ -27,6 +23,7 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedEvent, setSelectedEvent] = useState<Schedule | null>(null);
   const [openPopover, setOpenPopover] = useState<boolean>(false);
+  const hourHeight = 60; // Adjust based on row height
 
   const filteredSchedules = schedules.filter(
     (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
@@ -39,64 +36,37 @@ const DailyGrid: React.FC<DailyGridProps> = ({ schedules, onUpdateEvent, allUser
     }
   };
 
+  const handleTodayClick = () => {
+    const now = new Date();
+    // Set the selected date to today
+    setSelectedDate(now);
+    
+    // Scroll the container to the current hour
+    if (containerRef.current) {
+      containerRef.current.scrollTop = now.getHours() * hourHeight;
+    }
+  };
+
   useEffect(() => {
     // Auto-scroll to current hour
     if (containerRef.current) {
       const now = new Date();
-      const hourHeight = 60; // Adjust based on row height
       containerRef.current.scrollTop = now.getHours() * hourHeight;
     }
   }, []);
 
   return (
-    <div className="flex flex-col h-screen w-full bg-gray-100 border rounded-lg">
-      {/* HEADER */}
-      <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm">
-        <div className="flex items-center gap-4">
-        <Button
-          variant="ghost"
-          onClick={() => setSelectedDate(new Date())}
-        >
-          <Calendar1 /> Today
-        </Button>
-          <Button variant='ghost' onClick={() => setSelectedDate(addDays(selectedDate, -1))}>
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
-          <Button variant='ghost' onClick={() => setSelectedDate(addDays(selectedDate, 1))}>
-            <ChevronRight className="h-5 w-5" />
-          </Button>
-          <Popover open={openPopover} onOpenChange={setOpenPopover}>
-            <PopoverTrigger asChild>
-              <Button
-                variant={"ghost"}
-                className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
-              >
-                {format(selectedDate, "d MMMM yyyy, EEEE")}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0">
-            <Calendar
-                mode="single"
-                selected={selectedDate}
-                onSelect={handleDateChange}
-                className="rounded-md border shadow-md"
-              />
-            </PopoverContent>
-          </Popover>
-        </div>
-        <div>
-        <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg">
-                <MoreVertical className="h-5 w-5 bg-transparent" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-2 mr-10">
-              <ExportPDFButton schedules={schedules} />
-            </PopoverContent>
-          </Popover>
-        </div>
-      </div>
+    <div className="flex flex-col h-[83vh] w-full bg-gray-100 border rounded-lg select-none">
+      <GridHeader
+          startDate={selectedDate}
+          setStartDate={setSelectedDate}
+          openPopover={openPopover}
+          setOpenPopover={setOpenPopover}
+          handleDateChange={handleDateChange}
+          schedules={schedules}
+          handleTodayClick={handleTodayClick}
+          viewType="daily"
+        />
 
       {/* SCROLLABLE GRID */} 
       <div ref={containerRef} className="flex-1 overflow-y-auto relative">

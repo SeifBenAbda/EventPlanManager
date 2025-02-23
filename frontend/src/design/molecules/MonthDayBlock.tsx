@@ -26,6 +26,9 @@ const MonthDayBlock: React.FC<MonthDayBlockProps> = ({
 }) => {
   const [selectedEvent, setSelectedEvent] = useState<Schedule | null>(null);
 
+  const today = format(new Date(), "yyyy-MM-dd");
+  const isToday = format(date, "yyyy-MM-dd") === today;
+
   const filteredSchedules = schedules.filter(
     (schedule) => format(schedule.start_time, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
   );
@@ -33,7 +36,7 @@ const MonthDayBlock: React.FC<MonthDayBlockProps> = ({
   return (
     <div className="relative flex flex-col items-center justify-between p-2 w-full">
       {/* Date in the top left corner */}
-      <div className="absolute top-0 left-0 p-1 text-center font-bold bg-white rounded-br-lg ">
+      <div className={`absolute top-0 left-0 p-1 text-center font-source_sans font-bold bg-white rounded-br-lg ${isToday ? "text-blue-700" : "text-gray-600"}`}>
         {format(date, "d")}
       </div>
 

@@ -25,6 +25,7 @@ import { Schedule } from "@/models/schedule.model";
 import { User } from "@/models/user.model";
 import {format} from "date-fns";
 import { useToast } from "@/hooks/use-toast"
+import { Toaster }  from "@/components/ui/toaster";
 
 
 interface AddEventDialogProps {
@@ -85,21 +86,21 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
   const validateForm = () => {
     const newErrors = {
       title: newEvent.title.trim() ? "" : "Title is required.",
-      description: newEvent.description.trim()
-        ? ""
-        : "Description is required.",
+      description: newEvent.description.trim() ? "" : "Description is required.",
       location: newEvent.location.trim() ? "" : "Location is required.",
-      participants:
-        newEvent.participants.length > 0
-          ? ""
-          : "At least one participant is required.",
+      participants: newEvent.participants.length > 0 ? "" : "At least one participant is required.",
       start_time: newEvent.start_time ? "" : "Start time is required.",
       end_time: newEvent.end_time ? "" : "End time is required.",
     };
-
+    
+      // Ensure end time is not before start time
+    if (newEvent.start_time && newEvent.end_time && newEvent.end_time < newEvent.start_time) {
+      newErrors.end_time = "End time cannot be earlier than start time.";
+    }
     setErrors(newErrors);
     return !Object.values(newErrors).some((error) => error !== "");
   };
+  
 
   const handleSubmit = () => {
     if (!validateForm()) {
@@ -138,20 +139,22 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
   };
 
   return (
+    <div>
+      <Toaster />
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center gap-2 z-40 font-oswald">
+        <Button className="flex items-center gap-2 z-40 font-source_sans">
           <Plus /> Add Event
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="font-oswald">Add New Event</DialogTitle>
+          <DialogTitle className="font-source_sans">Add New Event</DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           {/* Title */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="title" className="font-oswald">Event Title</Label>
+            <Label htmlFor="title" className="font-source_sans">Event Title</Label>
             <Input
               id="title"
               type="text"
@@ -167,31 +170,37 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Start Time */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="start_time" className="font-oswald">Start Time</Label>
+            <Label htmlFor="start_time" className="font-source_sans">Start Time</Label>
             <Input
               id="start_time"
               type="datetime-local"
               name="start_time"
-              value={format(newEvent.start_time, "yyyy-MM-dd'T'HH:mm")}
+              value={newEvent.start_time ? format(new Date(newEvent.start_time), "yyyy-MM-dd'T'HH:mm") : ""}
               onChange={handleInputChange}
             />
+            {errors.start_time && (
+              <p className="text-red-500 text-sm">{errors.start_time}</p>
+            )}
           </div>
 
           {/* End Time */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="end_time" className="font-oswald">End Time</Label>
+            <Label htmlFor="end_time" className="font-source_sans">End Time</Label>
             <Input
               id="end_time"
               type="datetime-local"
               name="end_time"
-              value={format(newEvent.end_time, "yyyy-MM-dd'T'HH:mm")}
+              value={newEvent.end_time ? format(new Date(newEvent.end_time), "yyyy-MM-dd'T'HH:mm") : ""}
               onChange={handleInputChange}
             />
+              {errors.end_time && (
+                <p className="text-red-500 text-sm">{errors.end_time}</p>
+              )}
           </div>
 
           {/* Description */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="description" className="font-oswald">Event Description</Label>
+            <Label htmlFor="description" className="font-source_sans">Event Description</Label>
             <Textarea
               id="description"
               name="description"
@@ -206,7 +215,7 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Location */}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="location" className="font-oswald">Location</Label>
+            <Label htmlFor="location" className="font-source_sans">Location</Label>
             <Input
               id="location"
               type="text"
@@ -222,22 +231,22 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
 
           {/* Select Dropdown for Participants */}
           <div className="flex flex-col gap-2">
-            <Label className="font-oswald">Participants</Label>
+            <Label className="font-source_sans">Participants</Label>
             <Select onValueChange={handleAddParticipant}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Add Participant" />
               </SelectTrigger>
-              <SelectContent className="font-oswald">
+              <SelectContent className="font-source_sans">
                 <SelectGroup>
-                  <SelectLabel className="font-oswald">Team Members</SelectLabel>
+                  <SelectLabel className="font-source_sans">Team Members</SelectLabel>
                   {allUsers.length > 0 ? (
                     allUsers.map((user) => (
-                      <SelectItem className="font-oswald" key={user._id} value={user._id}>
+                      <SelectItem className="font-source_sans" key={user._id} value={user._id}>
                         {user.username}
                       </SelectItem>
                     ))
                   ) : (
-                    <SelectItem disabled value="empty" className="font-oswald">
+                    <SelectItem disabled value="empty" className="font-source_sans">
                       No participants available
                     </SelectItem>
                   )}
@@ -245,11 +254,11 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
               </SelectContent>
             </Select>
             {errors.participants && (
-              <p className="text-red-500 text-sm font-oswald">{errors.participants}</p>
+              <p className="text-red-500 text-sm font-source_sans">{errors.participants}</p>
             )}
 
             {/* Display Selected Participants */}
-            <div className="flex flex-wrap gap-2 mt-2 font-oswald">
+            <div className="flex flex-wrap gap-2 mt-2 font-source_sans">
               {newEvent.participants.map((participantId) => {
                 const participant = allUsers.find(
                   (user) => user._id === participantId
@@ -257,13 +266,13 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
                 return (
                   <div
                     key={participantId}
-                    className="flex items-center gap-1 px-2 py-1 bg-gray-200 rounded font-oswald"
+                    className="flex items-center gap-1 px-2 py-1 bg-gray-200 rounded font-source_sans"
                   >
                     {participant?.username || "Unknown"}
                     <button
                       type="button"
                       onClick={() => handleRemoveParticipant(participantId)}
-                      className="text-red-500 hover:text-red-700 font-oswald"
+                      className="text-red-500 hover:text-red-700 font-source_sans"
                     >
                       &times;
                     </button>
@@ -274,10 +283,11 @@ const AddEventDialog: React.FC<AddEventDialogProps> = ({
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={handleSubmit} className="font-oswald">Add Event</Button>
+          <Button onClick={handleSubmit} className="font-source_sans">Add Event</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
+    </div>
   );
 };
 

@@ -1,8 +1,10 @@
 import { Message } from "@/models/message.model";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const getAllMessagesByTicketId = async (ticketId: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/messages/ticket/${ticketId}`, {
+        const response = await fetch(`${API_URL}/messages/ticket/${ticketId}`, {
             credentials: "include",
         });
         if (!response.ok) {
@@ -32,7 +34,7 @@ export const getAllMessagesByTicketId = async (ticketId: string) => {
 
 export const createMessage = async (ticketId: string, message: string) => {
     try {
-        const response = await fetch(`http://localhost:4000/messages/ticket/${ticketId}`, {
+        const response = await fetch(`${API_URL}/messages/ticket/${ticketId}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
