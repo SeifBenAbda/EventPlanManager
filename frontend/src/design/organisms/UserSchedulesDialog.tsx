@@ -69,7 +69,7 @@ export const UserSchedulesDialog: React.FC<UserSchedulesDialogProps> = ({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
-                    <DialogTitle className="font-oswald font-normal text-xl">Schedules for {user.username}</DialogTitle>
+                    <DialogTitle className="font-source_sans font-normal text-xl">Schedules for {user.username}</DialogTitle>
                     <DialogDescription>
                         View all schedules assigned to this user.
                     </DialogDescription>

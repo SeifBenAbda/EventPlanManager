@@ -16,7 +16,7 @@ interface ScheduleHeaderProps {
 const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({ onAddEvent, allUsers, user, view, onViewChange }) => {
   return (
     <div className="flex items-center justify-between mb-4">
-      <Heading level="h1" className="text-xl font-oswald font-normal">Schedules</Heading>
+      <Heading level="h1" className="text-xl font-source_sans font-bold">Schedules</Heading>
 
       <div className="flex items-center gap-4">
         {/* View Selection Dropdown */}

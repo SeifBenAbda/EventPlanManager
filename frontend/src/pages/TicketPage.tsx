@@ -79,12 +79,12 @@ const TicketPage = () => {
         <div>
             <Header />
             <div className="flex justify-between items-center mx-6 my-6">
-                <Heading level="h1" className="text-xl font-oswald">Tickets</Heading>
+                <Heading level="h1" className="text-xl font-source_sans">Tickets</Heading>
             </div>
             <div className="mx-6 my-6">
                 <div className="flex justify-between items-center">
                     <div className="flex flex-col space-y-2">
-                        <div className="text-sm font-oswald text-black font-normal">
+                        <div className="text-sm font-source_sans text-black font-normal">
                             Status
                         </div>
                         <TicketStatusSelect

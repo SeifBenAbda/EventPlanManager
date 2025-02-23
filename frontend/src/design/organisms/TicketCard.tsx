@@ -40,14 +40,14 @@ export const TicketCard = ({ ticket, onAssign, onTicketClick, isSelected }: Tick
 
     const getStatusDecoration = (status: string) => {
         if (status === "open") {
-            return "bg-green-500 border-green-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
+            return "bg-green-500 border-green-500 rounded-md p-1 text-whiteSecond w-24 text-center font-source_sans font-normal";
         } else {
-            return "bg-red-500 border-red-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
+            return "bg-red-500 border-red-500 rounded-md p-1 text-whiteSecond w-24 text-center font-source_sans font-normal";
         }
     };
 
-    const assignStyle = "bg-whiteSecond text-customblue hover:bg-customblue hover:text-whiteSecond border border-whiteSecond rounded-md font-oswald text-sm p-1 pl-2 pr-2";
-    const assignMySelfStyle = "bg-yellow-300 text-customblue hover:bg-yellow-300 hover:text-customblue border border-yellow-300 rounded-md font-oswald text-sm p-1 pl-2 pr-2";
+    const assignStyle = "bg-whiteSecond text-customblue hover:bg-customblue hover:text-whiteSecond border border-whiteSecond rounded-md font-source_sans text-sm p-1 pl-2 pr-2";
+    const assignMySelfStyle = "bg-yellow-300 text-customblue hover:bg-yellow-300 hover:text-customblue border border-yellow-300 rounded-md font-source_sans text-sm p-1 pl-2 pr-2";
 
     const selectedCardStyle = "bg-gray-500 border border-gray-500 text-whiteSecond";
 
@@ -79,7 +79,7 @@ export const TicketCard = ({ ticket, onAssign, onTicketClick, isSelected }: Tick
         >
             <CardHeader className="p-3">
                 <div className="flex flex-row justify-between w-full">
-                    <div className="text-md text-whiteSecond font-oswald font-normal">
+                    <div className="text-md text-whiteSecond font-source_sans font-semibold">
                         {ticket.title}
                     </div>
                     <div className={`${getStatusDecoration(ticket.status)} text-sm font-semibold`}>

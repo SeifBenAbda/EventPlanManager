@@ -96,7 +96,7 @@ export const AddUserDialog: React.FC<AddUserDialogProps> = ({
         <Dialog open={open} onOpenChange={handleClose}>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle className="font-oswald">Add New User</DialogTitle>
+                    <DialogTitle className="font-source_sans">Add New User</DialogTitle>
                     <DialogDescription>
                         Enter the new user's information below. Click create when you're done.
                     </DialogDescription>
@@ -104,14 +104,14 @@ export const AddUserDialog: React.FC<AddUserDialogProps> = ({
                 <div className="grid gap-4 py-4">
                     {/* Username Field */}
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="username" className="text-right font-oswald">
+                        <Label htmlFor="username" className="text-right font-source_sans">
                             Username
                         </Label>
                         <Input
                             id="username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="col-span-3 bg-normalGrey text-black font-oswald"
+                            className="col-span-3 bg-normalGrey text-black font-source_sans"
                             placeholder="Enter username"
                             autoFocus
                         />
@@ -119,7 +119,7 @@ export const AddUserDialog: React.FC<AddUserDialogProps> = ({
 
                     {/* Password Field */}
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="password" className="text-right font-oswald">
+                        <Label htmlFor="password" className="text-right font-source_sans">
                             Password
                         </Label>
                         <Input
@@ -127,14 +127,14 @@ export const AddUserDialog: React.FC<AddUserDialogProps> = ({
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="col-span-3 bg-normalGrey text-black font-oswald"
+                            className="col-span-3 bg-normalGrey text-black font-source_sans"
                             placeholder="Enter password"
                         />
                     </div>
 
                     {/* Repeat Password Field */}
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="repeatPassword" className="text-right font-oswald">
+                        <Label htmlFor="repeatPassword" className="text-right font-source_sans">
                             Repeat Password
                         </Label>
                         <Input
@@ -142,14 +142,14 @@ export const AddUserDialog: React.FC<AddUserDialogProps> = ({
                             type="password"
                             value={repeatPassword}
                             onChange={(e) => setRepeatPassword(e.target.value)}
-                            className="col-span-3 bg-normalGrey text-black font-oswald"
+                            className="col-span-3 bg-normalGrey text-black font-source_sans"
                             placeholder="Repeat password"
                         />
                     </div>
 
                     {/* Role Field */}
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="role" className="text-right col-span-1 font-oswald">
+                        <Label htmlFor="role" className="text-right col-span-1 font-source_sans">
                             Role
                         </Label>
                         <div className="col-span-3">
@@ -168,14 +168,14 @@ export const AddUserDialog: React.FC<AddUserDialogProps> = ({
                         type="button"
                         variant="outline"
                         onClick={handleClose}
-                        className="font-oswald"
+                        className="font-source_sans"
                     >
                         Cancel
                     </Button>
                     <Button
                         type="submit"
                         onClick={handleSubmit}
-                        className="font-oswald"
+                        className="font-source_sans"
                     >
                         Create User
                     </Button>

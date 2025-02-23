@@ -47,7 +47,7 @@ export const EditUserDialog: React.FC<EditUserDialogProps> = ({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle className="font-oswald">Edit User</DialogTitle>
+                    <DialogTitle className="font-source_sans">Edit User</DialogTitle>
                     <DialogDescription>
                         Update the user's information below. Click save when you're done.
                     </DialogDescription>
@@ -62,21 +62,21 @@ export const EditUserDialog: React.FC<EditUserDialogProps> = ({
 
                     {/* Username Field */}
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="username" className="text-right font-oswald">
+                        <Label htmlFor="username" className="text-right font-source_sans">
                             Username
                         </Label>
                         <Input
                             id="username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="col-span-3 bg-normalGrey text-black font-oswald"
+                            className="col-span-3 bg-normalGrey text-black font-source_sans"
                             autoFocus={false}
                         />
                     </div>
 
                     {/* Role Field */}
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="role" className="text-right col-span-1 font-oswald">
+                        <Label htmlFor="role" className="text-right col-span-1 font-source_sans">
                             Role
                         </Label>
                         <div className="col-span-3">
@@ -92,7 +92,7 @@ export const EditUserDialog: React.FC<EditUserDialogProps> = ({
                 </div>
                 <DialogFooter>
                     <DialogClose asChild>
-                        <Button type="submit" onClick={handleSubmit} className="font-oswald">
+                        <Button type="submit" onClick={handleSubmit} className="font-source_sans">
                             Save Changes
                         </Button>
                     </DialogClose>

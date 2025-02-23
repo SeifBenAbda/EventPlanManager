@@ -14,14 +14,14 @@ interface TicketStatusSelectTypes {
 }
 
 const TicketStatusSelect = ({ value, onChange }: TicketStatusSelectTypes) => {
-    // const optionStyle = "text-black cursor-pointer font-oswald font-normal";
-    const selectedOptionStyle = "text-black cursor-pointer font-oswald";
+    // const optionStyle = "text-black cursor-pointer font-source_sans font-normal";
+    const selectedOptionStyle = "text-black cursor-pointer font-source_sans";
 
      const user = useUser();
 
     return (
         <Select value={value} onValueChange={onChange}>
-            <SelectTrigger className="w-52 border border-normalGrey bg-normalGrey text-black font-oswald focus:border-normalGrey">
+            <SelectTrigger className="w-52 border border-normalGrey bg-normalGrey text-black font-source_sans focus:border-normalGrey">
                 <SelectValue
                     className={selectedOptionStyle}
                     placeholder={value}

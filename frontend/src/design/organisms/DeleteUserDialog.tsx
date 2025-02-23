@@ -24,7 +24,7 @@ export const DeleteUserDialog: React.FC<DeleteUserDialogProps> = ({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle className="font-oswald text-red-500">Delete User</DialogTitle>
+                    <DialogTitle className="font-source_sans text-red-500">Delete User</DialogTitle>
                     <DialogDescription>
                         Are you sure you want to delete user "{user.username}"? This action cannot be undone.
                     </DialogDescription>
@@ -35,7 +35,7 @@ export const DeleteUserDialog: React.FC<DeleteUserDialogProps> = ({
                         type="button"
                         variant="outline"
                         onClick={() => onOpenChange(false)}
-                        className="font-oswald"
+                        className="font-source_sans"
                     >
                         Cancel
                     </Button>
@@ -43,7 +43,7 @@ export const DeleteUserDialog: React.FC<DeleteUserDialogProps> = ({
                         type="button"
                         variant="destructive"
                         onClick={handleDelete}
-                        className="font-oswald bg-red-500 hover:bg-red-600"
+                        className="font-source_sans bg-red-500 hover:bg-red-600"
                     >
                         Delete User
                     </Button>

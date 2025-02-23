@@ -42,7 +42,7 @@ export function LogTable<TData, TValue>({
   return (  
     <div>
       <div className="flex justify-between items-center mx-6 my-6">
-        <Heading level="h1" className="text-xl font-oswald">Activity Logs</Heading>
+        <Heading level="h1" className="text-xl font-source_sans">Activity Logs</Heading>
         <div>
           <Button
         variant="outline"
