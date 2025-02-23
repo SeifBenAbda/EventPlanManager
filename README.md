@@ -70,14 +70,26 @@ Ensure that the relevant ports are free on your system.
     ```bash
     git clone https://code.fbi.h-da.de/stthdinhh/fwe-project-zeitplan-manager.git
     ```
-2. Navigate to backend and create a .env file with following variables:
+2. Navigate to backend directory 
+    ```bash
+    cd backend
+    ```
+    and create a .env file with following variables:
     ```bash
     MONGODB_URI=mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/
     JWT_SECRET=my_secret_key
     NODE_ENV=development
     ```
+3. Navigate to frontend directory 
+    ```bash
+    cd ../frontend
+    ```
+    and create a .env file with following variables:
+    ```bash
+    VITE_API_URL=http://localhost:4000
+    ```
 
-3. Install necessary packages and run both backend and frontend at project directory:
+4. Install necessary packages and run both backend and frontend at project directory:
     ```bash
     cd ..
     npm install .
