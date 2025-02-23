@@ -25,7 +25,6 @@ export const useMessaging = (ticketId: string) => {
     try {
       const user = await getUserById(id);
       setAssignee(user);
-      console.log("This Ticket is Assigned to : ", user.username);
     } catch (error) {
       setAssignee(null);
       console.error("Failed to fetch ticket assignee: ", error);
@@ -45,10 +44,8 @@ export const useMessaging = (ticketId: string) => {
 
     // Setup event listener
     const eventName = "refresh messages";
-    console.log("Setting up listener for:", eventName); // Debug log
 
     socket.on(eventName, () => {
-      console.log("Received refresh event"); // Debug log
       fetchAllMessagesByTicketId();
       fetchTicketAssignee(ticketId);
     });

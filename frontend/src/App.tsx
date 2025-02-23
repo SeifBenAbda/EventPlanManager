@@ -29,7 +29,6 @@ const App: React.FC = () => {
     return <Loading />;
   }
 
-  console.log("User : ", user);
   const isLoggedIn = user !== null && user !== undefined;
 
   return (

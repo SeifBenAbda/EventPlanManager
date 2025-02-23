@@ -35,7 +35,6 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
     try {
       const user = await getUserById(id);
       setAssignee(user);
-      console.log("This Ticket is Assigned to : ", user.username);
     } catch (error) {
       setAssignee(null);
       console.error("Failed to fetch ticket assignee: ", error);
@@ -43,7 +42,6 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
   };
 
   useEffect(() => {
-    console.log("Ticket Received : ", ticket);
     fetchTicketCreator(ticket.created_by || "");
     fetchTicketAssignee(ticket.assigned_at || "");
   }, [ticket._id, ticketAssignee]);
