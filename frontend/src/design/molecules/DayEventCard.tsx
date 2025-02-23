@@ -10,7 +10,7 @@ interface DayEventCardProps {
 
 const PIXELS_PER_HOUR = 64;
 const PIXELS_PER_MINUTE = PIXELS_PER_HOUR / 60;
-const MIN_HEIGHT_FOR_TEXT = 40;
+const MIN_HEIGHT_FOR_TEXT = 60;
 
 const DayEventCard: React.FC<DayEventCardProps> = ({ event, events }) => {
   const startDate = new Date(event.start_time);
