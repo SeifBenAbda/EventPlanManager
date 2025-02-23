@@ -2,7 +2,11 @@ import { Schedule } from "@/models/schedule.model";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-export const fetchAllSchedules = async () => {
+interface fetchSchedulesResponse {
+  schedules: Schedule[];
+}
+
+export const fetchAllSchedules = async (): Promise<fetchSchedulesResponse> => {
   const response = await fetch(`${API_URL}/schedules`, {
     credentials: "include",
   });
@@ -21,10 +25,10 @@ export const fetchAllSchedules = async () => {
     created_by: schedule.created_by,
     participants: schedule.participants,
   }));
-  return schedules;
+  return { schedules };
 };
 
-export const fetchUserSchedules = async (userId: string) => {
+export const fetchUserSchedules = async (userId: string): Promise<fetchSchedulesResponse> => {
   const response = await fetch(`${API_URL}/schedules/user/${userId}`, {
     credentials: "include",
   });
@@ -43,7 +47,7 @@ export const fetchUserSchedules = async (userId: string) => {
     created_by: schedule.created_by,
     participants: schedule.participants,
   }));
-  return schedules;
+  return { schedules };
 };
 
 export const createSchedule = async (newSchedule: Schedule) => {
@@ -58,6 +62,23 @@ export const createSchedule = async (newSchedule: Schedule) => {
   if (!response.ok) {
     const errorData = await response.json();
     throw new Error(errorData.message || "Failed to add schedule");
+  }
+  const data = await response.json();
+  return data.schedule;
+};
+
+export const updateSchedule = async (updatedSchedule: Schedule) => {
+  const response = await fetch(`${API_URL}/schedules/${updatedSchedule._id}`, {
+    credentials: "include",
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(updatedSchedule),
+  });
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to update schedule");
   }
   const data = await response.json();
   return data.schedule;
