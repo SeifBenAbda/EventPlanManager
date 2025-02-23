@@ -1,13 +1,9 @@
 import React, { useState } from "react";
-import { addDays, startOfWeek, subDays } from "date-fns";
+import { addDays, startOfWeek } from "date-fns";
 import DayColumn from "../molecules/DayColumn";
 import { Schedule } from "../../models/schedule.model";
 import { User } from "../../models/user.model";
-import Button from "../atoms/Button";
-import { ChevronRight, ChevronLeft, Calendar1, MoreVertical } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
-import ExportPDFButton from "../atoms/ExportPDFButton";
+import GridHeader from "../molecules/GridHeader";
 
 interface WeeklyGridProps {
   schedules: Schedule[];
@@ -33,57 +29,37 @@ const WeeklyGrid: React.FC<WeeklyGridProps> = ({ schedules, allUsers, onUpdateEv
   };
 
   return (
-    <div className="p-4 border rounded-xl">
-      {/* Header */}
-      <div className="flex justify-between items-center p-4 border-b bg-white shadow-sm rounded-t-xl">
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" onClick={() => setStartDate(startOfWeek(new Date(), { weekStartsOn: 0 }))}>
-            <Calendar1 className="text-gray-600" /> Today
-          </Button>
-          <Button onClick={() => setStartDate(subDays(startDate, 7))} variant="ghost">
-            <ChevronLeft className="h-5 w-5 text-gray-600" />
-          </Button>
-          <Button onClick={() => setStartDate(addDays(startDate, 7))} variant="ghost">
-            <ChevronRight className="h-5 w-5 text-gray-600" />
-          </Button>
-          <Popover open={openPopover} onOpenChange={setOpenPopover}>
-            <PopoverTrigger asChild>
-              <Button
-                variant={"ghost"}
-                className="text-xl font-semibold text-gray-700 cursor-pointer hover:text-blue-500 hover:bg-transparent"
-              >
-                {`${startDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0">
-              <Calendar
-                selected={startDate} // Only select one date
-                onSelect={handleDateChange} // Handle single date selection
-                className="rounded-md border shadow-md"
-                mode="single" // Mode single to only select one date at a time
-              />
-            </PopoverContent>
-          </Popover>
+    <div className="border rounded-xl h-[80vh] flex flex-col">
+      {/* Header - Fixed at the top */}
+      <GridHeader
+      startDate={startDate}
+      setStartDate={setStartDate}
+      openPopover={openPopover}
+      setOpenPopover={setOpenPopover}
+      handleDateChange={handleDateChange}
+      schedules={schedules}
+      handleTodayClick={() => {
+        setStartDate(startOfWeek(new Date(), { weekStartsOn: 0 }));
+      }}
+      viewType="weekly"
+    />
+  
+      {/* Weekly Schedule Grid - Scrollable */}
+      <div className="flex-1 overflow-y-auto bg-white rounded-b-xl">
+        <div className="grid grid-cols-7 border-t">
+          {weekDates.map((date) => (
+            <DayColumn
+              key={date.toISOString()}
+              date={date}
+              allUsers={allUsers}
+              schedules={schedules}
+              onUpdateEvent={onUpdateEvent}
+              onDeleteEvent={onDeleteEvent}
+              user={user}
+              getUserbyId={getUserbyId}
+            />
+          ))}
         </div>
-        <div>
-        <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="ghost" className="p-2 hover:bg-gray-300 rounded-lg">
-                <MoreVertical className="h-5 w-5 bg-transparent" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-2 mr-10">
-              <ExportPDFButton schedules={schedules} />
-            </PopoverContent>
-          </Popover>
-        </div>
-      </div>
-
-      {/* Weekly Schedule Grid */}
-      <div className="grid grid-cols-7 border-t bg-white rounded-b-xl">
-        {weekDates.map((date) => (
-          <DayColumn key={date.toISOString()} date={date} allUsers={allUsers} schedules={schedules} onUpdateEvent={onUpdateEvent} onDeleteEvent={onDeleteEvent} user={user} getUserbyId={getUserbyId} />
-        ))}
       </div>
     </div>
   );

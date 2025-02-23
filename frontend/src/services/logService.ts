@@ -1,8 +1,10 @@
 import { Log } from "@/models/log.model";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const getAllLogs = async () => {
     try {
-        const response = await fetch("http://localhost:4000/logs/", {
+        const response = await fetch(`${API_URL}/logs/`, {
             credentials: "include",
         });
         if (!response.ok) {
