@@ -24,10 +24,26 @@ export const CreateTicketDialog: React.FC<CreateTicketDialogProps> = ({ onCreate
     const [newTicketTitle, setNewTicketTitle] = useState('');
     const [newTicketDescription, setNewTicketDescription] = useState('');
     const { toast } = useToast();
+    const createTicketBtnStyle = `
+        bg-customblue 
+        text-whiteSecond 
+        hover:bg-whiteSecond 
+        hover:text-customblue 
+        border 
+        border-customblue 
+        rounded-md 
+        font-oswald 
+        text-sm 
+        p-2 
+        pl-2 
+        pr-2
+        h-10
+        text-base
+    `;
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="outline">Create a new ticket</Button>
+                <Button className={createTicketBtnStyle}>Create a new ticket</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
