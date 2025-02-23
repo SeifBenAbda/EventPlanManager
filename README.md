@@ -61,7 +61,10 @@ You can download and install Node.js and npm from the [Node.js official site](ht
     ```bash
     docker-compose up --build
     ```
-  
+The backend will be available at [http://localhost:4000](http://localhost:4000).  
+The frontend will be available at [http://localhost:3000](http://localhost:3000).
+
+Ensure that the relevant ports are free on your system.
 
 ### Run app locally
 
@@ -95,7 +98,6 @@ You can download and install Node.js and npm from the [Node.js official site](ht
     npm run dev
     ```
 
-### Port
 The backend will be available at [http://localhost:4000](http://localhost:4000).  
 The frontend will be available at [http://localhost:5173](http://localhost:5173).
 
