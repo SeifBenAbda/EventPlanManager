@@ -99,10 +99,10 @@ const GridHeader: React.FC<GridHeaderProps> = ({
         </Popover>
       </div>
       <div className="flex items-center gap-2">
-        <ExportPDFButton schedules={schedules} />
-        <Link to="/subscribe">
+      <Link to="/subscribe">
           <Button variant="outline">Subscribe</Button>
         </Link>
+        <ExportPDFButton schedules={schedules} />
       </div>
     </div>
   );
