@@ -58,7 +58,7 @@ You can download and install Node.js and npm from the [Node.js official site](ht
 
 2. Navigate to the project directory and build the Docker containers:
     ```bash
-    docker compose up --build
+    docker compose up --build -d
     ```
 The backend will be available at [http://localhost:4000](http://localhost:4000).  
 The frontend will be available at [http://localhost:3000](http://localhost:3000).
