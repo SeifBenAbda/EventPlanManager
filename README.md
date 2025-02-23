@@ -28,7 +28,7 @@
 ## Tech Stack
 - **Backend:** Express (Node.js)
 - **Frontend:** React
-- **Database:** MongoDB
+- **Database:** MongoDB with Atlas cluster
 - **DevOps:** Docker, GitLab CI/CD
 - **Testing Framework**: Jest
 - **UI Library**: ShadCn, Tailwind CSS
@@ -57,23 +57,30 @@ You can download and install Node.js and npm from the [Node.js official site](ht
 
 2. Navigate to the project directory and build the Docker containers:
     ```bash
-    docker-compose up --build
+    docker compose up --build
     ```
 The backend will be available at [http://localhost:4000](http://localhost:4000).  
 The frontend will be available at [http://localhost:3000](http://localhost:3000).
 
 Ensure that the relevant ports are free on your system.
 
-### Run app locally
+### Run app for local development
 
 1. Clone the git repository:
     ```bash
     git clone https://code.fbi.h-da.de/stthdinhh/fwe-project-zeitplan-manager.git
     ```
-2. Copy **.env.example** to **.env** in backend directory and configure your environment settings.
-
-3. Build and run both backend and frontend:
+2. Navigate to backend and create a .env file with following variables:
     ```bash
+    MONGODB_URI=mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/
+    JWT_SECRET=my_secret_key
+    NODE_ENV=development
+    ```
+
+3. Install necessary packages and run both backend and frontend at project directory:
+    ```bash
+    cd ..
+    npm install .
     npm run start
     ```
 
@@ -85,11 +92,11 @@ Ensure that the relevant ports are free on your system.
 ### Stop running the app
 To stop the app when running with Docker:
 ```bash
-docker-compose down
+docker compose down
 ```
 
 To stop the app when running it locally (both backend and frontend):
-Press `Ctrl + C` to stop the backend and frontenf server if it's running.
+Press `Ctrl + C` inside running terminal to stop the backend and frontend server.
 
 ## API Documentation
 
@@ -179,7 +186,7 @@ Press `Ctrl + C` to stop the backend and frontenf server if it's running.
 - `response`: string
 
 ## Testing
-The project includes automated tests for the backend using Jest. To run the tests, use the following command:
+The project includes automated tests for the backend using Jest. To run the tests, use the following command at project directory:
 
 ```bash
 npm run test:backend
@@ -187,7 +194,7 @@ npm run test:backend
 ## Linting
 We use ESLint for maintaining code quality.
 
-To run linting for both backend and frontend, use:
+To run linting for both backend and frontend, use this command at project directory:
 ```bash
 npm run lint
 ```
