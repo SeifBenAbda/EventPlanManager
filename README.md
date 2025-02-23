@@ -1,7 +1,8 @@
 # Zeitplan Manager
 
 **Zeitplan Manager** is a scheduling platform designed to help organizers efficiently manage and showcase schedules for users and teams. It empowers administrators to seamlessly create, modify, and display events such as competitions, meetings, and other time-sensitive activities. In addition, the platform includes a robust ticketing system, allowing users to easily communicate with organizers for support and assistance.
-
+![Login Page](assets/Login-Page.png)
+![Schedule Page](assets/Schedule-Page.png)
 ## Table of Contents
 1. [Features](#features)
 2. [Tech Stack](#tech-stack)
@@ -14,15 +15,15 @@
 ## Features
 - **JWT Authentication**:  Secure user authentication using JSON Web Tokens, ensuring only verified users can access protected resources.
 - **User Management**:  Admins can create, update, delete, and manage user accounts and roles, maintaining a secure and organized platform.
-
+![Profile Page](assets/Profile-Page.png)
 - **Schedule Management**: Admins can fully manage events (create, edit, delete), while users have read-only access to view schedules.
-
+![Schedule Page](assets/Schedule-Page-Weekly.png)
 - **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
 
 - **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
-
+![Log Page](assets/Log-Page.png)
 - **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
-
+![PDF File Example](assets/PDF-File.png)
 
 ## Tech Stack
 - **Backend:** Express (Node.js)
