@@ -83,9 +83,9 @@ Ensure that the relevant ports are free on your system.
 
 ### Stop running the app
 To stop the app when running with Docker:
-    ```bash
-    docker-compose down
-    ```
+```bash
+docker-compose down
+```
 
 To stop the app when running it locally (both backend and frontend):
 Press `Ctrl + C` to stop the backend and frontenf server if it's running.
