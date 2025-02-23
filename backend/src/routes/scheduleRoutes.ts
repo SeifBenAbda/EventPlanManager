@@ -17,5 +17,5 @@ router.get("/user/:userId", verifyToken, getSchedulesByUserID);
 router.post("/", verifyToken, createSchedule);
 router.delete("/:scheduleId", verifyToken, deleteSchedule);
 router.put("/:scheduleId", verifyToken, updateSchedule);
-
+  
 export default router;

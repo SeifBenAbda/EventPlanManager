@@ -127,7 +127,7 @@ export const createMessage = async (req: Request, res: Response) => {
 
         const newMessage = { _id: id, ticket: ticket._id, sender: sender._id, message, created_at };
         await db.collection('messages').insertOne(newMessage);
-        io.emit('refresh messages for ticket ' + ticket._id, 'New message created');
+        io.emit('refresh messages', 'New message created');
         res.status(201).json({ status: 201, message: newMessage });
     } catch (error) {
         errorHandler(res, error);

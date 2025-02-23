@@ -3,5 +3,17 @@
 		"@tanstack/react-query": "^5.62.8",
 		"js-cookie": "^3.0.5",
 		"jwt-decode": "^4.0.0"
+	},
+	"scripts": {
+		"start:frontend": "cd frontend && npm install -g pnpm && pnpm install --frozen-lockfile && npm run dev",
+		"start:backend": "cd backend && npm install && npm run build && npm run start",
+		"start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+		"lint:backend": "cd backend && npm install && npm run lint",
+		"lint:frontend": "cd frontend && pnpm install --frozen-lockfile && npm run lint",
+		"lint": "concurrently \"npm run lint:backend\" \"npm run lint:frontend\"",
+		"test:backend": "cd backend && npm install && npm run test"
+	},
+	"devDependencies": {
+		"concurrently": "^9.1.2"
 	}
 }

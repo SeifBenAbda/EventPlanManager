@@ -1,93 +1,217 @@
-# FWE-Project
+# Zeitplan Manager
 
+**Zeitplan Manager** is a scheduling platform designed to help organizers efficiently manage and showcase schedules for users and teams. It empowers administrators to seamlessly create, modify, and display events such as competitions, meetings, and other time-sensitive activities. In addition, the platform includes a robust ticketing system, allowing users to easily communicate with organizers for support and assistance.
+![Login Page](assets/Login-Page-.png)
+![Schedule Page](assets/Schedule-Page-.png)
+## Table of Contents
+1. [Features](#features)
+2. [Tech Stack](#tech-stack)
+3. [Installing](#installing)
+4. [API Documentaion](#api-documentation)
+5. [Testing](#testing)
+6. [Linting](#linting)
+8. [Contributors](#contributors)
 
+## Features
+- **JWT Authentication**:  Secure user authentication using JSON Web Tokens, ensuring only verified users can access protected resources.
+- **User Management**:  Admins can create, update, delete, and manage user accounts and roles, maintaining a secure and organized platform.
+![Profile Page](assets/Profile-Page-.png)
+- **Schedule Management**: Admins can fully manage events (create, edit, delete), while users have read-only access to view schedules.
+![Schedule Page](assets/Schedule-Page-Weekly.png)
+- **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
 
-## Getting started
+- **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
+![Log Page](assets/Log-Page-.png)
+- **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
+![PDF File Example](assets/PDF-File.png)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Tech Stack
+- **Backend:** Express (Node.js)
+- **Frontend:** React
+- **Database:** MongoDB with Atlas cluster
+- **DevOps:** Docker, GitLab CI/CD
+- **Testing Framework**: Jest
+- **UI Library**: ShadCn, Tailwind CSS
+- **Code Quality Tools**: ESLint
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Installing
 
-## Add your files
+### Prerequisites
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+To run this project, you need to have the following software installed on your system:
 
+- Node.js
+- npm (Node Package Manager)
+
+or
+- Docker
+
+You can download and install Node.js and npm from the [Node.js official site](https://nodejs.org/) and Docker by following the instructions on the Docker official site [Docker official site](https://www.docker.com/products/docker-desktop/) .
+
+### Run app with Docker
+
+1. Clone the git repository:
+    ```bash
+    git clone https://code.fbi.h-da.de/stthdinhh/fwe-project-zeitplan-manager.git
+    ```
+
+2. Navigate to the project directory and build the Docker containers:
+    ```bash
+    docker compose up --build
+    ```
+The backend will be available at [http://localhost:4000](http://localhost:4000).  
+The frontend will be available at [http://localhost:3000](http://localhost:3000).
+
+Ensure that the relevant ports are free on your system.
+
+### Run app for local development
+
+1. Clone the git repository:
+    ```bash
+    git clone https://code.fbi.h-da.de/stthdinhh/fwe-project-zeitplan-manager.git
+    ```
+2. Navigate to backend directory 
+    ```bash
+    cd backend
+    ```
+    and create a .env file with following variables:
+    ```bash
+    MONGODB_URI=mongodb+srv://dinhthehuy51:Fti1IFCod4sKIjBQ@cluster0.c6phl.mongodb.net/
+    JWT_SECRET=my_secret_key
+    NODE_ENV=development
+    ```
+3. Navigate to frontend directory 
+    ```bash
+    cd ../frontend
+    ```
+    and create a .env file with following variables:
+    ```bash
+    VITE_API_URL=http://localhost:4000
+    ```
+
+4. Install necessary packages and run both backend and frontend at project directory:
+    ```bash
+    cd ..
+    npm install .
+    npm run start
+    ```
+
+The backend will be available at [http://localhost:4000](http://localhost:4000).  
+The frontend will be available at [http://localhost:5173](http://localhost:5173).
+
+Ensure that the relevant ports are free on your system.
+
+### Stop running the app
+To stop the app when running with Docker:
+```bash
+docker compose down
 ```
-cd existing_repo
-git remote add origin https://code.fbi.h-da.de/stthdinhh/fwe-project.git
-git branch -M main
-git push -uf origin main
+
+To stop the app when running it locally (both backend and frontend):
+Press `Ctrl + C` inside running terminal to stop the backend and frontend server.
+
+## API Documentation
+
+### Endpoints
+
+#### Authentification
+- **POST /auth/login**: Login with a username and password. Returns a user ID upon successful login.
+- **POST /auth/logout**: Logs out the user.
+
+#### User
+- **GET /users**: Retrieves all users. Accessible by Admin only.
+
+- **PUT /users/{userId}**: Updates user information (username, password, and role). Accessible by Admin only.
+
+- **GET /users/{userId}**: Retrieves a user by ID. Accessible by both Admin and User.
+
+- **DELETE /users/{userId}**: Deletes a user by ID. Accessible by Admin only.
+
+- **POST /users**: Creates a new user. Accessible by Admin only.
+
+#### Schedule
+- **GET /schedules**: Retrieves all schedules. Accessible by Admin only.
+
+- **GET /schedules/{scheduleId}**: Retrieves a schedule by ID. Accessible by both Admin and User.
+
+- **PUT /schedules/{scheduleId}**: Updates a schedule by ID. Accessible by Admin only.
+
+- **DELETE /schedules/{scheduleId}**: Deletes a schedule by ID. Accessible by Admin only.
+
+- **POST /schedules**: Creates a new schedule. Accessible by Admin only.
+
+#### Ticket
+- **GET /tickets**: Retrieves all tickets. Accessible by Admin only.
+
+- **POST /tickets**: Creates a new ticket. Accessible by both Admin and User.
+
+#### Log
+- **GET /logs**: Retrieves all activity logs. Accessible by Admin only.
+
+### Data Models
+
+#### User
+
+- `_id`: ObjectId
+- `username`: string
+- `password`: string (hashed)
+- `role`: string (admin/user)
+- `created_at`: Date
+
+#### Schedule
+
+- `_id`: ObjectId
+- `participants`: ObjectId[]
+- `title`: 	string
+- `description`: string
+- `start_time`: Date
+- `end_time`: Date
+- `location`: string
+- `created_at`: Date
+- `created_by`: ObjectId
+
+#### Ticket
+- `_id`: 	ObjectId
+- `title`: string
+- `description`: string
+- `created_by`: ObjectId
+- `status`: string (open/closed)
+- `created_at`: Date
+- `assigned_at`: ObjectId
+
+#### Message
+- `_id`: ObjectId
+- `ticket`: ObjectId
+- `sender`: ObjectId
+- `message`: string
+- `created_at`: Date
+- `created_by`: ObjectId
+
+#### Log
+- `_id`: ObjectId
+- `timestamp`: Date
+- `user_id`: ObjectId
+- `target_id`: ObjectId
+- `endpoint`: string
+- `http_method`: string
+- `http_status`: string
+- `response`: string
+
+## Testing
+The project includes automated tests for the backend using Jest. To run the tests, use the following command at project directory:
+
+```bash
+npm run test:backend
 ```
+## Linting
+We use ESLint for maintaining code quality.
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://code.fbi.h-da.de/stthdinhh/fwe-project/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+To run linting for both backend and frontend, use this command at project directory:
+```bash
+npm run lint
+```
+## Contributors
+- The Huy Dinh
+- Verrell Vimalaputra
+- Seifeddine Ben Abda
+- Huong Ly Nguyen
