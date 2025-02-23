@@ -87,6 +87,8 @@ export const generateICS = async (req: Request, res: Response): Promise<void> =>
         return res.status(500).send("Error generating calendar file");
       }
 
+      console.log("Generated ICS content:", value);  // Log the generated ICS content
+
       res.setHeader("Content-Disposition", "attachment; filename=schedule.ics");
       res.setHeader("Content-Type", "text/calendar");
       res.send(value);
