@@ -32,7 +32,7 @@ export const CreateTicketDialog: React.FC<CreateTicketDialogProps> = ({ onCreate
     border 
     border-customblue 
     rounded-md 
-    font-oswald 
+    font-source_sans 
     text-sm 
     p-2 
     pl-2 

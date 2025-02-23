@@ -12,12 +12,12 @@ interface UserSelectTypes {
 }
 
 const UserRoleSelect = ({ value, onChange }: UserSelectTypes) => {
-  const optionStyle = "text-black cursor-pointer font-oswald font-normal";
-  const selectedOptionStyle = "text-black cursor-pointer font-oswald";
+  const optionStyle = "text-black cursor-pointer font-source_sans font-normal";
+  const selectedOptionStyle = "text-black cursor-pointer font-source_sans";
 
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="w-full border border-normalGrey bg-normalGrey text-black font-oswald">
+      <SelectTrigger className="w-full border border-normalGrey bg-normalGrey text-black font-source_sans">
         <SelectValue
           className={selectedOptionStyle}
           placeholder={value}

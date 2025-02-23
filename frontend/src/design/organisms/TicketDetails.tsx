@@ -61,9 +61,9 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
 
   const getStatusDecoration = (status: string) => {
     if (status === "open") {
-      return "bg-green-500 border-green-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
+      return "bg-green-500 border-green-500 rounded-md p-1 text-whiteSecond w-24 text-center font-source_sans font-normal";
     } else {
-      return "bg-red-500 border-red-500 rounded-md p-1 text-whiteSecond w-24 text-center font-oswald font-normal";
+      return "bg-red-500 border-red-500 rounded-md p-1 text-whiteSecond w-24 text-center font-source_sans font-normal";
     }
   };
 
@@ -84,10 +84,10 @@ export const TicketDetails = ({ ticket, onCloseTicket }: TicketDetailsProps) => 
           {/* Left Column: Status and Creation Date */}
           <div className="flex flex-col space-y-2">
             <div className="flex flex-row space-x-2 items-center">
-              <div className="font-oswald font-normal">Status : </div>
+              <div className="font-source_sans font-normal">Status : </div>
               <div className={getStatusDecoration(ticket.status)}>{ticket.status}</div>
             </div>
-            <p className="text-gray-700 text-sm font-oswald">
+            <p className="text-gray-700 text-sm font-source_sans">
               Created at: {new Date(ticket.created_at).toLocaleDateString()}
             </p>
           </div>

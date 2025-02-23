@@ -74,11 +74,11 @@ const GlobalInformations = () => {
     }
   };
 
-  const informationStyle = "text-xl text-black font-oswald font-normal";
+  const informationStyle = "text-xl text-black font-source_sans font-normal";
 
   return (
     <div className="flex flex-col w-full p-2">
-      <h1 className="text-2xl font-oswald text-highBlue">My Informations</h1>
+      <h1 className="text-2xl font-source_sans text-highBlue">My Informations</h1>
       <div className="flex flex-col w-full mt-4">
         <div className="flex flex-row w-full">
           <div className="flex flex-col w-1/2">
@@ -95,7 +95,7 @@ const GlobalInformations = () => {
 
         {/* Update Password Section */}
         <div className="mt-8">
-          <h2 className="text-xl font-oswald text-highBlue mb-4">Update Password</h2>
+          <h2 className="text-xl font-source_sans text-highBlue mb-4">Update Password</h2>
           <div className="flex flex-col space-y-4">
             {/* Password Fields Row */}
             <div className="flex flex-row space-x-4">
@@ -105,7 +105,7 @@ const GlobalInformations = () => {
                   placeholder="New Password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-oswald font-normal pr-10"
+                  className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-source_sans font-normal pr-10"
                 />
                 <button
                   type="button"
@@ -121,7 +121,7 @@ const GlobalInformations = () => {
                   placeholder="Repeat New Password"
                   value={repeatPassword}
                   onChange={(e) => setRepeatPassword(e.target.value)}
-                  className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-oswald font-normal pr-10"
+                  className="w-full p-2 border border-normalGrey bg-normalGrey rounded-md font-source_sans font-normal pr-10"
                 />
                 <button
                   type="button"
@@ -138,7 +138,7 @@ const GlobalInformations = () => {
               <Button
                 onClick={handleUpdatePassword}
                 disabled={updateUserPasswordMutation.isPending}
-                className="w-fit bg-customblue hover:bg-customblue text-whiteSecond font-oswald font-normal p-2 rounded-md"
+                className="w-fit bg-customblue hover:bg-customblue text-whiteSecond font-source_sans font-normal p-2 rounded-md"
               >
                 {updateUserPasswordMutation.isPending ? "Updating..." : "Update Password"}
               </Button>
@@ -269,17 +269,17 @@ function ManageUsers() {
     }
   };
 
-  const tableHeaderStyle = "py-3 px-4 border-b text-whiteSecond text-center font-oswald font-normal";
-  const tableContentStyle = "py-3 px-4 border-b text-black text-center font-oswald font-normal";
-  const editUserBtnStyle = "font-oswald text-base hover:bg-customblue text-whiteSecond hover:text-whiteSecond bg-customblue border border-customblue w-16";
-  const deleteUserBtnStyle = "font-oswald text-base hover:bg-red-500 text-whiteSecond hover:text-whiteSecond bg-red-500 border border-red-500 w-16";
-  const addUserBtnStyle = "font-oswald text-base hover:bg-green-500 text-whiteSecond hover:text-whiteSecond bg-green-500 border border-green-500";
+  const tableHeaderStyle = "py-3 px-4 border-b text-whiteSecond text-center font-source_sans font-normal";
+  const tableContentStyle = "py-3 px-4 border-b text-black text-center font-source_sans font-normal";
+  const editUserBtnStyle = "font-source_sans text-base hover:bg-customblue text-whiteSecond hover:text-whiteSecond bg-customblue border border-customblue w-16";
+  const deleteUserBtnStyle = "font-source_sans text-base hover:bg-red-500 text-whiteSecond hover:text-whiteSecond bg-red-500 border border-red-500 w-16";
+  const addUserBtnStyle = "font-source_sans text-base hover:bg-green-500 text-whiteSecond hover:text-whiteSecond bg-green-500 border border-green-500";
 
   return (
     <div className="flex flex-col w-full p-2">
       <Toaster />
       <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-oswald">Manage Users</h1>
+        <h1 className="text-2xl font-source_sans">Manage Users</h1>
         <Button
           onClick={handleAddUser}
           className={addUserBtnStyle}
@@ -295,7 +295,7 @@ function ManageUsers() {
           placeholder="Search user..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-52 p-2 border border-normalGrey bg-normalGrey text-base font-oswald font-normal rounded-md"
+          className="w-52 p-2 border border-normalGrey bg-normalGrey text-base font-source_sans font-normal rounded-md"
         />
       </div>
 
@@ -344,7 +344,7 @@ function ManageUsers() {
                 <td className={tableContentStyle}>
                   <Button
                     onClick={() => handleViewSchedules(user)}
-                    className="font-oswald text-base hover:bg-whiteSecond 
+                    className="font-source_sans text-base hover:bg-whiteSecond 
                     text-black hover:text-black bg-whiteSecond border border-black pl-2 pr-2"
                   >
                     View Schedules
@@ -442,7 +442,7 @@ export function ProfilePage() {
       <div className="relative">
         <Header />
         <div className="flex flex-col pl-24 w-full relative pt-16">
-          <h1 className="text-4xl text-customblue font-oswald mb-4">Profile</h1>
+          <h1 className="text-4xl text-customblue font-source_sans mb-4">Profile</h1>
 
           <div className="flex justify-start w-full">
             <Card className="w-11/12 bg-whiteSecond border-whiteSecond">
@@ -452,7 +452,7 @@ export function ProfilePage() {
                     <Button
                       key={index}
                       onClick={() => setActiveStep(index)}
-                      className={`mt-2 mb-2 w-full font-oswald ${activeStep === index
+                      className={`mt-2 mb-2 w-full font-source_sans ${activeStep === index
                         ? "bg-customblue hover:bg-customblue text-whiteSecond"
                         : "text-veryGrey"
                         }`}

@@ -45,8 +45,8 @@ const NavMenu: React.FC = () => {
   // <option value="/dashboard">Dashboard</option>
   // <option value="/itemTracking">Suivi Changement des Pieces</option>
 
-  const activeOptionSytle = 'w-24 bg-whiteSecond text-customblue font-oswald hover:bg-whiteSecond hover:text-customblue hover:bg-whiteSecond';
-  const nonActiveOptionSytle = 'w-24 bg-transparent border border-whiteSecond text-whiteSecond font-oswald hover:bg-lightWhite hover:border-whiteSecond hover:bg-transparent';
+  const activeOptionSytle = 'w-24 bg-whiteSecond text-customblue font-source_sans hover:bg-whiteSecond hover:text-customblue hover:bg-whiteSecond';
+  const nonActiveOptionSytle = 'w-24 bg-transparent border border-whiteSecond text-whiteSecond font-source_sans hover:bg-lightWhite hover:border-whiteSecond hover:bg-transparent';
 
   if (isMobile) {
     return <></>
