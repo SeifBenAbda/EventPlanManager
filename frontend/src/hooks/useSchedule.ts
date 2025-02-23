@@ -1,11 +1,14 @@
 import { Schedule } from "@/models/schedule.model";
 import { User } from "@/models/user.model";
-import { fetchUserSchedules, updateSchedule } from "@/services/apiService";
-import { fetchAllSchedules, deleteSchedule, createSchedule } from "@/services/scheduleService";
+import { fetchAllSchedules, deleteSchedule, createSchedule, updateSchedule, fetchUserSchedules } from "@/services/scheduleService";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+interface scheduleResponse {
+  schedules: Schedule[];
+}
+
 export const useSchedulesPerUser = (user : User) => {
-  return useQuery<Schedule[]>({
+  return useQuery<scheduleResponse>({
     queryKey: ['userSchedules'],
     queryFn: () => fetchUserSchedules(user._id),
     staleTime: 0,
@@ -14,7 +17,7 @@ export const useSchedulesPerUser = (user : User) => {
 };
 
 export const useSchedules = () => {
-  return useQuery<Schedule[]>({
+  return useQuery<scheduleResponse>({
     queryKey: ['schedules'],
     queryFn: () => fetchAllSchedules(),
     staleTime: 0,
