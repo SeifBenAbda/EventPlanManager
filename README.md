@@ -2,9 +2,8 @@
 
 **Zeitplan Manager** is a scheduling platform designed to help organizers efficiently manage and showcase schedules for users and teams. It empowers administrators to seamlessly create, modify, and display events such as competitions, meetings, and other time-sensitive activities. In addition, the platform includes a robust ticketing system, allowing users to easily communicate with organizers for support and assistance.
 
-![image info](assets\Login-page.png)
-![image info](assets\Schedule-page.png)
-![image info](assets\Ticket-page.png)
+![Login Page](assets/Login-Page.png)
+![Schedule Page](assets/Schedule-page.png)
 
 ## Table of Contents
 1. [Features](#features)
@@ -16,13 +15,17 @@
 7. [Contributors](#contributors)
 
 ## Features
-- **JWT Authentication** for secure user access.
-- **User Management** (Admin can create, update, and delete users).
-- **Schedule Management** (CRUD for Admin, Read-only for Users).
-- **Ticket System** for user support and admin responses.
-- **Real-time Notifications** for schedule updates and ticket status.
-- **Activity Logs** to track system actions.
-- **Export to PDF** for downloading schedules.
+- **JWT Authentication**:  Secure user authentication using JSON Web Tokens, ensuring only verified users can access protected resources.
+- **User Management**:  Admins can create, update, delete, and manage user accounts and roles, maintaining a secure and organized platform.
+![Profile-Page](assets/Profile-Page.png)
+- **Schedule Management**: Admins can fully manage events (create, edit, delete), while users have read-only access to view schedules.
+![Schedule Page](assets/Schedule-Page-Weekly.png)
+- **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
+![Ticket-Message-Page]()
+- **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
+![Log-Page](assets/Log-Page.png)
+- **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
+![PDF File](assets/PDF-File.png)
 
 ## Tech Stack
 - **Backend:** Express (Node.js)
@@ -30,7 +33,7 @@
 - **Database:** MongoDB
 - **DevOps:** Docker, GitLab CI/CD
 - **Testing Framework**: Jest
-- **UI Library**: ShadCn
+- **UI Library**: ShadCn, Tailwind CSS
 - **Code Quality Tools**: ESLint
 
 ## Installing
@@ -42,7 +45,10 @@ To run this project, you need to have the following software installed on your s
 - Node.js
 - npm (Node Package Manager)
 
-You can download and install Node.js and npm from the [Node.js official site](https://nodejs.org/).
+or
+- Docker
+
+You can download and install Node.js and npm from the [Node.js official site](https://nodejs.org/) and Docker by following the instructions on the Docker official site [Docker official site](https://www.docker.com/products/docker-desktop/) .
 
 ### Run app with Docker
 
@@ -208,5 +214,5 @@ npm run lint
 ## Contributors
 - The Huy Dinh
 - Verrell Vimalaputra
-- Seifeddine Ben Abba
+- Seifeddine Ben Abda
 - Huong Ly Nguyen
