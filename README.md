@@ -21,7 +21,7 @@
 - **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
 
 - **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
-![Log Page](assets/Log-Page.png)
+![Log Page](assets/Log-Page-.png)
 - **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
 ![PDF File Example](assets/PDF-File.png)
 
