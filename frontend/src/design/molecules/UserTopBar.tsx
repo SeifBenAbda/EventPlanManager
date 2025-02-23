@@ -30,7 +30,7 @@ const UserTopBar: React.FC = () => {
         <PopoverContent className='mr-2 bg-customblue border border-customblue rounded-md p-1 text-highBlue w-40 pl-2 pr-2 z-[60]'>
 
           <div className="text-whiteSecond hover:text-customblue flex items-center justify-between mt-2 mb-2 hover:bg-whiteSecond hover:text-lightWhite cursor-pointer hover:border rounded-md p-2 font-source_sans text-sm" onClick={() => handleNavClick('/profile')}>
-            <span>Profil</span>
+            <span>Profile</span>
             <User size={20} />
           </div>
 
