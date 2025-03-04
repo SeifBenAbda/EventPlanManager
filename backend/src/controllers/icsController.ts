@@ -28,6 +28,7 @@ export const generateICS = async (req: Request, res: Response): Promise<void> =>
 
     const dbName = process.env.NODE_ENV === 'test' ? 'FWE-Project-Test' : 'FWE-Project';
     const db = client.db(dbName);
+    const ics = require('ics');
 
     let schedules;
 
