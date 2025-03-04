@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Calendar1, ChevronLeft, ChevronRight } from "lucide-react";
-import { subDays, addDays } from "date-fns";
+import { subDays, addDays, addMonths, startOfMonth, subMonths } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 import ExportPDFButton from "../atoms/ExportPDFButton";
 import { MonthPicker } from "@/components/ui/monthpicker";
@@ -39,7 +39,7 @@ const GridHeader: React.FC<GridHeaderProps> = ({
         <Button
           onClick={() => {
             if (viewType === "monthly") {
-              setStartDate(subDays(startDate, 30));
+              setStartDate(subMonths(startDate, 1));
             } else if (viewType === "daily") {
               setStartDate(subDays(startDate, 1));
             } else {
@@ -54,7 +54,7 @@ const GridHeader: React.FC<GridHeaderProps> = ({
         <Button
           onClick={() => {
             if (viewType === "monthly") {
-              setStartDate(addDays(startDate, 30));
+              setStartDate(addMonths(startDate, 1));
             } else if (viewType === "daily") {
               setStartDate(addDays(startDate, 1));
             } else {
