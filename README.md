@@ -2,7 +2,7 @@
 
 **Zeitplan Manager** is a scheduling platform designed to help organizers efficiently manage and showcase schedules for users and teams. It empowers administrators to seamlessly create, modify, and display events such as competitions, meetings, and other time-sensitive activities. In addition, the platform includes a robust ticketing system, allowing users to easily communicate with organizers for support and assistance.
 ![Login Page](assets/Login-Page-.png)
-![Schedule Page](assets/Schedule-Page-.png)
+![Schedule Page](assets/Schedule-Page.png)
 ## Table of Contents
 1. [Features](#features)
 2. [Tech Stack](#tech-stack)
@@ -17,13 +17,14 @@
 - **User Management**:  Admins can create, update, delete, and manage user accounts and roles, maintaining a secure and organized platform.
 ![Profile Page](assets/Profile-Page-.png)
 - **Schedule Management**: Admins can fully manage events (create, edit, delete), while users have read-only access to view schedules.
-![Schedule Page](assets/Schedule-Page-Weekly.png)
+![Schedule Page](assets/Schedule-Page.png)
 - **Ticket System**: Users can submit support tickets, and admins can assign, respond to, and update ticket statuses for efficient issue resolution.
-
+![Ticket Page](assets/Ticket-Page.png)
 - **Activity Logs**: Tracks system actions for auditing and monitoring, ensuring transparency and accountability.
 ![Log Page](assets/Log-Page-.png)
 - **Export to PDF**:  Allows users to download and share schedules as PDF files for easy offline access. A PDF will look like this
 ![PDF File Example](assets/PDF-File.png)
+-**Add to phone's calender**: Users can easily add events from the schedule directly to their phone's calendar by clicking the Subscribe button on the Schedule page. Detailed instructions will guide users through the process.
 
 ## Tech Stack
 - **Backend:** Express (Node.js)
@@ -57,7 +58,7 @@ You can download and install Node.js and npm from the [Node.js official site](ht
 
 2. Navigate to the project directory and build the Docker containers:
     ```bash
-    docker compose up --build
+    docker compose up --build -d
     ```
 The backend will be available at [http://localhost:4000](http://localhost:4000).  
 The frontend will be available at [http://localhost:3000](http://localhost:3000).
@@ -100,7 +101,15 @@ The backend will be available at [http://localhost:4000](http://localhost:4000).
 The frontend will be available at [http://localhost:5173](http://localhost:5173).
 
 Ensure that the relevant ports are free on your system.
+### Sample Accounts for Testing
+1. Admin account:
+- **username**: `admin`
+- **password**: `admin123`
+2. User account:
+- **username**: `user`
+- **password**: `user123`
 
+These accounts are provided for testing purposes, allowing you to explore the platform's features from both administrative and user perspectives.
 ### Stop running the app
 To stop the app when running with Docker:
 ```bash
